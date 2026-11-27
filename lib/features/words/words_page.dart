@@ -43,6 +43,14 @@ class WordsPage extends StatelessWidget {
                   onTap: () => context.push('/words/core'),
                 ),
               ),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.abc),
+                  title: Text(context.t('msaTitle')),
+                  subtitle: Text(context.t('msaSub')),
+                  onTap: () => context.push('/words/msa'),
+                ),
+              ),
               const SizedBox(height: 16),
               Text(
                 context.t('freqSets'),

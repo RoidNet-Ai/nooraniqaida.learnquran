@@ -1,3 +1,5 @@
+import 'features/words/msa_page.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,6 +34,11 @@ final _router = GoRouter(
       builder: (_, s) => QuizPage(args: s.extra! as QuizArgs),
     ),
     GoRoute(path: '/words/core', builder: (_, _) => const CoreWordsPage()),
+    GoRoute(path: '/words/msa', builder: (_, _) => const MsaPage()),
+    GoRoute(
+      path: '/words/msa/:i',
+      builder: (_, s) => MsaTopicPage(index: int.parse(s.pathParameters['i']!)),
+    ),
     GoRoute(
       path: '/words/set/:i',
       builder: (_, s) => WordSetPage(index: int.parse(s.pathParameters['i']!)),

@@ -4,7 +4,7 @@ Flutter app (working name): Noorani Qaida in 17 lessons, Arabic letters, frequen
 
 ## Status
 Analyze and tests pass locally. Not published. The package id, app name and price tiers are working names.
-Missing: Qaida recorded audio (see below), Quran Foundation word-by-word data, MSA starter, store graphics, translations of the store text, review of the word glosses by a native and religious reviewer.
+Added as draft: Arabic starter (46 everyday MSA words in 6 topics, tool/msa_src.py, needs native review). Missing: Qaida recorded audio (see below), Quran Foundation word-by-word data, store graphics, translations of the store text, review of the word glosses by a native and religious reviewer.
 
 ## Build
 - RevenueCat keys: `--dart-define=RC_ANDROID_KEY=... --dart-define=RC_IOS_KEY=...` (entitlement `pro`). Without a key everything is unlocked.

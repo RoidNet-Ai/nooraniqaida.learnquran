@@ -180,6 +180,16 @@ const Map<String, String> esStrings = {
       'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.',
   'developerCard': 'Creado por RoidNet',
   'visitWebsite': 'Visitar nuestro sitio',
+  'msaTitle': 'Árabe para empezar',
+  'msaSub':
+      'Palabras cotidianas en árabe estándar moderno, con todas las vocales',
+  'msaNote': 'Lista provisional. Un hablante nativo debería revisarla.',
+  'msaGreetings': 'Saludos y frases',
+  'msaPronouns': 'Pronombres',
+  'msaNumbers': 'Números del 1 al 10',
+  'msaFamily': 'Familia',
+  'msaColours': 'Colores',
+  'msaThings': 'Cosas cotidianas',
   'ruleIdhhar': 'Idhhar (claro)',
   'ruleIdhharBody':
       'Pronuncia la nun con claridad, sin fusión, ante letras de la garganta.',
