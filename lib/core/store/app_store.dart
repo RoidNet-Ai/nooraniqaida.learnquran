@@ -10,6 +10,11 @@ final prefsProvider = Provider<SharedPreferences>((ref) {
 int dayNumber(DateTime d) =>
     DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ 86400000;
 
+const _reciterIds = ['Alafasy', 'Sudais', 'Minshawi/Murattal', 'AbdulBaset/Murattal'];
+
+/// Old saved ids (from the previous audio host) fall back to the default.
+String _validReciter(String? v) => _reciterIds.contains(v) ? v! : 'Alafasy';
+
 class AppState {
   const AppState({
     this.onboarded = false,
@@ -19,7 +24,7 @@ class AppState {
     this.arabicScale = 1.0,
     this.nastaliq = false,
     this.showLatin = true,
-    this.reciter = 'ar.alafasy',
+    this.reciter = 'Alafasy',
     this.lessonBest = const {},
     this.srs = const {},
     this.xp = 0,
@@ -119,7 +124,7 @@ class AppStore extends Notifier<AppState> {
       arabicScale: _prefs.getDouble('arabicScale') ?? 1.0,
       nastaliq: _prefs.getBool('nastaliq') ?? false,
       showLatin: _prefs.getBool('showLatin') ?? true,
-      reciter: _prefs.getString('reciter') ?? 'ar.alafasy',
+      reciter: _validReciter(_prefs.getString('reciter')),
       lessonBest: json('lessonBest').map((k, v) => MapEntry(k, v as int)),
       srs: json('srs').map((k, v) => MapEntry(k, (v as List).cast<int>())),
       xp: _prefs.getInt('xp') ?? 0,

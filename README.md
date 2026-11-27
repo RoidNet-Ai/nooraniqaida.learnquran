@@ -13,7 +13,7 @@ Added as draft: Arabic starter (46 everyday MSA words in 6 topics, tool/msa_src.
 
 ## Data and licences
 - Quran text: Tanzil Uthmani, verbatim, CC BY 3.0 (https://tanzil.net/docs/text_license). Credit stays in the app.
-- Recitation: streamed from the Islamic Network CDN (https://alquran.cloud/terms-and-conditions), not bundled. `AudioService` is the single place to swap the source.
+- Recitation: streamed from the Quran Foundation audio host (https://verses.quran.com), not bundled. Terms https://api-docs.quran.com/legal/developer-terms/ (last updated 2026-11-20) allow apps with ads and in-app purchases; credit Quran Foundation and the reciter; no rehosting. `AudioService` is the single place that builds audio URLs.
 - Word frequency: counted by `tool/gen_data.py` from the Tanzil text. No Quranic Arabic Corpus data (GPL, non-commercial).
 - Translations: not used (Tanzil translations are non-commercial).
 - Word glosses (`assets/data/vocab.json`): own drafts, need review.

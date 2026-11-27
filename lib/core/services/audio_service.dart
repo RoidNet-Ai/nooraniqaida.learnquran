@@ -5,22 +5,22 @@ import 'package:just_audio/just_audio.dart';
 import '../../data/quran_repo.dart';
 import '../config/app_config.dart';
 
-/// A reciter available from the Islamic Network audio CDN.
+/// A reciter available from the Quran Foundation audio host.
 class Reciter {
   const Reciter(this.id, this.nameLat);
-  final String id; // CDN edition, e.g. ar.alafasy
+  final String id; // path on the audio host, e.g. Alafasy
   final String nameLat;
 }
 
 const List<Reciter> reciters = [
-  Reciter('ar.alafasy', 'Mishary Alafasy'),
-  Reciter('ar.husary', 'Mahmoud Khalil Al-Husary'),
-  Reciter('ar.minshawi', 'Mohamed Siddiq Al-Minshawi'),
-  Reciter('ar.abdulbasitmurattal', 'Abdul Basit (Murattal)'),
+  Reciter('Alafasy', 'Mishary Alafasy'),
+  Reciter('Sudais', 'Abdur-Rahman As-Sudais'),
+  Reciter('Minshawi/Murattal', 'Mohamed Siddiq Al-Minshawi (Murattal)'),
+  Reciter('AbdulBaset/Murattal', 'Abdul Basit (Murattal)'),
 ];
 
 /// Audio in two places only:
-/// - Ayah recitation streams from the Islamic Network CDN (it is not bundled
+/// - Ayah recitation streams from the Quran Foundation audio host (it is not bundled
 ///   in the app).
 /// - Letter names use the device's Arabic text-to-speech voice when one
 ///   exists. This is an approximation; recorded clips can replace it later.
@@ -36,8 +36,11 @@ class AudioService {
   bool? _ttsArabic;
   final ValueNotifier<int?> playingGlobalAyah = ValueNotifier(null);
 
-  static String ayahUrl(String reciter, int globalAyah) =>
-      '${AppConfig.audioCdnBase}/128/$reciter/$globalAyah.mp3';
+  static String ayahUrl(String reciter, int surah, int ayah) {
+    final s = surah.toString().padLeft(3, '0');
+    final a = ayah.toString().padLeft(3, '0');
+    return '${AppConfig.audioCdnBase}/$reciter/mp3/$s$a.mp3';
+  }
 
   Future<bool> get letterAudioAvailable async {
     if (disabled) return false;
@@ -76,7 +79,7 @@ class AudioService {
       final p = _player ??= AudioPlayer();
       await p.stop();
       playingGlobalAyah.value = g;
-      await p.setUrl(ayahUrl(reciter, g));
+      await p.setUrl(ayahUrl(reciter, surah, ayah));
       await p.setSpeed(speed);
       await p.play();
       if (playingGlobalAyah.value == g) playingGlobalAyah.value = null;

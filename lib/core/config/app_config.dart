@@ -37,6 +37,6 @@ class AppConfig {
 
   // Content sources, credited in Settings.
   static const String tanzilUrl = 'https://tanzil.net/';
-  static const String audioCdnBase = 'https://cdn.islamic.network/quran/audio';
-  static const String audioCreditUrl = 'https://alquran.cloud/';
+  static const String audioCdnBase = 'https://verses.quran.com';
+  static const String audioCreditUrl = 'https://quran.foundation/';
 }

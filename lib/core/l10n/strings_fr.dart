@@ -45,8 +45,7 @@ const Map<String, String> frStrings = {
   'qLetterName': 'Quel est le nom de cette lettre ?',
   'qWhichLetter': 'Quelle est cette lettre ?',
   'qNoonRule': 'Quelle règle s\'applique après noun sakina ou tanwin quand cette lettre suit ?',
-  'qMeemRule':
-      'Quelle règle s\'applique après mim sakina quand cette lettre suit ?',
+  'qMeemRule': 'Quelle règle s\'applique après mim sakina quand cette lettre suit ?',
   'qSunMoon': 'Que devient le lam de « al » devant cette lettre ?',
   'qMeaning': 'Que signifie ce mot ?',
   'qWhichWord': 'Quel mot a ce sens ?',
@@ -102,7 +101,7 @@ const Map<String, String> frStrings = {
   'nastaliq': 'Police Nastaliq pour l\'ourdou',
   'reciter': 'Récitateur',
   'creditsTitle': 'Crédits et sources',
-  'creditsBody': 'Texte coranique : projet Tanzil (tanzil.net), CC BY 3.0, non modifié. L\'audio de récitation est diffusé depuis le CDN audio d\'Islamic Network (alquran.cloud). Police arabe : Amiri Quran (SIL OFL). Les noms des lettres utilisent la voix de votre appareil.',
+  'creditsBody': 'Texte coranique : projet Tanzil (tanzil.net), CC BY 3.0, non modifié. L\'audio de récitation est diffusé depuis le serveur audio de Quran Foundation (quran.foundation). Police arabe : Amiri Quran (SIL OFL). Les noms des lettres utilisent la voix de votre appareil.',
   'privacyPolicy': 'Politique de confidentialité',
   'termsOfUse': 'Conditions d\'utilisation',
   'adPrivacy': 'Options de confidentialité des pubs',
@@ -122,8 +121,7 @@ const Map<String, String> frStrings = {
   'restore': 'Restaurer les achats',
   'restoreDone': 'Achats restaurés',
   'restoreNone': 'Aucun achat antérieur trouvé',
-  'storeUnavailable':
-      'Les achats ne sont pas disponibles pour le moment. Réessayez plus tard.',
+  'storeUnavailable': 'Les achats ne sont pas disponibles pour le moment. Réessayez plus tard.',
   'purchaseFailed': 'L\'achat n\'a pas abouti',
   'purchaseDone': 'Merci. Pro est activé.',
   'later': 'Plus tard',
@@ -137,8 +135,7 @@ const Map<String, String> frStrings = {
   'lesson3Title': 'Fatha : le « a » bref',
   'lesson3Note': 'Un petit trait oblique au-dessus d\'une lettre lui donne le son « a » bref. Lisez chaque lettre avec son son suivi de « a ».',
   'lesson4Title': 'Kasra : le « i » bref',
-  'lesson4Note':
-      'Un petit trait oblique sous une lettre lui donne le son « i » bref.',
+  'lesson4Note': 'Un petit trait oblique sous une lettre lui donne le son « i » bref.',
   'lesson5Title': 'Damma : le « ou » bref',
   'lesson5Note': 'Un petit signe recourbé au-dessus d\'une lettre lui donne le son « ou » bref.',
   'lesson6Title': 'Mélanger les trois voyelles',
@@ -176,8 +173,7 @@ const Map<String, String> frStrings = {
   'developerCard': 'Créé par RoidNet',
   'visitWebsite': 'Visiter notre site',
   'msaTitle': 'Arabe pour débuter',
-  'msaSub':
-      'Mots du quotidien en arabe standard moderne, entièrement vocalisés',
+  'msaSub': 'Mots du quotidien en arabe standard moderne, entièrement vocalisés',
   'msaNote': 'Liste provisoire. Un locuteur natif devrait la relire.',
   'msaGreetings': 'Salutations et expressions',
   'msaPronouns': 'Pronoms',
@@ -196,8 +192,7 @@ const Map<String, String> frStrings = {
   'ruleMeemIkhfa': 'Mim : ikhfa labial',
   'ruleMeemIkhfaBody': 'Devant baa, dissimulez le mim avec une nasalisation, lèvres légèrement jointes.',
   'ruleMeemIdgham': 'Mim : idgham labial',
-  'ruleMeemIdghamBody':
-      'Devant un autre mim, fusionnez les deux en un mim doublé nasalisé.',
+  'ruleMeemIdghamBody': 'Devant un autre mim, fusionnez les deux en un mim doublé nasalisé.',
   'ruleMeemIdhhar': 'Mim : idhhar labial',
   'ruleMeemIdhharBody': 'Devant toute autre lettre, prononcez clairement le mim. Soyez attentif devant waw et faa.',
   'ruleSun': 'Lettres solaires',
@@ -213,14 +208,11 @@ const Map<String, String> frStrings = {
   'hint_raa': 'Un battement ou roulement rapide de la pointe de la langue, comme dans l\'espagnol « pero ».',
   'hint_saad': 'Un « s » emphatique : langue relevée, bouche pleine.',
   'hint_daad': 'Un « d » emphatique : langue relevée, son plein.',
-  'hint_taa2':
-      'Un « t » emphatique : langue relevée, pas comme le taa léger (ت).',
-  'hint_zaa2':
-      'Un « dh » emphatique : comme dhaal (ذ), langue relevée, bouche pleine.',
+  'hint_taa2': 'Un « t » emphatique : langue relevée, pas comme le taa léger (ت).',
+  'hint_zaa2': 'Un « dh » emphatique : comme dhaal (ذ), langue relevée, bouche pleine.',
   'hint_ayn': 'Un son produit en serrant la gorge. Sans équivalent en français : écoutez un enseignant.',
   'hint_ghayn': 'Comme un « r » grasseyé du fond de la gorge.',
-  'hint_qaaf':
-      'Un « k » produit au fond de la gorge, plus en arrière que kaaf (ك).',
+  'hint_qaaf': 'Un « k » produit au fond de la gorge, plus en arrière que kaaf (ك).',
   'themeSystem': 'Système',
   'version': 'Version {v}',
   'showMore': 'Afficher plus',
