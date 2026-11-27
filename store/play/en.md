@@ -9,7 +9,7 @@ Noorani Qaida: Learn Quran
 ## Short description (80/80)
 Noorani Qaida lessons: learn Quran reading and the Arabic alphabet, step by step
 
-## Full description (4024/4000)
+## Full description (3988/4000)
 🌟 Noorani Qaida: Learn to Read the Quran From Zero
 
 You want to read the Quran but do not know the letters yet. This app starts at the very first letter and walks you toward the Quran itself, one short lesson at a time. It follows the classic Noorani Qaida, so you can learn at home without a teacher by your side and without any Arabic. Beginners, children and adults who are starting again all begin in the same place.
@@ -56,7 +56,7 @@ You do not need to know the alphabet before you begin. Each step is small, so it
 
 📲 Start Reading Today
 
-Download the Noorani Qaida app, open the first lesson and learn the first letters today. Take it at your own pace and come back whenever you can.
+Download the Noorani Qaida app, open the first lesson and learn the first letters today. Go at your own pace.
 
 For support and inquiries: info@roidnet.com
 

@@ -50,7 +50,7 @@ You do not need to know the alphabet before you begin. Each step is small, so it
 
 📲 Start Reading Today
 
-Download the Noorani Qaida app, open the first lesson and learn the first letters today. Take it at your own pace and come back whenever you can.
+Download the Noorani Qaida app, open the first lesson and learn the first letters today. Go at your own pace.
 
 For support and inquiries: info@roidnet.com''',
  whatsnew='''🎉 Our First Release
