@@ -11,8 +11,7 @@ class AppConfig {
   // Feature flags.
   static const bool supportsHuawei = false;
   static const bool isReligiousApp = true;
-  static const bool firebaseEnabled =
-      false; // add google-services.json to enable
+  static const bool firebaseEnabled = true; // runs only when the build has the config
   static const bool iapEnabled = true; // RevenueCat; inert without an SDK key
 
   static String get privacyPolicyUrl =>

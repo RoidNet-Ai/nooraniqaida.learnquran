@@ -24,6 +24,11 @@ dependencies:
   purchases_flutter: ^12.0.0
   just_audio: ^0.10.5
   flutter_tts: ^4.2.5
+  firebase_core: ^4.0.0
+  firebase_analytics: ^12.0.0
+  firebase_crashlytics: ^5.0.0
+  cloud_firestore: ^6.0.0
+  in_app_update: ^4.2.3
 
 dev_dependencies:
   flutter_test:
