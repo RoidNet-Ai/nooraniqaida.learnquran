@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/app_config.dart';
-import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/purchase_service.dart';
@@ -39,7 +38,6 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
       body: ValueListenableBuilder(
         valueListenable: PurchaseService.state,
         builder: (context, _, _) {
-          final pro = PurchaseService.proUnlocked;
           return Column(
             children: [
               Padding(
@@ -58,8 +56,6 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
                   itemCount: list.length,
                   itemBuilder: (_, i) {
                     final s = list[i];
-                    final locked =
-                        !pro && !IAPConfig.freeSurahs.contains(s.number);
                     final read = app.ayahsRead[s.number]?.length ?? 0;
                     return ListTile(
                       leading: CircleAvatar(child: Text('${s.number}')),
@@ -69,11 +65,9 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
                         '${context.t('ayahCount', {'n': '${s.ayahCount}'})}'
                         '${read > 0 ? ' · $read/${s.ayahCount}' : ''}',
                       ),
-                      trailing: locked
-                          ? const Icon(Icons.lock_outline)
-                          : Text(s.nameAr, style: AppText.arabic(24)),
+                      trailing: Text(s.nameAr, style: AppText.arabic(24)),
                       onTap: () => context.push(
-                        locked ? '/paywall' : '/surah/${s.number}',
+                        '/surah/${s.number}',
                       ),
                     );
                   },

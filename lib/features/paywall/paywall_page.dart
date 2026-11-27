@@ -103,7 +103,7 @@ class _PaywallPageState extends State<PaywallPage> {
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 20),
-            for (final k in ['proB1', 'proB2', 'proB3', 'proB4'])
+            for (final k in ['proB1', 'proB3', 'proB4'])
               ListTile(
                 leading: const Icon(Icons.check_circle, color: AppColors.seed),
                 title: Text(context.t(k)),

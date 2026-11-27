@@ -18,8 +18,8 @@ class IAPConfig {
   static const String premiumStatusKey = 'is_premium';
 
   // Free tier: what stays open without Pro.
-  static const int freeLessons = 6; // Qaida lessons 1 to 6
+  static const int freeLessons = 8; // Qaida lessons 1 to 8
   static const int freeVocab = 30; // core word meanings
   static const int freeWordSets = 1; // of the frequent-word sets
-  static const Set<int> freeSurahs = {1, 103, 105, 108, 112, 113, 114};
+  // The whole Quran reader is free (with ads), so no surah is locked.
 }
