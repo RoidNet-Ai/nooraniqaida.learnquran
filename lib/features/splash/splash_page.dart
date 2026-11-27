@@ -23,7 +23,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   Future<void> _boot() async {
     await Future.delayed(const Duration(milliseconds: 1500));
     if (!mounted) return;
-    context.go(ref.read(appProvider).onboarded ? '/home' : '/onboarding');
+    context.go(ref.read(appProvider).onboarded ? '/learn' : '/onboarding');
   }
 
   @override

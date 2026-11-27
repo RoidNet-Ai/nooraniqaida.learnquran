@@ -4,54 +4,61 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/strings.dart';
-import 'core/reminder_sync.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
-import 'features/calculator/calculator_page.dart';
+import 'features/alphabet/alphabet_page.dart';
+import 'features/learn/learn_page.dart';
+import 'features/lesson/lesson_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
-import 'features/result/result_page.dart';
+import 'features/quiz/quiz_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
-import 'features/tools/crops_page.dart';
-import 'features/tools/distribution_page.dart';
-import 'features/tools/business_page.dart';
-import 'features/tools/fitr_page.dart';
-import 'features/tools/learn_page.dart';
-import 'features/tools/tools_page.dart';
-import 'features/tracker/tracker_page.dart';
+import 'features/surah/surah_pages.dart';
+import 'features/words/words_page.dart';
 
 final _router = GoRouter(
   initialLocation: '/splash',
   routes: [
     GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
     GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
-    GoRoute(path: '/result', builder: (_, _) => const ResultPage()),
-    GoRoute(path: '/fitr', builder: (_, _) => const FitrPage()),
-    GoRoute(path: '/business', builder: (_, _) => const BusinessPage()),
-    GoRoute(path: '/crops', builder: (_, _) => const CropsPage()),
-    GoRoute(path: '/learn', builder: (_, _) => const LearnPage()),
+    GoRoute(path: '/paywall', builder: (_, _) => const PaywallPage()),
     GoRoute(
-      path: '/paywall',
-      builder: (_, s) => PaywallPage(welcome: s.extra == true),
+      path: '/lesson/:n',
+      builder: (_, s) => LessonPage(n: int.parse(s.pathParameters['n']!)),
     ),
-    GoRoute(path: '/distribution', builder: (_, _) => const DistributionPage()),
+    GoRoute(
+      path: '/quiz',
+      builder: (_, s) => QuizPage(args: s.extra! as QuizArgs),
+    ),
+    GoRoute(path: '/words/core', builder: (_, _) => const CoreWordsPage()),
+    GoRoute(
+      path: '/words/set/:i',
+      builder: (_, s) =>
+          WordSetPage(index: int.parse(s.pathParameters['i']!)),
+    ),
+    GoRoute(
+      path: '/surah/:n',
+      builder: (_, s) =>
+          SurahReaderPage(number: int.parse(s.pathParameters['n']!)),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
         StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/home', builder: (_, _) => const CalculatorPage()),
-          ],
+          routes: [GoRoute(path: '/learn', builder: (_, _) => const LearnPage())],
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(path: '/tools', builder: (_, _) => const ToolsPage()),
+            GoRoute(path: '/alphabet', builder: (_, _) => const AlphabetPage()),
           ],
         ),
         StatefulShellBranch(
+          routes: [GoRoute(path: '/words', builder: (_, _) => const WordsPage())],
+        ),
+        StatefulShellBranch(
           routes: [
-            GoRoute(path: '/tracker', builder: (_, _) => const TrackerPage()),
+            GoRoute(path: '/read', builder: (_, _) => const SurahListPage()),
           ],
         ),
         StatefulShellBranch(
@@ -64,8 +71,8 @@ final _router = GoRouter(
   ],
 );
 
-class ZakatApp extends ConsumerWidget {
-  const ZakatApp({super.key});
+class NooraniApp extends ConsumerWidget {
+  const NooraniApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -86,8 +93,9 @@ class ZakatApp extends ConsumerWidget {
       supportedLocales: [for (final c in supportedLangCodes) Locale(c)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(textScaler: TextScaler.linear(app.textScale)),
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(app.textScale),
+        ),
         child: Theme(
           data: AppTheme.forLang(
             Theme.of(context),
@@ -98,7 +106,7 @@ class ZakatApp extends ConsumerWidget {
             color: Theme.of(context).colorScheme.surface,
             child: Center(
               child: ConstrainedBox(
-                // Keeps phone-style layouts readable on tablets and iPad.
+                // Keeps phone-style layouts readable on tablets.
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: child!,
               ),
@@ -120,17 +128,6 @@ class _Shell extends StatefulWidget {
 
 class _ShellState extends State<_Shell> {
   DateTime? _lastBack;
-
-  @override
-  void initState() {
-    super.initState();
-    // Re-plan reminders on launch, so next year's date is always queued.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final app = ProviderScope.containerOf(context).read(appProvider);
-      if (app.reminders) syncReminders(context, app);
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -167,19 +164,22 @@ class _ShellState extends State<_Shell> {
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
             NavigationDestination(
-              icon: const Icon(Icons.calculate_outlined),
-              selectedIcon: const Icon(Icons.calculate),
-              label: context.t('navCalc'),
+              icon: const Icon(Icons.school_outlined),
+              selectedIcon: const Icon(Icons.school),
+              label: context.t('navLearn'),
             ),
             NavigationDestination(
-              icon: const Icon(Icons.grid_view_outlined),
-              selectedIcon: const Icon(Icons.grid_view_rounded),
-              label: context.t('navTools'),
+              icon: const Icon(Icons.abc),
+              label: context.t('navAlphabet'),
             ),
             NavigationDestination(
-              icon: const Icon(Icons.event_note_outlined),
-              selectedIcon: const Icon(Icons.event_note),
-              label: context.t('navTracker'),
+              icon: const Icon(Icons.translate),
+              label: context.t('navWords'),
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.menu_book_outlined),
+              selectedIcon: const Icon(Icons.menu_book),
+              label: context.t('navRead'),
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),

@@ -1,12 +1,21 @@
-# Noorani Qaida & Quran Reading (work in progress)
+# Noorani Qaida & Quran Reading
 
-Flutter app: Noorani Qaida (17 lessons), Arabic alphabet, frequent Quranic words, surah reading drills. UI planned in 8 languages (EN, UR, AR, TR, ID, FR, DE, ES).
+Flutter app (working name): Noorani Qaida in 17 lessons, Arabic letters, frequent Quranic words, and a surah reader with per-ayah audio. UI in 8 languages (EN, UR, AR, TR, ID, FR, DE, ES).
 
-**Status: WIP, does not build yet.** Data layer, curriculum, store, quiz and lesson screens are written. Still missing: l10n strings (8 languages), remaining screens, app/main rewrite from the zakat template. Do not run release workflows.
+## Status
+Analyze and tests pass locally. Not published. The package id, app name and price tiers are working names.
+Missing: Qaida recorded audio (see below), Quran Foundation word-by-word data, MSA starter, store graphics, translations of the store text, review of the word glosses by a native and religious reviewer.
+
+## Build
+- RevenueCat keys: `--dart-define=RC_ANDROID_KEY=... --dart-define=RC_IOS_KEY=...` (entitlement `pro`). Without a key everything is unlocked.
+- AdMob ids go in `lib/core/config/ad_config.dart`. Release builds show no ads until they are set. Never reuse another app's ids.
+- Signing keys and store upload are the owner's. `android_release.yml` is the template release workflow; do not run it before the owner confirms.
 
 ## Data and licences
-- Quran text: Tanzil Uthmani, verbatim, CC BY 3.0 (https://tanzil.net/docs/text_license). Credit must stay in the app.
-- Recitation: streamed from the Islamic Network CDN (https://alquran.cloud/terms-and-conditions), not bundled.
-- Word frequency: computed from the Tanzil text. No Quranic Arabic Corpus data (GPL / non-commercial).
-- Translations: not used. Word glosses in assets/data/vocab.json are drafts needing native and religious review.
+- Quran text: Tanzil Uthmani, verbatim, CC BY 3.0 (https://tanzil.net/docs/text_license). Credit stays in the app.
+- Recitation: streamed from the Islamic Network CDN (https://alquran.cloud/terms-and-conditions), not bundled. `AudioService` is the single place to swap the source.
+- Word frequency: counted by `tool/gen_data.py` from the Tanzil text. No Quranic Arabic Corpus data (GPL, non-commercial).
+- Translations: not used (Tanzil translations are non-commercial).
+- Word glosses (`assets/data/vocab.json`): own drafts, need review.
 - Font: Amiri Quran (OFL).
+- Strings: edit `tool/s*.py`, then run `python3 tool/strings.py` (generates `lib/core/l10n/strings_*.dart`).

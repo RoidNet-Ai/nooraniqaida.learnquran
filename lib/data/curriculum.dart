@@ -106,7 +106,7 @@ List<DrillItem> lessonItems(int n) {
           for (final e in tw.entries)
             DrillItem(
               l.id == 'alif' ? 'أ${e.key}' : '${l.ch}${e.key}',
-              '${l.carrierSound}${l.id == 'alif' ? '' : ''}${e.value}',
+              '${l.carrierSound}${e.value}',
             ),
       ];
     case 8:
