@@ -1,0 +1,108 @@
+name: Firebase register apps and export config
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firebase:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_PROJECT: roidnet-ai
+      ANDROID_PACKAGE: com.roidnet.nooraniqaida.learnquran
+      IOS_BUNDLE: com.roidnet.nooraniqaida.learnquran
+    steps:
+      - name: Authenticate and register Android app
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "$SA_JSON" ]; then echo "FIREBASE_SA_JSON is empty or not available"; exit 1; fi
+          KEY="$RUNNER_TEMP/sa.json"
+          umask 077
+          printf '%s' "$SA_JSON" > "$KEY"
+          echo "secret length: ${#SA_JSON} chars, lines: $(printf '%s' "$SA_JSON" | wc -l)"
+          echo "first char is brace: $([ "${SA_JSON:0:1}" = '{' ] && echo yes || echo no), last char is brace: $([ "${SA_JSON: -1}" = '}' ] && echo yes || echo no)"
+          if ! jq -e . "$KEY" >/dev/null 2>&1; then
+            D=$(printf '%s' "$SA_JSON" | base64 -d 2>/dev/null || true)
+            if printf '%s' "$D" | jq -e .type >/dev/null 2>&1; then echo "secret looks base64 encoded JSON"; printf '%s' "$D" > "$KEY"; else echo "secret is not valid JSON (and not base64 JSON)"; exit 1; fi
+          fi
+          echo "service account: $(jq -r '.client_email' "$KEY")  type: $(jq -r '.type' "$KEY")"
+          gcloud auth activate-service-account --key-file="$KEY" >/dev/null 2>&1
+          TOKEN=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/firebase 2>/dev/null || gcloud auth print-access-token)
+          echo "::add-mask::$TOKEN"
+          API=https://firebase.googleapis.com/v1beta1
+          code=$(curl -s -o proj.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT")
+          echo "get project: HTTP $code"
+          jq -r '"projectId=\(.projectId // "-") state=\(.state // "-") error=\(.error.message // "-")"' proj.json
+          [ "$code" = 200 ] || exit 1
+          code=$(curl -s -o apps.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/androidApps")
+          echo "list android apps: HTTP $code"
+          jq -r '"error=\(.error.message // "-")"' apps.json
+          [ "$code" = 200 ] || exit 1
+          APP=$(jq -r --arg p "$ANDROID_PACKAGE" '[.apps[]? | select(.packageName==$p) | .appId][0] // empty' apps.json)
+          if [ -z "$APP" ]; then
+            echo "app not registered, creating"
+            code=$(curl -s -o create.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"packageName\":\"$ANDROID_PACKAGE\",\"displayName\":\"Noorani Qaida\"}" "$API/projects/$FIREBASE_PROJECT/androidApps")
+            echo "create app: HTTP $code"
+            jq -r '"error=\(.error.message // "-")"' create.json
+            [ "$code" = 200 ] || exit 1
+            OP=$(jq -r '.name' create.json)
+            for i in $(seq 1 20); do
+              curl -s -H "Authorization: Bearer $TOKEN" "$API/$OP" > op.json
+              [ "$(jq -r '.done // false' op.json)" = true ] && break
+              sleep 3
+            done
+            jq -r '"operation done=\(.done // false) error=\(.error.message // "-")"' op.json
+            APP=$(jq -r '.response.appId // empty' op.json)
+          else
+            echo "app already registered"
+          fi
+          [ -n "$APP" ] || { echo "no appId"; exit 1; }
+          echo "appId: $APP"
+          code=$(curl -s -o cfg.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/androidApps/$APP/config")
+          echo "get config: HTTP $code"
+          [ "$code" = 200 ] || { jq -r '.error.message' cfg.json; exit 1; }
+          jq -r '.configFilename' cfg.json
+          jq -r '.configFileContents' cfg.json | base64 -d > google-services.json
+          jq -r '"config: project_id=\(.project_info.project_id) package=\(.client[0].client_info.android_client_info.package_name) clients=\(.client|length)"' google-services.json
+          mkdir -p out && cp google-services.json out/google-services.json
+          # iOS app
+          code=$(curl -s -o iapps.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps")
+          echo "list ios apps: HTTP $code"
+          [ "$code" = 200 ] || { jq -r '.error.message' iapps.json; exit 1; }
+          IAPP=$(jq -r --arg p "$IOS_BUNDLE" '[.apps[]? | select(.bundleId==$p) | .appId][0] // empty' iapps.json)
+          if [ -z "$IAPP" ]; then
+            echo "ios app not registered, creating"
+            code=$(curl -s -o icreate.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"bundleId\":\"$IOS_BUNDLE\",\"displayName\":\"Noorani Qaida\"}" "$API/projects/$FIREBASE_PROJECT/iosApps")
+            echo "create ios app: HTTP $code"
+            [ "$code" = 200 ] || { jq -r '.error.message' icreate.json; exit 1; }
+            OP=$(jq -r '.name' icreate.json)
+            for i in $(seq 1 20); do
+              curl -s -H "Authorization: Bearer $TOKEN" "$API/$OP" > iop.json
+              [ "$(jq -r '.done // false' iop.json)" = true ] && break
+              sleep 3
+            done
+            IAPP=$(jq -r '.response.appId // empty' iop.json)
+          else
+            echo "ios app already registered"
+          fi
+          [ -n "$IAPP" ] || { echo "no ios appId"; exit 1; }
+          echo "ios appId: $IAPP"
+          code=$(curl -s -o icfg.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps/$IAPP/config")
+          echo "get ios config: HTTP $code"
+          [ "$code" = 200 ] || { jq -r '.error.message' icfg.json; exit 1; }
+          jq -r '.configFileContents' icfg.json | base64 -d > out/GoogleService-Info.plist
+          grep -c BUNDLE_ID out/GoogleService-Info.plist || true
+          rm -f "$KEY" google-services.json cfg.json icfg.json
+      - name: Upload client config (not secret keys)
+        uses: actions/upload-artifact@v4
+        with:
+          name: firebase-client-config
+          path: out/
+          retention-days: 1
