@@ -18,7 +18,7 @@ Fit means: fit for this app (exact Madinah Hafs text, per-ayah audio, no bundled
 
 | Rank | Source | Body | Licence | Fit |
 |---|---|---|---|---|
-| 1 | Islamic Network CDN via https://alquran.cloud/api (**opened**), current in the app | AlQuran Cloud | Terms page not found (https://alquran.cloud/terms returned not found). **Not verified.** | In use, per-ayah streaming. Need written confirmation of terms before release. |
+| 1 | Islamic Network CDN via https://alquran.cloud/api (**opened**), current in the app | AlQuran Cloud (Islamic Network) | Terms opened: https://alquran.cloud/terms-and-conditions (updated 13 Nov 2026): API, text and audio CDN free, no key. Recitations remain the copyright of the reciters; streaming, embedding and download allowed for personal and educational use; **in a commercial product the reciters may ask you to remove them.** Please cache audio. | In use, per-ayah streaming. Risk to decide: this app has ads and IAP, so it is a commercial product under those terms. Options: ask Islamic Network (contact on their site) for written permission, or switch to a source with explicit commercial terms. |
 | 2 | EveryAyah, https://everyayah.com/recitations_ayat.html (**opened**) | Lists dozens of reciters (Husary, Minshawi, Sudais, Basfar and others) with per-ayah files | No licence text on the pages I read: **not verified** | Good per-ayah structure. |
 | 3 | QuranicAudio, https://quranicaudio.com/ (**opened**) | Surah-level recitations by known reciters (Afasy, Minshawi and others) | **Not verified** | Surah files, not per ayah. |
 | 4 | QUL audio, https://qul.tarteel.ai/ (**opened**): 73 unsegmented and 58 segmented sets with word timestamps | Tarteel | Per-resource, **not verified** | Useful if word highlighting is wanted later. |
@@ -46,4 +46,4 @@ Fit means: fit for this app (exact Madinah Hafs text, per-ayah audio, no bundled
 ## What this means for the gate
 - Legal today: Tanzil text with notice and link (CC BY 3.0, verbatim).
 - Most authoritative: KFGQPC. Needs the user's permission request.
-- Next step I can take if told to: read the licence of each QUL resource that carries KFGQPC-derived text, and read the AlQuran Cloud and EveryAyah terms by email or contact page. No accounts were created and nothing was downloaded for this list.
+- Next step I can take if told to: read the licence of each QUL resource that carries KFGQPC-derived text, and ask Islamic Network about commercial use of the recitations, and read the EveryAyah terms by contact page. No accounts were created and nothing was downloaded for this list.
