@@ -35,7 +35,7 @@ Also seen only as search excerpts: Noorani Qaida with audio (Anam Hossain, 4.8, 
 ## 4. How we beat the best one (honest, current build only)
 Beat: one path from the first letter to reading the Quran. 17 Qaida lessons, 28 letters with all forms,
 a 114-surah reader (Tanzil text) with a word-reading drill, 1,500 frequent Quranic word forms, 94 core words,
-8 UI languages. Light ad load by design; ads not in lessons (check before release).
+8 UI languages.
 Do not beat yet: Learn Quran Tajwid on tajweed depth and scholar certification; QuranStart on quizzes with
 no ads; nobody on recitation feedback (not built).
 Content correctness is not certified by a scholar. Word glosses are drafts that need review.
