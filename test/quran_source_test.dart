@@ -1,0 +1,91 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:noorani_qaida/data/quran_repo.dart';
+import 'package:noorani_qaida/data/surah_meta.dart';
+
+/// Guards the Quran text: it must stay byte-identical to the Tanzil file
+/// (Uthmani v1.1, CC BY 3.0) that was added to the repo. Any edit, whether
+/// by hand or by a script, fails this test. To update the text, download a
+/// new file from tanzil.net, review the change, then update [_sha256].
+const _sha256 =
+    'bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final file = File('assets/data/quran_uthmani.txt');
+
+  test('Quran text file is byte-identical to the pinned Tanzil file', () {
+    expect(sha256.convert(file.readAsBytesSync()).toString(), _sha256);
+  });
+
+  test('Tanzil copyright block and Uthmani header are intact', () {
+    final head = file.readAsLinesSync().where((l) => l.startsWith('#')).join('\n');
+    expect(head, contains('Tanzil Quran Text (Uthmani'));
+    expect(head, contains('Creative Commons Attribution 3.0'));
+    expect(head, contains('CHANGING IT IS NOT ALLOWED'));
+  });
+
+  test('6236 ayahs, in order, with the official counts per surah', () {
+    final lines = utf8
+        .decode(file.readAsBytesSync())
+        .split('\n')
+        .where((l) => l.isNotEmpty && !l.startsWith('#'))
+        .toList();
+    expect(lines.length, 6236);
+    var i = 0;
+    for (final s in surahMeta) {
+      for (var a = 1; a <= s.ayahCount; a++) {
+        expect(lines[i++].startsWith('${s.number}|$a|'), true, reason: '${s.number}:$a');
+      }
+    }
+  });
+
+  test('only Arabic letters, marks and spaces appear in the text', () {
+    final ok = RegExp(r'^[\u0621-\u063A\u0640-\u0655\u0670\u0671\u06DC\u06DF-\u06E8\u06EA-\u06ED ]+$');
+    for (final l in file.readAsLinesSync()) {
+      if (l.startsWith('#') || l.isEmpty) continue;
+      expect(ok.hasMatch(l.split('|')[2]), true, reason: l.split('|').take(2).join(':'));
+    }
+  });
+
+  test('the reader returns the file text unchanged', () async {
+    final r = QuranRepo.instance;
+    await r.load();
+    final byKey = <String, String>{};
+    for (final l in file.readAsLinesSync()) {
+      if (l.startsWith('#') || l.isEmpty) continue;
+      final p = l.split('|');
+      byKey['${p[0]}:${p[1]}'] = p[2];
+    }
+    for (final s in surahMeta) {
+      for (var a = 1; a <= s.ayahCount; a++) {
+        final src = byKey['${s.number}:$a']!;
+        final got = r.ayah(s.number, a);
+        // Only the bismillah that Tanzil prefixes to ayah 1 may be removed.
+        expect(src.endsWith(got), true, reason: '${s.number}:$a');
+        if (got != src) {
+          expect(a, 1);
+          final removed = src.substring(0, src.length - got.length).trim();
+          String letters(String t) => t.replaceAll(RegExp(r'[^\u0621-\u064A\u0671 ]'), '');
+          expect(letters(removed), letters(byKey['1:1']!), reason: '${s.number}:1');
+        }
+      }
+    }
+  });
+
+  test('every word in the frequency list occurs in the Quran text', () async {
+    final r = QuranRepo.instance;
+    await r.load();
+    final words = <String>{};
+    for (final l in file.readAsLinesSync()) {
+      if (l.startsWith('#') || l.isEmpty) continue;
+      words.addAll(l.split('|')[2].split(' '));
+    }
+    for (final w in r.frequent) {
+      expect(words.contains(w.text), true, reason: w.text);
+    }
+  });
+}
