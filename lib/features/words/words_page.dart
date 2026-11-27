@@ -184,16 +184,11 @@ class WordSetPage extends StatelessWidget {
                     style: AppText.arabic(30),
                   ),
                   subtitle: Text(
-                    '${u == null ? '' : '${joinLat(u)}  '}'
-                    '${context.t('timesInQuran', {'n': '${w.count}'})}',
+                    '${u == null ? '' : '${joinLat(u)}\n'}'
+                    '${context.t('timesInQuran', {'n': '${w.count}'})}\n'
+                    '${context.t('firstSeen', {'s': '${w.surah}', 'a': '${w.ayah}'})}',
                   ),
-                  trailing: Text(
-                    context.t('firstSeen', {
-                      's': '${w.surah}',
-                      'a': '${w.ayah}',
-                    }),
-                    style: const TextStyle(fontSize: 11),
-                  ),
+                  isThreeLine: true,
                 );
               },
             ),

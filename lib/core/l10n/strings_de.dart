@@ -7,7 +7,7 @@ const Map<String, String> deStrings = {
   'navAlphabet': 'Buchstaben',
   'navWords': 'Wörter',
   'navRead': 'Lesen',
-  'navSettings': 'Einstellungen',
+  'navSettings': 'Optionen',
   'pressBackAgain': 'Zum Beenden erneut zurück drücken',
   'ob1Title': 'Starte bei null',
   'ob1Body': '17 kurze Lektionen der Nuraniya-Kaida führen von den Buchstaben zum Lesen vokalisierter Wörter.',

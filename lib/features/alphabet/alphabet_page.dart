@@ -29,7 +29,7 @@ class AlphabetPage extends ConsumerWidget {
               maxCrossAxisExtent: 100,
               mainAxisSpacing: 8,
               crossAxisSpacing: 8,
-              childAspectRatio: 0.9,
+              childAspectRatio: 0.66,
             ),
             itemCount: letters.length,
             itemBuilder: (_, i) => ReadTile(

@@ -61,7 +61,7 @@ class LessonPage extends ConsumerWidget {
                     maxCrossAxisExtent: lesson.n == 2 || lesson.n == 13 ? 150 : 104,
                     mainAxisSpacing: 8,
                     crossAxisSpacing: 8,
-                    childAspectRatio: lesson.n == 2 || lesson.n == 13 ? 1.3 : 0.95,
+                    childAspectRatio: lesson.n == 2 || lesson.n == 13 ? 1.1 : 0.7,
                   ),
                   itemCount: items.length,
                   itemBuilder: (_, i) {

@@ -12,7 +12,7 @@ K('navLearn','Learn','تعلّم','Öğren','سیکھیں','Belajar','Apprendre'
 K('navAlphabet','Letters','الحروف','Harfler','حروف','Huruf','Lettres','Buchstaben','Letras')
 K('navWords','Words','الكلمات','Kelimeler','الفاظ','Kata','Mots','Wörter','Palabras')
 K('navRead','Read','اقرأ','Oku','پڑھیں','Baca','Lire','Lesen','Leer')
-K('navSettings','Settings','الإعدادات','Ayarlar','ترتیبات','Pengaturan','Réglages','Einstellungen','Ajustes')
+K('navSettings','Settings','الإعدادات','Ayarlar','ترتیبات','Pengaturan','Réglages','Optionen','Ajustes')
 K('pressBackAgain','Press back again to exit','اضغط رجوع مرة أخرى للخروج','Çıkmak için tekrar geri basın','باہر نکلنے کے لیے دوبارہ بیک دبائیں','Tekan kembali sekali lagi untuk keluar','Appuyez encore sur retour pour quitter','Zum Beenden erneut zurück drücken','Pulsa atrás otra vez para salir')
 # onboarding
 K('ob1Title','Start from zero','ابدأ من الصفر','Sıfırdan başlayın','صفر سے شروع کریں','Mulai dari nol','Partez de zéro','Starte bei null','Empieza desde cero')
