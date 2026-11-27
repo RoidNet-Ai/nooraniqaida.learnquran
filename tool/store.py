@@ -27,7 +27,7 @@ GOOD TO KNOW
 - This is a learning aid. Latin readings are simplified. A teacher is the best way to learn exact pronunciation and tajweed.
 - Quran text: Tanzil Project (tanzil.net), unmodified. Audio: Islamic Network.
 - No Quran translation is included.
-- Languages: English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish.''')
+- Languages: English, Urdu, Arabic, Turkish, Indonesian, French, German.''')
 D['ar'] = dict(
  title='القاعدة النورانية والقرآن',
  short='تعلّم الحروف العربية واقرأ القرآن خطوة بخطوة، مع قارئ لكل آية.',
@@ -53,7 +53,7 @@ D['ar'] = dict(
 - هذا تطبيق للمساعدة على التعلّم. القراءة باللاتينية مبسّطة. وأفضل طريق لإتقان النطق والتجويد هو المعلّم.
 - نص القرآن: مشروع تنزيل (tanzil.net) دون تعديل. الصوت: Islamic Network.
 - لا تتضمن النسخة ترجمة للقرآن.
-- اللغات: الإنجليزية والأردية والعربية والتركية والإندونيسية والفرنسية والألمانية والإسبانية.''')
+- اللغات: الإنجليزية والأردية والعربية والتركية والإندونيسية والفرنسية والألمانية.''')
 D['tr'] = dict(
  title='Nuranî Kaide ve Kur\'an Okuma',
  short='Arap harflerini öğrenin, Kur\'an\'ı adım adım okuyun; her âyet için bir kâri.',
@@ -79,7 +79,7 @@ BİLMENİZDE FAYDA VAR
 - Bu bir öğrenme yardımcısıdır. Latin harfli okunuşlar basitleştirilmiştir. Tam telaffuz ve tecvid için en iyisi bir hocadır.
 - Kur\'an metni: Tanzil Projesi (tanzil.net), değiştirilmemiş. Ses: Islamic Network.
 - Kur\'an meali dahil değildir.
-- Diller: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca.''')
+- Diller: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca.''')
 D['ur'] = dict(
  title='نورانی قاعدہ اور قرآن پڑھنا',
  short='عربی حروف سیکھیں اور قرآن قدم بہ قدم پڑھیں، ہر آیت کے لیے قاری کے ساتھ۔',
@@ -105,7 +105,7 @@ D['ur'] = dict(
 - یہ سیکھنے کا ذریعہ ہے۔ لاطینی تلفظ آسان بنایا گیا ہے۔ درست تلفظ اور تجوید کے لیے استاد سب سے بہتر ہے۔
 - قرآنی متن: تنزیل پروجیکٹ (tanzil.net)، بغیر تبدیلی۔ آڈیو: Islamic Network۔
 - قرآن کا ترجمہ شامل نہیں۔
-- زبانیں: انگریزی، اردو، عربی، ترکی، انڈونیشی، فرانسیسی، جرمن، ہسپانوی۔''')
+- زبانیں: انگریزی، اردو، عربی، ترکی، انڈونیشی، فرانسیسی، جرمن۔''')
 D['id'] = dict(
  title='Qaida Nurani & Baca Quran',
  short='Belajar huruf Arab dan membaca Quran bertahap, dengan audio qari tiap ayat.',
@@ -131,7 +131,7 @@ PERLU DIKETAHUI
 - Ini alat bantu belajar. Bacaan Latin disederhanakan. Guru adalah cara terbaik untuk lafal dan tajwid yang tepat.
 - Teks Quran: Proyek Tanzil (tanzil.net), tanpa perubahan. Audio: Islamic Network.
 - Terjemahan Quran tidak disertakan.
-- Bahasa: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol.''')
+- Bahasa: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman.''')
 D['fr'] = dict(
  title='Qaida Nourania & Coran',
  short='Apprenez les lettres arabes et lisez le Coran pas à pas, avec audio par verset.',
@@ -157,7 +157,7 @@ BON À SAVOIR
 - Application d\'aide à l\'apprentissage. Les lectures en lettres latines sont simplifiées. Un enseignant reste le meilleur moyen d\'apprendre la prononciation et le tajwid exacts.
 - Texte coranique : projet Tanzil (tanzil.net), non modifié. Audio : Islamic Network.
 - Aucune traduction du Coran n\'est incluse.
-- Langues : anglais, ourdou, arabe, turc, indonésien, français, allemand, espagnol.''')
+- Langues : anglais, ourdou, arabe, turc, indonésien, français, allemand.''')
 D['de'] = dict(
  title='Nuraniya-Kaida & Koranlesen',
  short='Arabische Buchstaben lernen, den Koran Schritt für Schritt lesen, mit Audio.',
@@ -183,7 +183,7 @@ GUT ZU WISSEN
 - Dies ist eine Lernhilfe. Lateinische Lesungen sind vereinfacht. Für genaue Aussprache und Tadschwid ist ein Lehrer am besten.
 - Korantext: Tanzil-Projekt (tanzil.net), unverändert. Audio: Islamic Network.
 - Keine Koranübersetzung enthalten.
-- Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch, Spanisch.''')
+- Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch.''')
 D['es'] = dict(
  title='Qaida Nurania y Corán',
  short='Aprende las letras árabes y lee el Corán paso a paso, con audio por aleya.',
@@ -209,7 +209,7 @@ CONVIENE SABER
 - Es una ayuda de estudio. Las lecturas en letras latinas están simplificadas. Un maestro es lo mejor para la pronunciación y el tayuid exactos.
 - Texto coránico: Proyecto Tanzil (tanzil.net), sin modificar. Audio: Islamic Network.
 - No incluye traducción del Corán.
-- Idiomas: inglés, urdu, árabe, turco, indonesio, francés, alemán, español.''')
+- Idiomas: inglés, urdu, árabe, turco, indonesio, francés, alemán.''')
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'store')
 for l, d in D.items():

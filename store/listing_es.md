@@ -29,4 +29,4 @@ CONVIENE SABER
 - Es una ayuda de estudio. Las lecturas en letras latinas están simplificadas. Un maestro es lo mejor para la pronunciación y el tayuid exactos.
 - Texto coránico: Proyecto Tanzil (tanzil.net), sin modificar. Audio: Islamic Network.
 - No incluye traducción del Corán.
-- Idiomas: inglés, urdu, árabe, turco, indonesio, francés, alemán, español.
+- Idiomas: inglés, urdu, árabe, turco, indonesio, francés, alemán.

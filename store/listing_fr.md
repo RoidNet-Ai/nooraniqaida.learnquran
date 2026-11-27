@@ -29,4 +29,4 @@ BON À SAVOIR
 - Application d'aide à l'apprentissage. Les lectures en lettres latines sont simplifiées. Un enseignant reste le meilleur moyen d'apprendre la prononciation et le tajwid exacts.
 - Texte coranique : projet Tanzil (tanzil.net), non modifié. Audio : Islamic Network.
 - Aucune traduction du Coran n'est incluse.
-- Langues : anglais, ourdou, arabe, turc, indonésien, français, allemand, espagnol.
+- Langues : anglais, ourdou, arabe, turc, indonésien, français, allemand.

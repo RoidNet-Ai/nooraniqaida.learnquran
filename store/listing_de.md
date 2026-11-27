@@ -29,4 +29,4 @@ GUT ZU WISSEN
 - Dies ist eine Lernhilfe. Lateinische Lesungen sind vereinfacht. Für genaue Aussprache und Tadschwid ist ein Lehrer am besten.
 - Korantext: Tanzil-Projekt (tanzil.net), unverändert. Audio: Islamic Network.
 - Keine Koranübersetzung enthalten.
-- Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch, Spanisch.
+- Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch.

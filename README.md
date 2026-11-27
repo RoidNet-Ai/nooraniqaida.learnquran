@@ -1,6 +1,6 @@
 # Noorani Qaida & Quran Reading
 
-Flutter app (working name): Noorani Qaida in 17 lessons, Arabic letters, frequent Quranic words, and a surah reader with per-ayah audio. UI in 8 languages (EN, UR, AR, TR, ID, FR, DE, ES).
+Flutter app (working name): Noorani Qaida in 17 lessons, Arabic letters, frequent Quranic words, and a surah reader with per-ayah audio. UI in 8 languages in code (EN, UR, AR, TR, ID, FR, DE, ES); store listing claims 7 (Spanish has no demand evidence yet).
 
 ## Status
 Analyze and tests pass locally. Not published. The package id, app name and price tiers are working names.

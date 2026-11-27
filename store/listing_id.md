@@ -29,4 +29,4 @@ PERLU DIKETAHUI
 - Ini alat bantu belajar. Bacaan Latin disederhanakan. Guru adalah cara terbaik untuk lafal dan tajwid yang tepat.
 - Teks Quran: Proyek Tanzil (tanzil.net), tanpa perubahan. Audio: Islamic Network.
 - Terjemahan Quran tidak disertakan.
-- Bahasa: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol.
+- Bahasa: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman.

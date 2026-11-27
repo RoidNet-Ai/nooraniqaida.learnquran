@@ -29,4 +29,4 @@ GOOD TO KNOW
 - This is a learning aid. Latin readings are simplified. A teacher is the best way to learn exact pronunciation and tajweed.
 - Quran text: Tanzil Project (tanzil.net), unmodified. Audio: Islamic Network.
 - No Quran translation is included.
-- Languages: English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish.
+- Languages: English, Urdu, Arabic, Turkish, Indonesian, French, German.

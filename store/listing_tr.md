@@ -29,4 +29,4 @@ BİLMENİZDE FAYDA VAR
 - Bu bir öğrenme yardımcısıdır. Latin harfli okunuşlar basitleştirilmiştir. Tam telaffuz ve tecvid için en iyisi bir hocadır.
 - Kur'an metni: Tanzil Projesi (tanzil.net), değiştirilmemiş. Ses: Islamic Network.
 - Kur'an meali dahil değildir.
-- Diller: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca.
+- Diller: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca.
