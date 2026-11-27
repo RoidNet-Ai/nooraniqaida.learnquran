@@ -17,6 +17,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final file = File('assets/data/quran_uthmani.txt');
 
+  quranVerificationRecord();
   test('Quran text file is byte-identical to the pinned Tanzil file', () {
     expect(sha256.convert(file.readAsBytesSync()).toString(), _sha256);
   });
@@ -87,5 +88,16 @@ void main() {
     for (final w in r.frequent) {
       expect(words.contains(w.text), true, reason: w.text);
     }
+  });
+}
+
+void quranVerificationRecord() {
+  test('KFGQPC comparison record matches the current Quran text file', () {
+    final rec = jsonDecode(File('docs/quran_verification.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final h = sha256.convert(File('assets/data/quran_uthmani.txt').readAsBytesSync()).toString();
+    expect(rec['tanzil_file_sha256'], h,
+        reason: 'text changed: re-run tool/compare_kfgqpc.py');
+    expect(rec['ayahs_compared'], 6236);
   });
 }
