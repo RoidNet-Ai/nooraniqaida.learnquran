@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// PNGs made by screenshot_test.dart. Run:
 ///   flutter test --tags screenshots test/screenshot_test.dart
 ///   flutter test --tags screenshots test/marketing_test.dart
-/// Output: store/screenshots/<lang>/*.png and store/feature/<lang>.png
+/// Output: store/screenshots/LANG/ and store/feature/LANG.png
 
 const _green = Color(0xFF0F6B4F);
 const _deep = Color(0xFF052A1F);
