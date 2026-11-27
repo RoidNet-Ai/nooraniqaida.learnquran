@@ -9,58 +9,54 @@ Elif Ba: Kuran Öğrenme
 ## Short description (76/80)
 Elif Ba dersleriyle Kuran öğrenme: Arap harflerini öğrenin, adım adım okuyun
 
-## Full description (3872/4000)
+## Full description (3800/4000)
 🌟 Elif Ba: Sıfırdan Kuran Öğrenme
 
-Elif Ba derslerine bugün başlayın ve Kuran öğrenme yolculuğunuzu ilk harften başlatın. Bu Elif Ba uygulaması yeni başlayanlar için hazırlandı: öğretmen şart değil, Arapça bilmeniz gerekmez. Arap alfabesini öğrenin, kısa derslerle çalışın ve adım adım Kuran'ın kendisini okumaya geçin. Kuran öğreniyorum diyenler için net bir plan, tek uygulamada.
+Kuran okumak istiyorsunuz ama harfleri henüz bilmiyorsunuz. Bu uygulama ilk harften başlar ve sizi kısa derslerle Kuran'ın kendisine götürür. Klasik Elif Ba ve Noorani Qaida yöntemini izler; böylece yanınızda öğretmen olmadan ve hiç Arapça bilmeden evinizde öğrenebilirsiniz. Yeni başlayanlar, çocuklar ve baştan başlamak isteyen yetişkinler aynı yerden yola çıkar.
 
-✅ Noorani Qaida yöntemiyle 17 Elif Ba dersi, ilk harften okuma kurallarına kadar
-✅ Arap alfabesi: 28 harf ve her harfin dört şekli
-✅ Kuran öğrenme: Kuran'da en sık geçen kelimeleri öğrenin
-✅ Kuran öğreniyorum: 114 sûrenin tamamı aynı uygulamada
-✅ Her derste sınav, günlük seri ve tekrar sınavı
+✅ Noorani Qaida yöntemine dayanan 17 ders, ilk harften okuma kurallarına kadar
+✅ Arap alfabesinin 28 harfi ve her harfin dört şekli
+✅ Kuran'da en sık geçen kelimeler ve sınavlar
+✅ Aynı uygulamada okunacak 114 sûrenin tamamı
+✅ Her dersten sonra sınav, günlük seri ve tekrar sınavı
 
-📖 Elif Ba Dersleri, Adım Adım
+📖 Adım Adım Dersler
 
-Elif Ba, Kuran öğrenmenin klasik ilk basamağıdır. Bu Elif Ba uygulamasında Noorani Qaida yöntemi 17 kısa derse bölündü. Önce Arap alfabesi, sonra harflerin şekilleri, ardından kısa ve uzun harekeler, tenvin, sükûn ve şedde gelir. Sonraki derslerde nun ve mim kuralları ile güneş ve ay harfleri vardır. Her Elif Ba dersi bir sınavla biter; ne zaman ilerleyeceğinizi bilirsiniz.
+Elif Ba nesillerdir Kuran okumayı öğretiyor. Burada günün birkaç dakikasına sığacak kısa derslere bölündü. Önce harfleri, sonra şekillerini, ardından kısa ve uzun harekeleri öğrenirsiniz. Sonra tenvin, sükûn ve şedde gelir; son derslerde nun ve mim kuralları ile güneş ve ay harfleri anlatılır. Her ders kısa bir sınavla biter, böylece ne zaman ilerleyeceğinizi bilirsiniz.
 
-✅ Kuran öğrenme küçük adımlarla, günde birkaç dakika
-✅ Günlük seri Elif Ba çalışmanızı sürdürmenize yardım eder
-✅ Tekrar sınavı kaçırdığınız harf ve sesleri geri getirir
-✅ Elif Ba ders listesinden istediğiniz dersi seçin
+Günlük seri alışkanlık kazanmanıza yardım eder. Tekrar sınavı, kaçırdığınız harfleri ve sesleri geride bırakmak yerine size geri getirir. Dersleri sırayla izleyebilir ya da listeden istediğinizi seçebilirsiniz.
 
-🔤 Arap Alfabesi: Her Harf, Her Şekil
+🔤 Arap Alfabesi, Her Şekliyle
 
-Bir harf kelimenin başında, ortasında ve sonunda farklı görünür. Arap alfabesi sayfası her harfin dört şeklini ve zor seslere dair kısa bir not gösterir. Elif Ba dersleriyle birlikte kullanın. Kuran kelimelerine geçmeden önce Arap alfabesini öğrenmenin en kısa yoludur.
+Arapça bir harf kelimenin başında, ortasında ve sonunda farklı görünür; yeni başlayanların çoğu burada takılır. Alfabe sayfası her harfin dört şeklini, yeni öğrenenler için daha zor seslere dair kısa bir notla birlikte gösterir. Bir harfe yeniden bakmak istediğinizde bu sayfayı Elif Ba dersinin yanında açın.
 
 📚 Kuran Kelimeleri
 
-Kuran öğrenme sürecinde kelimeler 50'şerli setler halinde gelir; setler Kuran metninde en sık geçen kelime biçimlerinden alınmıştır. Çok yaygın kelimelerin kısa bir listesi tek kelimelik anlamlarla verilir. Sınavlar hem okumayı hem anlamı yoklar. Kuran öğreniyorum diyorsanız az ama sık çalışın.
+Harfleri okuyabildiğinizde kelimelere geçebilirsiniz. Uygulama, Kuran metninin kendisinden sayılan en sık geçen kelime biçimlerini 50'şerlik setler halinde öğretir. Çok yaygın kelimelerden oluşan kısa bir liste tek kelimelik anlamlarla gelir. Sınavlar hem okumayı hem anlamı yoklar; böylece kelime dağarcığınızı azar azar geliştirir ve okurken kelimeleri tanımaya başlarsınız.
 
-🕌 Kuran Öğreniyorum: 114 Sûreyi Okuyun
+🕌 114 Sûrenin Tamamını Okuyun
 
-Hazır olduğunuzda Kuran okuyucusunu açın. 114 sûrenin tamamı Uthmani yazıyla yer alır; her âyet için bir kâri vardır (internet üzerinden dinlenir). Okuduğunuz âyetleri işaretleyin, yazı boyutunu değiştirin, açık veya koyu temayı kullanın. Kuran öğrenme sakin olmalı; bu okuyucu sayfayı sade tutar.
+Hazır hissettiğinizde Kuran okuyucusunu açın. 114 sûrenin tamamı Osmani yazıyla burada, her âyet için bir kâriyle birlikte (internetten akış, bağlantı gerekir). Okuduğunuz âyetleri işaretleyin, yazı boyutunu gözünüze uygun ayarlayın, açık ve koyu mod arasında geçin. Sayfa sade ve sakin kalır, gözünüz metinde olur.
 
 🆓 Ücretsiz ve Pro
 
-ÜCRETSİZ: Kuran okuyucusunun tamamı, Elif Ba dersleri 1-8, ilk 30 temel kelime ve bir sık kelime seti. PRO tüm Elif Ba derslerini açar ve reklamları kaldırır. Aylık veya yıllık abonelik (ikisi de Google Play hesap ayarlarından iptal edene kadar otomatik yenilenir) ya da tek seferlik ömür boyu satın alma seçin.
+Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve bir sık kelime seti. Pro kalan dersleri açar ve reklamları kaldırır. Aylık ya da yıllık abonelik (ikisi de Google Play hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
 
 ℹ️ Bilmeniz Gerekenler
 
-Bu uygulama bir öğrenme yardımcısıdır. Latin harfli okunuşlar sadeleştirilmiştir; tam telaffuz ve tecvit için en güvenilir yol bir hocadır. Kuran metni: Tanzil Projesi (tanzil.net), değiştirilmemiştir. Ses: Islamic Network. Kuran meali dahil değildir. Uygulama dilleri: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca.
+Bu uygulama bir öğrenme yardımcısıdır. Seslerin gösterimindeki Latin harfleri basitleştirilmiştir; tam telaffuz ve tecvid için öğretmen hâlâ en sağlam yoldur. Kuran metni: Tanzil Projesi (tanzil.net), değiştirilmeden. Ses: Islamic Network. Kuran meali dahil değildir. Uygulama dilleri: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca.
 
-💡 Neden Bu Elif Ba Uygulaması
+💡 Öğrenenler Bu Yaklaşımı Neden Seviyor
 
-Başlamadan önce Arap alfabesini bilmeniz gerekmez. Elif Ba dersleri Arap alfabesini ilk harften öğretir; Kuran okuyucusu öğrendiklerinizi uygulamanız için hazırdır. Kuran öğreniyorum diyenlerin çoğu adımlar büyük olunca yarıda bırakır; bu yüzden her ders kısadır. Kendiniz, çocuklarınız ya da yeni Müslüman olmuş bir yakınınız için Kuran öğreniyorum diyorsanız Elif Ba yolu aynıdır: harf, ses, kelime, âyet.
+Başlamadan önce alfabeyi bilmeniz gerekmez. Her adım küçüktür, bu yüzden yarın devam etmek kolaydır; öğrendiğinizi kullanmak istediğinizde Kuran okuyucusu sizi bekler. Çocuğuna yardım etmek isteyen anne babaya, öğrenme fırsatı bulamamış yetişkine ve kendi başına okumak isteyen yeni Müslümana uygundur. Kuran öğrenmek isteyenler için sakin bir başlangıçtır.
 
-✅ Yetişkinler ve çocuklar için Kuran öğreniyorum yolu
-✅ Kuran öğreniyorum diyenler için uzun metin ve zor menü yok
-✅ Arap alfabesi ve Kuran kelimeleri tek yerde
-✅ Büyük, net Arapça yazı; açık ve koyu tema
+✅ Açık ve koyu modlu büyük, net Arapça metin
+✅ Harfler, sesler, kelimeler ve âyetler tek yerde
+✅ Uzun metinler ve zor menüler olmadan kısa dersler
 
-📲 Elif Ba'yı Hemen İndirin
+📲 Bugün Okumaya Başlayın
 
-Elif Ba'yı indirin, Kuran öğreniyorum yolculuğunuza başlayın, Kuran öğrenmeyi ve Arap alfabesini kendi hızınızda öğrenin. Elif Ba, Kuran öğreniyorum diyenler için sakin bir başlangıçtır.
+Elif Ba uygulamasını indirin, ilk dersi açın ve ilk harfleri bugün öğrenin. Kendi hızınızda ilerleyin.
 
 For support and inquiries: info@roidnet.com
 

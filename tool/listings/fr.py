@@ -6,53 +6,50 @@ PLAY = dict(
  short='Alphabet arabe : apprenez à lire le Coran pas à pas avec 17 leçons courtes',
  body='''🌟 Alphabet arabe : apprendre à lire le Coran à partir de zéro
 
-Commencez l'alphabet arabe dès aujourd'hui et apprenez à lire le Coran dès la première lettre. Cette application d'alphabet arabe est faite pour les débutants : pas besoin de professeur, pas besoin de connaître l'arabe. Apprenez les lettres arabes, suivez des leçons courtes et passez pas à pas à la lecture du Coran lui-même. Apprendre à lire le Coran avec un plan clair, dans une seule application.
+Vous voulez lire le Coran, mais vous ne connaissez pas encore les lettres. Cette application part de la toute première lettre et vous mène vers le Coran lui-même, une courte leçon après l'autre. Elle suit le Noorani Qaida, la méthode classique : vous apprenez chez vous, sans professeur à vos côtés et sans connaître l'arabe. Débutants, enfants et adultes qui reprennent à zéro partent du même point.
 
-✅ 17 leçons du Noorani Qaida, de la première lettre aux règles de lecture
-✅ Alphabet arabe : les 28 lettres arabes et leurs quatre formes
-✅ Apprendre à lire le Coran : les mots qui reviennent le plus souvent
-✅ Apprendre à lire le Coran : 114 sourates dans la même application
-✅ Quiz, série quotidienne et quiz de révision à chaque leçon
+✅ 17 leçons inspirées du Noorani Qaida, de la première lettre aux règles de lecture
+✅ L'alphabet arabe : les 28 lettres avec leurs quatre formes
+✅ Les mots les plus fréquents du Coran, avec des quiz
+✅ Les 114 sourates à lire dans la même application
+✅ Un quiz après chaque leçon, une série quotidienne et un quiz de révision
 
-📖 Leçons du Noorani Qaida, pas à pas
+📖 Les leçons, pas à pas
 
-Le Noorani Qaida est le premier livre classique pour apprendre à lire le Coran. Dans cette application, il devient 17 leçons courtes. Vous découvrez d'abord l'alphabet arabe, puis les formes des lettres arabes, puis les voyelles brèves et longues, le tanwin, le soukoun et la chadda. Ensuite viennent les règles du noun et du mim et les lettres solaires et lunaires. Chaque leçon d'alphabet arabe se termine par un quiz : vous savez quand passer à la suite.
+Ici, il est découpé en leçons courtes qui tiennent dans quelques minutes de votre journée. Vous découvrez d'abord les lettres, puis leurs formes, puis les voyelles brèves et longues. Viennent ensuite le tanwin, le soukoun et la chadda, et les dernières leçons couvrent les règles du noun et du mim ainsi que les lettres solaires et lunaires. Chaque leçon se termine par un court quiz, pour savoir quand passer à la suite.
 
-✅ Apprendre à lire le Coran par petites étapes, quelques minutes par jour
-✅ La série quotidienne maintient votre pratique de l'alphabet arabe
-✅ Le quiz de révision ramène les sons manqués
-✅ Choisissez la leçon de lettres arabes voulue
+Le quiz de révision vous ramène les lettres et les sons que vous avez manqués au lieu de les laisser derrière vous.
 
-🔤 Lettres arabes : chaque lettre et chaque forme
+🔤 L'alphabet arabe, toutes les formes
 
-Une lettre change de forme au début, au milieu et à la fin d'un mot. La page des lettres arabes montre les quatre formes de chaque lettre, avec une courte note sur les sons difficiles. Utilisez-la avec les leçons du Noorani Qaida. C'est le chemin le plus court pour apprendre l'alphabet arabe avant les mots du Coran.
+Une lettre arabe change d'aspect au début, au milieu et à la fin d'un mot, et c'est là que beaucoup de débutants bloquent. La page de l'alphabet montre les quatre formes de chaque lettre, avec une courte note sur les sons les plus difficiles pour un nouvel apprenant.
 
-📚 Mots du Coran
+📚 Les mots du Coran
 
-Apprenez les mots du Coran par séries de 50, tirées des formes de mots les plus fréquentes du texte coranique lui-même. Une courte liste de mots très courants est proposée avec un sens en un mot. Les quiz vérifient la lecture et le sens. Apprendre à lire le Coran demande peu, mais souvent.
+Quand vous savez lire les lettres, vous pouvez passer aux mots. L'application enseigne les formes les plus fréquentes dans le Coran, comptées à partir du texte coranique lui-même et regroupées par séries de 50. Une courte liste de mots très courants s'accompagne de sens en un mot. Les quiz vérifient la lecture et le sens.
 
-🕌 Apprendre à lire le Coran : les 114 sourates
+🕌 Lisez les 114 sourates
 
-Quand vous êtes prêt, ouvrez le lecteur. Les 114 sourates sont en graphie uthmani, avec un récitateur pour chaque verset (en streaming, internet requis). Marquez les versets lus, changez la taille du texte, choisissez le mode clair ou sombre.
+Quand vous vous sentez prêt, ouvrez le lecteur du Coran. Les 114 sourates y sont, en écriture ottomane, avec un récitateur pour chaque verset (en streaming, connexion internet nécessaire). Marquez les versets lus, réglez la taille du texte selon vos yeux et passez du mode clair au mode sombre. La page reste claire et calme, pour que le texte soit ce que vous regardez.
 
 🆓 Gratuit et Pro
 
-GRATUIT : le lecteur complet du Coran, les leçons 1 à 8 du Noorani Qaida, les 30 premiers mots de base et une série de mots fréquents. PRO débloque toutes les leçons et supprime la publicité. Choisissez l'abonnement mensuel ou annuel (renouvelés automatiquement jusqu'à résiliation dans les paramètres de votre compte Google Play) ou un achat unique à vie.
+Gratuit : le lecteur du Coran complet, les leçons 1 à 8, les 30 premiers mots de base et une série de mots fréquents. Pro débloque les leçons restantes et supprime les publicités. Choisissez un abonnement mensuel ou annuel (les deux se renouvellent automatiquement jusqu'à l'annulation dans les paramètres de votre compte Google Play) ou un achat unique à vie.
 
-ℹ️ À savoir
+ℹ️ Bon à savoir
 
-Cette application est une aide à l'apprentissage. Les lectures en lettres latines sont simplifiées ; pour la prononciation exacte et le tajwid, un enseignant reste la voie sûre. Texte du Coran : projet Tanzil (tanzil.net), sans modification. Audio : Islamic Network. Aucune traduction du Coran n'est incluse. Langues de l'application : anglais, ourdou, arabe, turc, indonésien, français, allemand.
+Cette application est une aide à l'apprentissage. Les lettres latines affichées pour les sons sont simplifiées, et un professeur reste le moyen sûr d'apprendre la prononciation exacte et le tajwid. Texte du Coran : projet Tanzil (tanzil.net), sans modification. Audio : Islamic Network. Aucune traduction du Coran n'est incluse. Langues de l'application : anglais, ourdou, arabe, turc, indonésien, français, allemand.
 
-💡 Pourquoi cette application d'alphabet arabe
+💡 Pourquoi cette approche plaît
 
-Vous n'avez pas besoin de connaître l'alphabet arabe avant de commencer. Les leçons enseignent l'alphabet arabe dès la première lettre, et le lecteur du Coran est prêt quand vous voulez mettre en pratique. Pour vous, vos enfants ou un proche nouvellement musulman, la voie est la même : lettres arabes, sons, mots, versets.
+Vous n'avez pas besoin de connaître l'alphabet avant de commencer. Chaque étape est petite, il est donc facile de continuer demain, et le lecteur du Coran vous attend quand vous voulez mettre en pratique. C'est utile pour un parent qui veut aider son enfant, pour un adulte qui n'a jamais eu l'occasion d'apprendre et pour une personne qui vient de se convertir et veut lire par elle-même.
 
-✅ Alphabet arabe et lettres arabes pour adultes et enfants
-✅ Grand texte arabe net, mode clair ou sombre
+✅ Grand texte arabe lisible, mode clair et sombre
+✅ Lettres, sons, mots et versets au même endroit
 
-📲 Téléchargez l'alphabet arabe maintenant
+📲 Commencez à lire aujourd'hui
 
-Téléchargez l'application, apprenez l'alphabet arabe et apprenez à lire le Coran à votre rythme. Un alphabet arabe calme pour débuter.
+Téléchargez l'application, ouvrez la première leçon et apprenez les premières lettres dès aujourd'hui. Avancez à votre rythme.
 
 For support and inquiries: info@roidnet.com''',
  whatsnew='''🎉 Notre première version

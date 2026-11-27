@@ -6,53 +6,50 @@ PLAY = dict(
  short='Arabisches Alphabet lernen und Koran lesen lernen: 17 kurze Lektionen mit Quiz',
  body='''🌟 Arabisches Alphabet: Koran lesen lernen von Null an
 
-Starten Sie heute mit dem arabischen Alphabet und lernen Sie Koran lesen ab dem ersten Buchstaben. Diese App zum arabischen Alphabet ist für Anfänger gemacht: Sie brauchen keinen Lehrer und keine Arabischkenntnisse. Lernen Sie die arabischen Buchstaben, üben Sie mit kurzen Lektionen und gehen Sie Schritt für Schritt zum Koran selbst. Koran lesen lernen mit einem klaren Plan, in einer App.
+Sie möchten den Koran lesen, kennen die Buchstaben aber noch nicht. Diese App beginnt beim allerersten Buchstaben und führt Sie mit kurzen Lektionen zum Koran selbst. Sie folgt der klassischen Noorani Qaida, sodass Sie zu Hause lernen können, ohne Lehrer neben sich und ohne Arabischkenntnisse. Anfänger, Kinder und Erwachsene, die neu beginnen, starten am selben Punkt.
 
-✅ 17 Noorani-Qaida-Lektionen, vom ersten Buchstaben bis zu den Leseregeln
-✅ Arabisches Alphabet: alle 28 arabischen Buchstaben mit ihren vier Formen
-✅ Koran lesen lernen: die Wörter, die im Koran am häufigsten vorkommen
+✅ 17 Lektionen nach der Noorani Qaida, vom ersten Buchstaben bis zu den Leseregeln
+✅ Das arabische Alphabet: alle 28 Buchstaben mit ihren vier Formen
+✅ Die häufigsten Wörter des Korans mit Quiz
 ✅ Alle 114 Suren zum Lesen in derselben App
-✅ Quiz, Tagesserie und Wiederholungsquiz zu jeder Lektion
+✅ Ein Quiz nach jeder Lektion, eine Tagesserie und ein Wiederholungsquiz
 
-📖 Noorani-Qaida-Lektionen Schritt für Schritt
+📖 Die Lektionen, Schritt für Schritt
 
-Die Noorani Qaida ist das klassische erste Buch, um den Koran lesen zu lernen. In dieser App wird sie zu 17 kurzen Lektionen. Zuerst lernen Sie das arabische Alphabet, dann die Formen der arabischen Buchstaben, dann kurze und lange Vokale, Tanwin, Sukun und Schadda. Später folgen die Regeln für Nun und Mim sowie die Sonnen- und Mondbuchstaben. Jede Lektion zum arabischen Alphabet endet mit einem Quiz, so wissen Sie, wann Sie weitergehen können.
+Die Noorani Qaida hat Generationen das Lesen beigebracht. Hier ist sie in kurze Lektionen geteilt, die in ein paar Minuten Ihres Tages passen. Zuerst lernen Sie die Buchstaben kennen, dann ihre Formen, dann die kurzen und langen Vokale. Danach folgen Tanwin, Sukun und Schadda, und die späteren Lektionen behandeln die Regeln für Nun und Mim sowie die Sonnen- und Mondbuchstaben. Jede Lektion endet mit einem kurzen Quiz, damit Sie wissen, wann Sie weitergehen können.
 
-✅ Koran lesen lernen in kleinen Schritten, wenige Minuten am Tag
-✅ Die Tagesserie hält Ihr Üben des arabischen Alphabets in Gang
-✅ Das Wiederholungsquiz bringt verpasste Laute zurück
+Die Tagesserie hilft beim Dranbleiben.
 
-🔤 Arabische Buchstaben: jeder Buchstabe, jede Form
+🔤 Das arabische Alphabet in jeder Form
 
-Ein Buchstabe sieht am Wortanfang, in der Mitte und am Ende anders aus. Die Seite zu den arabischen Buchstaben zeigt alle vier Formen jedes Buchstabens, mit einem kurzen Hinweis zu den schwierigeren Lauten. Nutzen Sie sie neben den Lektionen. So lernen Sie das arabische Alphabet, bevor Sie Koranwörter lernen.
+Ein arabischer Buchstabe sieht am Wortanfang, in der Mitte und am Ende anders aus, und genau hier bleiben viele Anfänger hängen. Die Alphabetseite zeigt alle vier Formen jedes Buchstabens mit einem kurzen Hinweis zu den Lauten, die für Neulinge schwerer sind. Öffnen Sie sie neben einer Lektion, wenn Sie einen Buchstaben noch einmal ansehen möchten.
 
-📚 Koranwörter
+📚 Wörter aus dem Koran
 
-Lernen Sie Koranwörter in Sets zu 50, entnommen aus den häufigsten Wortformen des Korantextes selbst. Eine kurze Liste sehr häufiger Wörter kommt mit Ein-Wort-Bedeutungen. Quizze prüfen Lesen und Bedeutung. Koran lesen lernen heißt: wenig, aber oft.
+Wenn Sie Buchstaben lesen können, geht es mit Wörtern weiter. Die App lehrt die häufigsten Wortformen im Koran, gezählt aus dem Korantext selbst und in Sets zu 50 gruppiert. Eine kurze Liste sehr häufiger Wörter kommt mit Bedeutungen in einem Wort. Die Quizze prüfen Lesen und Bedeutung, sodass Ihr Wortschatz nach und nach wächst und Sie Wörter beim Lesen wiedererkennen.
 
-🕌 Koran lesen lernen: alle 114 Suren
+🕌 Alle 114 Suren lesen
 
-Wenn Sie bereit sind, öffnen Sie den Koranleser. Alle 114 Suren stehen in uthmanischer Schrift, mit einem Rezitator für jeden Vers (Streaming, Internet nötig). Markieren Sie gelesene Verse, ändern Sie die Textgröße und nutzen Sie den hellen oder dunklen Modus. Koran lesen lernen soll ruhig sein, und dieser Leser hält die Seite klar.
+Wenn Sie sich bereit fühlen, öffnen Sie den Koranleser. Alle 114 Suren stehen in osmanischer Schrift bereit, mit einem Rezitator für jeden Vers (Streaming, Internetverbindung nötig). Markieren Sie gelesene Verse, stellen Sie die Textgröße passend für Ihre Augen ein und wechseln Sie zwischen hellem und dunklem Modus. Die Seite bleibt ruhig und klar, damit der Text im Mittelpunkt steht.
 
 🆓 Kostenlos und Pro
 
-KOSTENLOS: der komplette Koranleser, die Lektionen 1 bis 8, die ersten 30 Grundwörter und ein Set häufiger Wörter. PRO schaltet alle Lektionen frei und entfernt Werbung. Wählen Sie monatlich oder jährlich (beide verlängern sich automatisch, bis Sie in den Einstellungen Ihres Google-Play-Kontos kündigen) oder einen einmaligen Kauf auf Lebenszeit.
+Kostenlos: der vollständige Koranleser, die Lektionen 1 bis 8, die ersten 30 Kernwörter und ein Set häufiger Wörter. Pro schaltet die übrigen Lektionen frei und entfernt Werbung. Wählen Sie ein Monats- oder Jahresabo (beide verlängern sich automatisch, bis Sie in den Einstellungen Ihres Google-Play-Kontos kündigen) oder einen einmaligen Lifetime-Kauf.
 
 ℹ️ Gut zu wissen
 
-Diese App ist eine Lernhilfe. Lesungen in lateinischer Schrift sind vereinfacht; für genaue Aussprache und Tadschwid ist ein Lehrer der sichere Weg. Korantext: Tanzil-Projekt (tanzil.net), unverändert. Audio: Islamic Network. Keine Koranübersetzung enthalten. App-Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch.
+Diese App ist eine Lernhilfe. Die lateinischen Buchstaben für die Laute sind vereinfacht, und für genaue Aussprache und Tadschwid ist ein Lehrer weiterhin der sichere Weg. Korantext: Tanzil-Projekt (tanzil.net), unverändert. Audio: Islamic Network. Keine Koranübersetzung enthalten. App-Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch.
 
-💡 Warum diese App zum arabischen Alphabet
+💡 Warum Lernende diesen Weg mögen
 
-Sie müssen das arabische Alphabet vor dem Start nicht kennen. Die Lektionen bringen Ihnen das arabische Alphabet ab Buchstabe eins bei, und der Koranleser ist bereit, wenn Sie anwenden wollen. Ob für Sie selbst, Ihre Kinder oder einen neuen Muslim in der Familie, der Weg ist gleich: arabische Buchstaben, Laute, Wörter, Verse.
+Sie müssen das Alphabet nicht vor dem Start kennen. Jeder Schritt ist klein, daher fällt das Weitermachen morgen leicht, und der Koranleser wartet, wenn Sie das Gelernte anwenden möchten. Das passt für Eltern, die ihrem Kind helfen wollen, für Erwachsene, die nie Gelegenheit zum Lernen hatten, und für Neumuslime, die selbst lesen möchten.
 
-✅ Arabisches Alphabet für Erwachsene und Kinder
-✅ Arabisches Alphabet, arabische Buchstaben und Koranwörter an einem Ort
-✅ Große, klare arabische Schrift, heller und dunkler Modus
+✅ Große, klare arabische Schrift mit hellem und dunklem Modus
+✅ Buchstaben, Laute, Wörter und Verse an einem Ort
 
-📲 Arabisches Alphabet jetzt herunterladen
+📲 Heute mit dem Lesen beginnen
 
-Laden Sie die App herunter, lernen Sie das arabische Alphabet und Koran lesen lernen Sie in Ihrem Tempo. Ein ruhiger Start für arabische Buchstaben.
+Laden Sie die App herunter, öffnen Sie die erste Lektion und lernen Sie heute die ersten Buchstaben. Gehen Sie in Ihrem eigenen Tempo.
 
 For support and inquiries: info@roidnet.com''',
  whatsnew='''🎉 Unsere erste Version

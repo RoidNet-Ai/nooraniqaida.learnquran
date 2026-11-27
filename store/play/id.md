@@ -9,58 +9,53 @@ Belajar Iqro & Al-Quran
 ## Short description (78/80)
 Belajar Iqro dan belajar membaca Al-Quran dari nol, pelajaran singkat dan kuis
 
-## Full description (3868/4000)
+## Full description (3918/4000)
 🌟 Belajar Iqro: Belajar Membaca Al-Quran dari Nol
 
-Mulai belajar Iqro hari ini dan belajar membaca Al-Quran dari huruf pertama. Aplikasi belajar Iqro ini dibuat untuk pemula: tidak perlu guru, tidak perlu tahu bahasa Arab. Pelajari huruf hijaiyah, latihan dengan pelajaran singkat, lalu lanjut langkah demi langkah ke bacaan Al-Quran. Belajar mengaji dengan rencana yang jelas, dalam satu aplikasi.
+Anda ingin membaca Al-Quran tetapi belum mengenal hurufnya. Aplikasi ini mulai dari huruf pertama dan mengantar Anda ke Al-Quran sendiri, satu pelajaran singkat demi satu. Alurnya mengikuti Noorani Qaida yang klasik, jadi Anda bisa belajar di rumah tanpa guru di samping dan tanpa bisa bahasa Arab. Pemula, anak-anak, dan orang dewasa yang mulai lagi dari awal berangkat dari titik yang sama.
 
-✅ 17 pelajaran Noorani Qaida, dari huruf pertama sampai aturan bacaan
+✅ 17 pelajaran berdasarkan Noorani Qaida, dari huruf pertama sampai aturan bacaan
 ✅ Huruf hijaiyah: 28 huruf dengan empat bentuknya
-✅ Belajar membaca Al-Quran: kata yang paling sering muncul
-✅ Belajar mengaji dengan 114 surah di aplikasi yang sama
-✅ Kuis, rangkaian harian, dan kuis ulangan di setiap pelajaran
+✅ Kata yang paling sering muncul di Al-Quran, lengkap dengan kuis
+✅ Semua 114 surah untuk dibaca di aplikasi yang sama
+✅ Kuis setelah setiap pelajaran, runtutan harian, dan kuis ulasan
 
-📖 Belajar Iqro Langkah demi Langkah
+📖 Pelajaran Selangkah demi Selangkah
 
-Noorani Qaida adalah buku pertama yang klasik untuk belajar membaca Al-Quran, dan di aplikasi belajar Iqro ini menjadi 17 pelajaran singkat. Anda mulai dari huruf hijaiyah, lalu bentuk huruf, lalu harakat pendek dan panjang, tanwin, sukun, dan tasydid. Pelajaran berikutnya membahas hukum nun dan mim serta huruf syamsiyah dan qamariyah. Setiap pelajaran belajar Iqro diakhiri kuis, jadi Anda tahu kapan boleh lanjut.
+Noorani Qaida sudah mengajarkan membaca kepada banyak generasi. Di sini isinya dibagi menjadi pelajaran singkat yang muat dalam beberapa menit sehari. Pertama Anda mengenal huruf, lalu bentuknya, lalu harakat pendek dan panjang. Setelah itu ada tanwin, sukun, dan tasydid, dan pelajaran akhir membahas aturan nun dan mim serta huruf syamsiyah dan qamariyah. Setiap pelajaran belajar Iqro ini ditutup kuis singkat agar Anda tahu kapan boleh lanjut.
 
-✅ Belajar membaca Al-Quran dengan langkah kecil, beberapa menit sehari
-✅ Rangkaian harian menjaga latihan belajar mengaji Anda
-✅ Kuis ulangan membawa kembali huruf dan bunyi yang terlewat
-✅ Pilih pelajaran belajar Iqro dari daftar pelajaran
+Runtutan harian membantu menjaga kebiasaan. Kuis ulasan mengembalikan huruf dan bunyi yang terlewat, bukan membiarkannya tertinggal. Anda bisa mengikuti urutan atau memilih pelajaran mana pun dari daftar.
 
-🔤 Huruf Hijaiyah: Setiap Huruf dan Bentuknya
+🔤 Huruf Hijaiyah dalam Setiap Bentuk
 
-Huruf berubah bentuk di awal, tengah, dan akhir kata. Halaman huruf hijaiyah menampilkan empat bentuk setiap huruf, dengan catatan singkat tentang bunyi yang lebih sulit. Pakai bersama pelajaran belajar Iqro kapan pun Anda ingin melihat huruf lagi. Ini jalan singkat belajar mengaji dan belajar Iqro sebelum mempelajari kata Al-Quran.
+Huruf Arab tampak berbeda di awal, tengah, dan akhir kata, dan di sinilah banyak pemula tersangkut. Halaman huruf menampilkan keempat bentuk tiap huruf, dengan catatan singkat tentang bunyi yang lebih sulit bagi pemula. Buka halaman ini di samping pelajaran kapan pun Anda ingin melihat huruf itu lagi.
 
-📚 Kata dalam Al-Quran
+📚 Kata-Kata Al-Quran
 
-Pelajari kata Al-Quran dalam set berisi 50, diambil dari bentuk kata yang paling sering muncul di teks Al-Quran sendiri. Ada daftar singkat kata yang sangat umum dengan arti satu kata. Kuis menguji bacaan dan arti. Belajar membaca Al-Quran itu sedikit tapi sering.
+Setelah bisa membaca huruf, Anda bisa lanjut ke kata. Aplikasi mengajarkan bentuk kata yang paling sering muncul di Al-Quran, dihitung dari teks Al-Quran sendiri dan dikelompokkan dalam set berisi 50. Daftar singkat kata yang sangat umum hadir dengan arti satu kata. Kuis menguji bacaan sekaligus arti, sehingga kosakata bertambah sedikit demi sedikit dan Anda mulai mengenali kata saat membaca.
 
-🕌 Belajar Membaca Al-Quran: Baca 114 Surah
+🕌 Baca Semua 114 Surah
 
-Saat siap, buka pembaca Al-Quran. Seluruh 114 surah ada dalam tulisan Utsmani, dengan qari untuk setiap ayat (streaming, perlu internet). Tandai ayat yang sudah dibaca, ubah ukuran teks, dan pakai mode terang atau gelap. Belajar mengaji harus tenang, dan pembaca ini menjaga halaman tetap bersih.
+Saat merasa siap, buka pembaca Al-Quran. Semua 114 surah tersedia dalam rasm Utsmani, dengan qari untuk setiap ayat (streaming, perlu koneksi internet). Tandai ayat yang sudah dibaca, atur ukuran teks agar nyaman di mata, dan ganti antara mode terang dan gelap. Halamannya tetap bersih dan tenang supaya teksnya yang jadi perhatian.
 
 🆓 Gratis dan Pro
 
-GRATIS: pembaca Al-Quran lengkap, pelajaran Noorani Qaida 1 sampai 8, 30 kata dasar pertama, dan satu set kata yang sering muncul. PRO membuka semua pelajaran dan menghapus iklan. Pilih bulanan atau tahunan (keduanya diperpanjang otomatis sampai Anda membatalkan di pengaturan akun Google Play) atau pembelian sekali seumur hidup.
+Gratis: pembaca Al-Quran lengkap, pelajaran 1 sampai 8, 30 kata inti pertama, dan satu set kata sering. Pro membuka pelajaran lainnya dan menghapus iklan. Pilih langganan bulanan atau tahunan (keduanya diperpanjang otomatis sampai Anda membatalkan di pengaturan akun Google Play) atau pembelian sekali bayar seumur hidup.
 
 ℹ️ Perlu Diketahui
 
-Aplikasi ini alat bantu belajar. Bacaan dengan huruf Latin disederhanakan; untuk pelafalan dan tajwid yang tepat, guru adalah jalan yang aman. Teks Al-Quran: Proyek Tanzil (tanzil.net), tanpa perubahan. Audio: Islamic Network. Tidak ada terjemahan Al-Quran. Bahasa aplikasi: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman.
+Aplikasi ini alat bantu belajar. Huruf Latin untuk bunyi dibuat sederhana, dan guru tetap jalan yang aman untuk pelafalan dan tajwid yang tepat. Teks Al-Quran: Proyek Tanzil (tanzil.net), tanpa perubahan. Audio: Islamic Network. Terjemahan Al-Quran tidak disertakan. Bahasa aplikasi: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman.
 
-💡 Mengapa Aplikasi Belajar Iqro Ini
+💡 Mengapa Pelajar Menyukai Cara Ini
 
-Anda tidak perlu mengenal huruf hijaiyah sebelum mulai. Pelajaran belajar Iqro mengajarkan huruf dari yang pertama, dan pembaca Al-Quran siap saat Anda ingin menerapkannya. Untuk diri sendiri, anak, atau saudara yang baru masuk Islam, jalan belajar mengaji sama: huruf, bunyi, kata, ayat.
+Anda tidak perlu tahu huruf sebelum mulai. Tiap langkah kecil, jadi mudah melanjutkan besok, dan pembaca Al-Quran menunggu saat Anda ingin memakai yang sudah dipelajari. Cocok untuk orang tua yang ingin membantu anaknya, orang dewasa yang belum pernah sempat belajar mengaji, dan mualaf yang ingin membaca sendiri.
 
-✅ Belajar Iqro dan belajar mengaji untuk dewasa dan anak
-✅ Belajar Iqro tanpa teks panjang dan menu rumit
-✅ Huruf hijaiyah dan kata Al-Quran di satu tempat
-✅ Tulisan Arab besar dan jelas, mode terang dan gelap
+✅ Teks Arab besar dan jelas dengan mode terang dan gelap
+✅ Huruf, bunyi, kata, dan ayat di satu tempat
 
-📲 Unduh Belajar Iqro Sekarang
+📲 Mulai Membaca Hari Ini
 
-Unduh aplikasi ini, belajar Iqro, belajar membaca Al-Quran, dan belajar mengaji sesuai kecepatan Anda. Belajar Iqro yang tenang untuk pemula.
+Unduh aplikasi, buka pelajaran pertama, dan pelajari huruf-huruf pertama hari ini. Belajar sesuai kecepatan Anda.
 
 For support and inquiries: info@roidnet.com
 
