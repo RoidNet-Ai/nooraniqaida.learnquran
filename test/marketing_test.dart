@@ -17,7 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Output: store/screenshots/LANG/ and store/feature/LANG.png
 
 const _green = Color(0xFF0F6B4F);
-const _deep = Color(0xFF052A1F);
+const _deep = Color(0xFF0A4636);
 const _gold = Color(0xFFE0B140);
 
 Future<void> _fonts() async {
@@ -97,18 +97,18 @@ void main() {
                 ),
                 child: Column(
                   children: [
-                    const SizedBox(height: 70),
+                    const SizedBox(height: 56),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      padding: const EdgeInsets.symmetric(horizontal: 22),
                       child: Text(
                         (s['text'] as Map)[lang] as String,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: _font(lang),
                           fontWeight: FontWeight.w800,
-                          fontSize: 38,
-                          height: 1.3,
-                          color: const Color(0xFFF4F9F6),
+                          fontSize: 50,
+                          height: 1.25,
+                          color: const Color(0xFFFFF8E6),
                           decoration: TextDecoration.none,
                         ),
                       ),
@@ -166,23 +166,23 @@ void main() {
                   colors: [_green, _deep],
                 ),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 70),
+              padding: const EdgeInsets.symmetric(horizontal: 56),
               child: Row(
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(48),
-                    child: RawImage(image: icon, width: 230, height: 230),
+                    child: RawImage(image: icon, width: 210, height: 210),
                   ),
-                  const SizedBox(width: 48),
+                  const SizedBox(width: 40),
                   Expanded(
                     child: Text(
                       (spec['feature'] as Map)[lang] as String,
                       style: TextStyle(
                         fontFamily: _font(lang),
                         fontWeight: FontWeight.w800,
-                        fontSize: 54,
-                        height: 1.3,
-                        color: const Color(0xFFF4F9F6),
+                        fontSize: 66,
+                        height: 1.2,
+                        color: const Color(0xFFFFF8E6),
                         decoration: TextDecoration.none,
                       ),
                     ),
