@@ -1,0 +1,219 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/quiz.dart';
+import 'l10n/strings.dart';
+import 'theme/app_theme.dart';
+
+/// Draws a prompt or a choice in the right font.
+class KindText extends StatelessWidget {
+  const KindText(
+    this.text,
+    this.kind, {
+    super.key,
+    this.size = 28,
+    this.color,
+    this.arabicScale = 1.0,
+  });
+
+  final String text;
+  final Kind kind;
+  final double size;
+  final Color? color;
+  final double arabicScale;
+
+  @override
+  Widget build(BuildContext context) {
+    switch (kind) {
+      case Kind.arabic:
+        return Text(
+          text,
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.rtl,
+          style: AppText.arabic(size * 1.3 * arabicScale, color: color),
+        );
+      case Kind.latin:
+        return Text(
+          text,
+          textAlign: TextAlign.center,
+          style: AppText.latin(size * 0.75, color: color),
+        );
+      case Kind.key:
+        return Text(
+          context.t(text),
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: size * 0.6, color: color),
+        );
+      case Kind.text:
+        return Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: size * 0.7, color: color),
+        );
+    }
+  }
+}
+
+/// A titled card that groups related content.
+class SectionCard extends StatelessWidget {
+  const SectionCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.children,
+    this.trailing,
+  });
+
+  final IconData icon;
+  final String title;
+  final List<Widget> children;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 20,
+                    color: theme.colorScheme.onPrimaryContainer,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                ?trailing,
+              ],
+            ),
+            const SizedBox(height: 14),
+            for (var i = 0; i < children.length; i++) ...[
+              if (i > 0) const SizedBox(height: 12),
+              children[i],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Emerald gradient hero card.
+class HeroCard extends StatelessWidget {
+  const HeroCard({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.seed, AppColors.deep],
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+class StatusChip extends StatelessWidget {
+  const StatusChip({super.key, required this.text, required this.good});
+  final String text;
+  final bool good;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: good ? AppColors.goldSoft : AppColors.chipNeutral,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: AppColors.deep,
+        ),
+      ),
+    );
+  }
+}
+
+/// A small tile with Arabic on top and an optional Latin reading below.
+class ReadTile extends StatelessWidget {
+  const ReadTile({
+    super.key,
+    required this.arabic,
+    this.lat = '',
+    this.label = '',
+    this.size = 30,
+    this.onTap,
+  });
+
+  final String arabic;
+  final String lat;
+  final String label;
+  final double size;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                arabic,
+                textDirection: TextDirection.rtl,
+                style: AppText.arabic(size, color: scheme.onSurface, height: 1.6),
+              ),
+              if (lat.isNotEmpty)
+                Text(
+                  lat,
+                  style: AppText.latin(13, color: scheme.primary),
+                  textAlign: TextAlign.center,
+                ),
+              if (label.isNotEmpty)
+                Text(
+                  label,
+                  style: AppText.latin(11, color: scheme.onSurfaceVariant),
+                  textAlign: TextAlign.center,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

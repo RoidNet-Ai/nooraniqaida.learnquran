@@ -1,0 +1,95 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+import 'package:just_audio/just_audio.dart';
+
+import '../../data/quran_repo.dart';
+import '../config/app_config.dart';
+
+/// A reciter available from the Islamic Network audio CDN.
+class Reciter {
+  const Reciter(this.id, this.nameLat);
+  final String id; // CDN edition, e.g. ar.alafasy
+  final String nameLat;
+}
+
+const List<Reciter> reciters = [
+  Reciter('ar.alafasy', 'Mishary Alafasy'),
+  Reciter('ar.husary', 'Mahmoud Khalil Al-Husary'),
+  Reciter('ar.minshawi', 'Mohamed Siddiq Al-Minshawi'),
+  Reciter('ar.abdulbasitmurattal', 'Abdul Basit (Murattal)'),
+];
+
+/// Audio in two places only:
+/// - Ayah recitation streams from the Islamic Network CDN (it is not bundled
+///   in the app).
+/// - Letter names use the device's Arabic text-to-speech voice when one
+///   exists. This is an approximation; recorded clips can replace it later.
+class AudioService {
+  AudioService._();
+  static final AudioService instance = AudioService._();
+
+  /// Set by tests: no plugin calls.
+  static bool disabled = false;
+
+  AudioPlayer? _player;
+  FlutterTts? _tts;
+  bool? _ttsArabic;
+  final ValueNotifier<int?> playingGlobalAyah = ValueNotifier(null);
+
+  static String ayahUrl(String reciter, int globalAyah) =>
+      '${AppConfig.audioCdnBase}/128/$reciter/$globalAyah.mp3';
+
+  Future<bool> get letterAudioAvailable async {
+    if (disabled) return false;
+    if (_ttsArabic != null) return _ttsArabic!;
+    try {
+      _tts ??= FlutterTts();
+      final r = await _tts!.isLanguageAvailable('ar');
+      _ttsArabic = r == true || r == 1;
+    } catch (_) {
+      _ttsArabic = false;
+    }
+    return _ttsArabic!;
+  }
+
+  Future<void> speakLetter(String arabicName) async {
+    if (!await letterAudioAvailable) return;
+    try {
+      await _tts!.setLanguage('ar');
+      await _tts!.setSpeechRate(0.35);
+      await _tts!.speak(arabicName);
+    } catch (e) {
+      debugPrint('TTS: $e');
+    }
+  }
+
+  /// Plays one ayah. Returns false when it could not be played.
+  Future<bool> playAyah(
+    String reciter,
+    int surah,
+    int ayah, {
+    double speed = 1.0,
+  }) async {
+    if (disabled) return false;
+    final g = QuranRepo.globalAyah(surah, ayah);
+    try {
+      final p = _player ??= AudioPlayer();
+      await p.stop();
+      playingGlobalAyah.value = g;
+      await p.setUrl(ayahUrl(reciter, g));
+      await p.setSpeed(speed);
+      await p.play();
+      if (playingGlobalAyah.value == g) playingGlobalAyah.value = null;
+      return true;
+    } catch (e) {
+      debugPrint('Audio: $e');
+      playingGlobalAyah.value = null;
+      return false;
+    }
+  }
+
+  Future<void> stop() async {
+    playingGlobalAyah.value = null;
+    await _player?.stop();
+  }
+}
