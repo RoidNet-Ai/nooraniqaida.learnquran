@@ -9,58 +9,54 @@ Noorani Qaida: Learn Quran
 ## Short description (80/80)
 Noorani Qaida lessons: learn Quran reading and the Arabic alphabet, step by step
 
-## Full description (4000/4000)
-🌟 Noorani Qaida: Learn Quran Reading From Zero
+## Full description (4024/4000)
+🌟 Noorani Qaida: Learn to Read the Quran From Zero
 
-Start Noorani Qaida today and learn Quran reading from the very first letter. This Noorani Qaida app is made for Quran for beginners: no teacher needed, no Arabic needed. Learn the Arabic alphabet, practice short lessons and move step by step to reading the Quran itself. Learn Quran with a clear plan.
+You want to read the Quran but do not know the letters yet. This app starts at the very first letter and walks you toward the Quran itself, one short lesson at a time. It follows the classic Noorani Qaida, so you can learn at home without a teacher by your side and without any Arabic. Beginners, children and adults who are starting again all begin in the same place.
 
-✅ 17 NOORANI QAIDA lessons, from the first letter to the rules of reading
-✅ The Arabic alphabet: all 28 letters with their four shapes
-✅ Learn Quran words that appear again and again
-✅ Quran for beginners: all 114 surahs to read in the same app
-✅ Quizzes, a daily streak and a review quiz for every lesson
+✅ 17 lessons based on the Noorani Qaida, from the first letter to the rules of reading
+✅ All 28 letters of the Arabic alphabet with their four shapes
+✅ The words that appear most often in the Quran, with quizzes
+✅ All 114 surahs to read in the same app
+✅ A quiz after each lesson, a daily streak and a review quiz
 
-📖 Noorani Qaida Lessons, Step by Step
+📖 Lessons, Step by Step
 
-The Noorani Qaida is the classic first book for Quran reading. In this Noorani Qaida app the book becomes 17 short lessons. You meet the Arabic alphabet first, then the shapes of the letters, then the short vowels, the long vowels, tanween, sukoon and shaddah. Later lessons cover the noon and meem rules and the sun and moon letters. Each Noorani Qaida lesson ends with a quiz, so you know you can move on.
+The Noorani Qaida has taught generations of readers, and here it is split into short lessons that fit a few minutes of your day. You meet the letters first, then their shapes, then the short and long vowels. After that come tanween, sukoon and shaddah, and the later lessons cover the noon and meem rules and the sun and moon letters. Every Noorani Qaida lesson ends with a short quiz, so you know when you are ready to move on.
 
-✅ Learn Quran reading in small steps, a few minutes a day
-✅ A daily streak keeps your Noorani Qaida practice going
-✅ A review quiz brings back the letters and sounds you missed
-✅ Pick the lesson you want from the Noorani Qaida lesson list
+A daily streak helps you keep a habit, and the review quiz brings back the letters and sounds you missed instead of leaving them behind. You can follow the path in order or pick any lesson from the list.
 
-🔤 Arabic Alphabet: Every Letter and Every Shape
+🔤 The Arabic Alphabet, Every Shape
 
-A letter changes its shape at the start, in the middle and at the end of a word. The Arabic alphabet page shows all four shapes of each letter, with a short note on the harder sounds. Use it next to the Noorani Qaida lessons whenever you want to look at a letter again. It is the fastest way to learn the Arabic alphabet before you learn Quran words.
+An Arabic letter looks different at the start, in the middle and at the end of a word, and this is where many beginners get stuck. The alphabet page shows all four shapes of each letter, with a short note on the sounds that are harder for new learners. Open it next to a Noorani Qaida lesson whenever you want to look at a letter again.
 
-📚 Learn Quran Words
+📚 Quran Words
 
-Learn Quran words in sets of 50, taken from the most frequent word forms in the Quran text itself. A short list of very common words comes with one-word meanings. Quizzes check both reading and meaning, so learn Quran vocabulary the way you learn Arabic: little and often.
+Once you can read letters, you can start on words. The app teaches the word forms that appear most often in the Quran, counted from the Quran text itself and grouped in sets of 50. A short list of very common words comes with one-word meanings. Quizzes check both your reading and the meaning, so you build vocabulary a little at a time and start to recognise words when you read.
 
-🕌 Quran for Beginners: Read All 114 Surahs
+🕌 Read All 114 Surahs
 
-When you are ready, open the Quran reader. All 114 surahs are in the Uthmani script, with a reciter for each ayah (streamed, internet needed). Mark the ayahs you have read, change the text size and use light or dark mode. Quran for beginners should feel calm, and this reader keeps the page clean.
+When you feel ready, open the Quran reader. All 114 surahs are there in the Uthmani script, with a reciter for each ayah (streamed, so you need an internet connection). Mark the ayahs you have read, change the text size to what is comfortable for your eyes, and switch between light and dark mode. The page stays clean and calm, so the text is what you look at.
 
 🆓 Free and Pro
 
-FREE: the full Quran reader, Noorani Qaida lessons 1 to 8, the first 30 core words and one set of frequent words. PRO unlocks every Noorani Qaida lesson and removes ads. Choose monthly or yearly (both renew automatically until you cancel in your Google Play account settings) or a one-time lifetime purchase.
+Free: the full Quran reader, lessons 1 to 8, the first 30 core words and one set of frequent words. Pro unlocks the remaining lessons and removes ads. You can choose monthly or yearly (both renew automatically until you cancel in your Google Play account settings) or a one-time lifetime purchase.
 
 ℹ️ Good to Know
 
-This app is a learning aid. Latin readings are simplified, and a teacher is the sure way to learn exact pronunciation and tajweed. Quran text: Tanzil Project (tanzil.net), unmodified. Audio: Islamic Network. No Quran translation is included. App languages: English, Urdu, Arabic, Turkish, Indonesian, French, German.
+This app is a learning aid. The Latin letters shown for sounds are simplified, and a teacher is still the sure way to learn exact pronunciation and tajweed. Quran text: Tanzil Project (tanzil.net), unmodified. Audio: Islamic Network. No Quran translation is included. App languages: English, Urdu, Arabic, Turkish, Indonesian, French, German.
 
-💡 Why Choose This Noorani Qaida App
+💡 Why Learners Like This Approach
 
-You do not need to know the Arabic alphabet before you start. The Noorani Qaida lessons teach the Arabic alphabet from letter one, and the Quran reader is there when you want to apply it. Quran for beginners usually fails when the steps are too big, so each lesson is short. Whether you want to learn Quran reading for yourself, for your children or for a new Muslim in your family, the Noorani Qaida path is the same: letters, sounds, words, ayahs.
+You do not need to know the alphabet before you begin. Each step is small, so it is easy to continue tomorrow, and the Quran reader is waiting when you want to use what you learned. It is a calm way to learn Quran reading, made for beginners. It works for a parent who wants to help a child, for an adult who never had the chance to learn, and for a new Muslim who wants to read for themselves.
 
-✅ Made for adults and children who want to learn Quran reading
-✅ Learn the Arabic alphabet and Quran words in one place
-✅ Quran for beginners, without long texts or hard menus
-✅ Quran for beginners: large Arabic text, light or dark mode
+✅ Large, clear Arabic text with light and dark mode
+✅ Letters, sounds, words and ayahs in one place
+✅ Short lessons without long texts or hard menus
 
-📲 Download Noorani Qaida Now
+📲 Start Reading Today
 
-Download Noorani Qaida, learn Quran reading and master the Arabic alphabet at your own pace. Noorani Qaida is a calm place to begin Quran for beginners.
+Download the Noorani Qaida app, open the first lesson and learn the first letters today. Take it at your own pace and come back whenever you can.
 
 For support and inquiries: info@roidnet.com
 
