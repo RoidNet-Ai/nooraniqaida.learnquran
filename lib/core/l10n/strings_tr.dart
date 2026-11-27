@@ -88,7 +88,7 @@ const Map<String, String> trStrings = {
   'ayahNo': 'Âyet {n}',
   'textSource': 'Kur\'an metni: Tanzil Projesi (tanzil.net), Osmanî yazı, değiştirilmemiş.',
   'readerWarn': 'Öğrenme aracıdır. Tilavet kuralları için nitelikli bir hocadan öğrenin.',
-  'surahQuiz': 'Surenin ilk kelimelerini çalış',
+  'surahQuiz': 'Bu sureden kelime okuma alıştırması',
   'settingsTitle': 'Ayarlar',
   'language': 'Dil',
   'systemDefault': 'Sistem varsayılanı',

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +10,9 @@ import '../../core/services/audio_service.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/curriculum.dart';
 import '../../data/quran_repo.dart';
+import '../quiz/quiz_page.dart';
 import '../../data/surah_meta.dart';
 
 class SurahListPage extends ConsumerStatefulWidget {
@@ -118,7 +122,22 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
     final read = app.ayahsRead[widget.number] ?? const <int>{};
     final showBismillah = widget.number != 1 && widget.number != 9;
     return Scaffold(
-      appBar: AppBar(title: Text('${meta.number}. ${meta.nameLatin}')),
+      appBar: AppBar(
+        title: Text('${meta.number}. ${meta.nameLatin}'),
+        actions: [
+          IconButton(
+            tooltip: context.t('surahQuiz'),
+            icon: const Icon(Icons.quiz_outlined),
+            onPressed: () => context.push(
+              '/quiz',
+              extra: QuizArgs(
+                '',
+                surahWordQuestions(widget.number, Random()),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [

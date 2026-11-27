@@ -88,7 +88,7 @@ const Map<String, String> arStrings = {
   'ayahNo': 'الآية {n}',
   'textSource': 'نص القرآن: مشروع تنزيل (tanzil.net)، الرسم العثماني، دون تعديل.',
   'readerWarn': 'أداة تعلّم. لأحكام التلاوة الدقيقة تعلّم عند معلّم مؤهل.',
-  'surahQuiz': 'تدرّب على كلمات السورة',
+  'surahQuiz': 'تدرّب على قراءة كلمات من هذه السورة',
   'settingsTitle': 'الإعدادات',
   'language': 'اللغة',
   'systemDefault': 'لغة النظام',

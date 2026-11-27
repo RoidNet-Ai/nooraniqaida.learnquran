@@ -420,3 +420,33 @@ List<Question> vocabQuestions(
             ),
   ];
 }
+
+/// Reading drill from the words of one surah: only words whose reading can be
+/// derived reliably from their vowel marks are used.
+List<Question> surahWordQuestions(int surah, Random rnd, {int count = 10}) {
+  final repo = QuranRepo.instance;
+  final seen = <String>{};
+  final readable = <(String, String)>[];
+  for (var n = 1; n <= repo.ayahCount(surah); n++) {
+    for (final w in repo.ayah(surah, n).split(' ')) {
+      if (!seen.add(w)) continue;
+      final u = segmentWord(w);
+      if (u != null) readable.add((w, joinLat(u)));
+    }
+  }
+  if (readable.length < 4) return const [];
+  final pool = [for (final r in readable) Choice(r.$2, Kind.latin)];
+  final picks = ([...readable]..shuffle(rnd)).take(count);
+  return [
+    for (final r in picks)
+      mcq(
+        id: 'S$surah:${r.$1}',
+        promptKey: 'qSound',
+        prompt: r.$1,
+        promptKind: Kind.arabic,
+        correct: Choice(r.$2, Kind.latin),
+        pool: pool,
+        rnd: rnd,
+      ),
+  ];
+}

@@ -88,7 +88,7 @@ const Map<String, String> enStrings = {
   'ayahNo': 'Ayah {n}',
   'textSource': 'Quran text: Tanzil Project (tanzil.net), Uthmani script, unmodified.',
   'readerWarn': 'Learning aid. For exact recitation rules, study with a qualified teacher.',
-  'surahQuiz': 'Practice the first words',
+  'surahQuiz': 'Practice reading words from this surah',
   'settingsTitle': 'Settings',
   'language': 'Language',
   'systemDefault': 'System default',
