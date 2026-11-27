@@ -197,4 +197,12 @@ const Map<String, String> idStrings = {
   'themeSystem': 'Sistem',
   'version': 'Versi {v}',
   'showMore': 'Tampilkan lagi',
+  'planMonthly': 'Bulanan',
+  'planYearly': 'Tahunan',
+  'planLifetime': 'Seumur hidup',
+  'planMonthlyNote': 'Diperpanjang tiap bulan',
+  'planYearlyNote': 'Diperpanjang tiap tahun',
+  'planLifetimeNote': 'Bayar sekali, tanpa perpanjangan',
+  'renewTerms': 'Paket bulanan dan tahunan diperpanjang otomatis sampai Anda membatalkan. Pembayaran ditagih ke akun toko Anda. Batalkan kapan saja di pengaturan akun toko; akses berlanjut sampai akhir periode berbayar. Seumur hidup adalah pembelian sekali.',
+  'subscribe': 'Lanjutkan',
 };

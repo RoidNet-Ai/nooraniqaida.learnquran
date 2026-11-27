@@ -197,4 +197,12 @@ const Map<String, String> arStrings = {
   'themeSystem': 'النظام',
   'version': 'الإصدار {v}',
   'showMore': 'عرض المزيد',
+  'planMonthly': 'شهري',
+  'planYearly': 'سنوي',
+  'planLifetime': 'مدى الحياة',
+  'planMonthlyNote': 'يتجدد كل شهر',
+  'planYearlyNote': 'يتجدد كل سنة',
+  'planLifetimeNote': 'دفعة واحدة دون تجديد',
+  'renewTerms': 'تتجدد الخطط الشهرية والسنوية تلقائيًا حتى تلغيها. يُخصم المبلغ من حساب المتجر. يمكنك الإلغاء في أي وقت من إعدادات حساب المتجر ويستمر الوصول حتى نهاية الفترة المدفوعة. خطة مدى الحياة دفعة واحدة.',
+  'subscribe': 'متابعة',
 };

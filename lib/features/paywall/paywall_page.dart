@@ -18,6 +18,7 @@ class PaywallPage extends StatefulWidget {
 }
 
 class _PaywallPageState extends State<PaywallPage> {
+  List<Package> _packages = const [];
   Package? _package;
   bool _loading = true;
   bool _busy = false;
@@ -32,8 +33,17 @@ class _PaywallPageState extends State<PaywallPage> {
     final o = await PurchaseService.offerings();
     final pk = o?.current?.availablePackages ?? const <Package>[];
     if (!mounted) return;
+    // Order: yearly, monthly, lifetime. Yearly is preselected.
+    int rank(Package p) => switch (p.packageType) {
+      PackageType.annual => 0,
+      PackageType.monthly => 1,
+      PackageType.lifetime => 2,
+      _ => 3,
+    };
+    final sorted = [...pk]..sort((a, b) => rank(a).compareTo(rank(b)));
     setState(() {
-      _package = pk.isEmpty ? null : pk.first;
+      _packages = sorted;
+      _package = sorted.isEmpty ? null : sorted.first;
       _loading = false;
     });
   }
@@ -77,6 +87,12 @@ class _PaywallPageState extends State<PaywallPage> {
     }
   }
 
+  static String _planKey(Package p) => switch (p.packageType) {
+    PackageType.annual => 'planYearly',
+    PackageType.monthly => 'planMonthly',
+    _ => 'planLifetime',
+  };
+
   Future<void> _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
@@ -118,21 +134,45 @@ class _PaywallPageState extends State<PaywallPage> {
                 context.t('storeUnavailable'),
                 textAlign: TextAlign.center,
               )
-            else
+            else ...[
+              for (final p in _packages)
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: p == _package
+                          ? AppColors.seed
+                          : Colors.transparent,
+                      width: 2,
+                    ),
+                  ),
+                  child: ListTile(
+                    onTap: () => setState(() => _package = p),
+                    leading: Icon(
+                      p == _package
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      color: AppColors.seed,
+                    ),
+                    title: Text(context.t(_planKey(p))),
+                    subtitle: Text(context.t('${_planKey(p)}Note')),
+                    trailing: Text(
+                      p.storeProduct.priceString,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
+                ),
               SizedBox(
                 height: 54,
                 child: FilledButton(
                   onPressed: _busy ? null : _buy,
-                  child: Text(
-                    context.t('buy', {
-                      'price': _package!.storeProduct.priceString,
-                    }),
-                  ),
+                  child: Text(context.t('subscribe')),
                 ),
               ),
+            ],
             const SizedBox(height: 8),
             Text(
-              context.t('termsNote'),
+              context.t('renewTerms'),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall,
             ),

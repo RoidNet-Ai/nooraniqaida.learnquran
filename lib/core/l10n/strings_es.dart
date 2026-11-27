@@ -197,4 +197,12 @@ const Map<String, String> esStrings = {
   'themeSystem': 'Sistema',
   'version': 'Versión {v}',
   'showMore': 'Mostrar más',
+  'planMonthly': 'Mensual',
+  'planYearly': 'Anual',
+  'planLifetime': 'De por vida',
+  'planMonthlyNote': 'Se renueva cada mes',
+  'planYearlyNote': 'Se renueva cada año',
+  'planLifetimeNote': 'Un solo pago, sin renovación',
+  'renewTerms': 'Los planes mensual y anual se renuevan automáticamente hasta que los canceles. El pago se carga en tu cuenta de la tienda. Cancela cuando quieras en los ajustes de tu cuenta; el acceso sigue hasta el final del periodo pagado. De por vida es una compra única.',
+  'subscribe': 'Continuar',
 };

@@ -197,4 +197,12 @@ const Map<String, String> frStrings = {
   'themeSystem': 'Système',
   'version': 'Version {v}',
   'showMore': 'Afficher plus',
+  'planMonthly': 'Mensuel',
+  'planYearly': 'Annuel',
+  'planLifetime': 'À vie',
+  'planMonthlyNote': 'Renouvelé chaque mois',
+  'planYearlyNote': 'Renouvelé chaque année',
+  'planLifetimeNote': 'Un seul paiement, sans renouvellement',
+  'renewTerms': 'Les formules mensuelle et annuelle se renouvellent automatiquement jusqu\'à résiliation. Le paiement est débité sur votre compte de la boutique. Résiliez à tout moment dans les réglages de votre compte ; l\'accès reste actif jusqu\'à la fin de la période payée. La formule à vie est un achat unique.',
+  'subscribe': 'Continuer',
 };

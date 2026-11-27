@@ -197,4 +197,12 @@ const Map<String, String> enStrings = {
   'themeSystem': 'System',
   'version': 'Version {v}',
   'showMore': 'Show more',
+  'planMonthly': 'Monthly',
+  'planYearly': 'Yearly',
+  'planLifetime': 'Lifetime',
+  'planMonthlyNote': 'Renews every month',
+  'planYearlyNote': 'Renews every year',
+  'planLifetimeNote': 'Pay once, no renewal',
+  'renewTerms': 'Monthly and yearly plans renew automatically until you cancel. Payment is charged to your store account. Cancel anytime in your store account settings; access continues until the end of the paid period. Lifetime is a one-time purchase.',
+  'subscribe': 'Continue',
 };

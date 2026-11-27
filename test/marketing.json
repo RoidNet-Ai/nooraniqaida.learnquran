@@ -1,0 +1,89 @@
+{
+ "langs": [
+  "en",
+  "ar",
+  "tr",
+  "ur",
+  "id",
+  "fr",
+  "de",
+  "es"
+ ],
+ "shots": [
+  {
+   "file": "shot_learn",
+   "text": {
+    "en": "Learn Arabic from the very first letter",
+    "ar": "تعلّم العربية من الحرف الأول",
+    "tr": "Arapçayı ilk harften öğrenin",
+    "ur": "عربی پہلے ہی حرف سے سیکھیں",
+    "id": "Belajar Arab dari huruf pertama",
+    "fr": "Apprenez l'arabe dès la première lettre",
+    "de": "Arabisch ab dem ersten Buchstaben lernen",
+    "es": "Aprende árabe desde la primera letra"
+   }
+  },
+  {
+   "file": "shot_alphabet",
+   "text": {
+    "en": "Every letter and all its shapes",
+    "ar": "كل حرف وكل أشكاله",
+    "tr": "Her harf ve tüm biçimleri",
+    "ur": "ہر حرف اور اس کی تمام شکلیں",
+    "id": "Setiap huruf dengan semua bentuknya",
+    "fr": "Chaque lettre et toutes ses formes",
+    "de": "Jeder Buchstabe in all seinen Formen",
+    "es": "Cada letra y todas sus formas"
+   }
+  },
+  {
+   "file": "shot_lesson14",
+   "text": {
+    "en": "Short lessons with clear rules",
+    "ar": "دروس قصيرة وأحكام واضحة",
+    "tr": "Kısa dersler, net kurallar",
+    "ur": "مختصر اسباق، واضح احکام",
+    "id": "Pelajaran singkat, kaidah jelas",
+    "fr": "Des leçons courtes, des règles claires",
+    "de": "Kurze Lektionen, klare Regeln",
+    "es": "Lecciones cortas, reglas claras"
+   }
+  },
+  {
+   "file": "shot_surah1",
+   "text": {
+    "en": "Read the Quran, ayah by ayah",
+    "ar": "اقرأ القرآن آية بآية",
+    "tr": "Kur'an'ı âyet âyet okuyun",
+    "ur": "قرآن آیت بہ آیت پڑھیں",
+    "id": "Baca Quran ayat demi ayat",
+    "fr": "Lisez le Coran, verset par verset",
+    "de": "Lies den Koran Vers für Vers",
+    "es": "Lee el Corán, aleya por aleya"
+   }
+  },
+  {
+   "file": "shot_set0",
+   "text": {
+    "en": "Learn the words the Quran repeats most",
+    "ar": "تعلّم أكثر كلمات القرآن تكرارًا",
+    "tr": "Kur'an'ın en çok tekrar ettiği kelimeleri öğrenin",
+    "ur": "قرآن کے سب سے زیادہ آنے والے الفاظ سیکھیں",
+    "id": "Pelajari kata yang paling sering muncul di Quran",
+    "fr": "Apprenez les mots les plus fréquents du Coran",
+    "de": "Lerne die häufigsten Wörter des Korans",
+    "es": "Aprende las palabras más frecuentes del Corán"
+   }
+  }
+ ],
+ "feature": {
+  "en": "From the first letter to reading the Quran",
+  "ar": "من الحرف الأول إلى قراءة القرآن",
+  "tr": "İlk harften Kur'an okumaya",
+  "ur": "پہلے حرف سے قرآن پڑھنے تک",
+  "id": "Dari huruf pertama sampai membaca Quran",
+  "fr": "De la première lettre à la lecture du Coran",
+  "de": "Vom ersten Buchstaben zum Koranlesen",
+  "es": "De la primera letra a leer el Corán"
+ }
+}

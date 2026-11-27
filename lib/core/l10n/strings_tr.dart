@@ -197,4 +197,12 @@ const Map<String, String> trStrings = {
   'themeSystem': 'Sistem',
   'version': 'Sürüm {v}',
   'showMore': 'Daha fazla',
+  'planMonthly': 'Aylık',
+  'planYearly': 'Yıllık',
+  'planLifetime': 'Ömür boyu',
+  'planMonthlyNote': 'Her ay yenilenir',
+  'planYearlyNote': 'Her yıl yenilenir',
+  'planLifetimeNote': 'Tek ödeme, yenileme yok',
+  'renewTerms': 'Aylık ve yıllık planlar siz iptal edene kadar otomatik yenilenir. Ödeme mağaza hesabınızdan tahsil edilir. İstediğiniz zaman mağaza hesap ayarlarından iptal edebilirsiniz; erişim ödenen dönemin sonuna kadar sürer. Ömür boyu plan tek seferlik satın almadır.',
+  'subscribe': 'Devam',
 };

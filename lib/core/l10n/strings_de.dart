@@ -197,4 +197,12 @@ const Map<String, String> deStrings = {
   'themeSystem': 'System',
   'version': 'Version {v}',
   'showMore': 'Mehr anzeigen',
+  'planMonthly': 'Monatlich',
+  'planYearly': 'Jährlich',
+  'planLifetime': 'Lebenslang',
+  'planMonthlyNote': 'Verlängert sich monatlich',
+  'planYearlyNote': 'Verlängert sich jährlich',
+  'planLifetimeNote': 'Einmal zahlen, keine Verlängerung',
+  'renewTerms': 'Monats- und Jahrespläne verlängern sich automatisch, bis du kündigst. Die Zahlung wird deinem Store-Konto belastet. Kündige jederzeit in den Einstellungen deines Store-Kontos; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. „Lebenslang“ ist ein Einmalkauf.',
+  'subscribe': 'Weiter',
 };
