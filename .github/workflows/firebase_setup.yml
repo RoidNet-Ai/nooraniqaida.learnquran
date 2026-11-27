@@ -71,8 +71,8 @@ jobs:
           [ "$code" = 200 ] || { jq -r '.error.message' cfg.json; exit 1; }
           jq -r '.configFilename' cfg.json
           jq -r '.configFileContents' cfg.json | base64 -d > google-services.json
-          [ "$(jq -r '.client[0].client_info.android_client_info.package_name' google-services.json)" = "$ANDROID_PACKAGE" ] || { echo "config package mismatch"; exit 1; }
-          jq -r '"config: project_id=\(.project_info.project_id) package=\(.client[0].client_info.android_client_info.package_name) clients=\(.client|length)"' google-services.json
+          jq -e --arg p "$ANDROID_PACKAGE" '[.client[].client_info.android_client_info.package_name] | index($p)' google-services.json >/dev/null || { echo "config package mismatch"; exit 1; }
+          jq -r '"config: project_id=\(.project_info.project_id) packages=\([.client[].client_info.android_client_info.package_name]|join(","))"' google-services.json
           mkdir -p out && cp google-services.json out/google-services.json
           # iOS app
           code=$(curl -s -o iapps.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps")
