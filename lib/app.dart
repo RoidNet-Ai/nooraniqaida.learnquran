@@ -34,8 +34,7 @@ final _router = GoRouter(
     GoRoute(path: '/words/core', builder: (_, _) => const CoreWordsPage()),
     GoRoute(
       path: '/words/set/:i',
-      builder: (_, s) =>
-          WordSetPage(index: int.parse(s.pathParameters['i']!)),
+      builder: (_, s) => WordSetPage(index: int.parse(s.pathParameters['i']!)),
     ),
     GoRoute(
       path: '/surah/:n',
@@ -46,7 +45,9 @@ final _router = GoRouter(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
         StatefulShellBranch(
-          routes: [GoRoute(path: '/learn', builder: (_, _) => const LearnPage())],
+          routes: [
+            GoRoute(path: '/learn', builder: (_, _) => const LearnPage()),
+          ],
         ),
         StatefulShellBranch(
           routes: [
@@ -54,7 +55,9 @@ final _router = GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [GoRoute(path: '/words', builder: (_, _) => const WordsPage())],
+          routes: [
+            GoRoute(path: '/words', builder: (_, _) => const WordsPage()),
+          ],
         ),
         StatefulShellBranch(
           routes: [
@@ -93,9 +96,8 @@ class NooraniApp extends ConsumerWidget {
       supportedLocales: [for (final c in supportedLangCodes) Locale(c)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.linear(app.textScale),
-        ),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(app.textScale)),
         child: Theme(
           data: AppTheme.forLang(
             Theme.of(context),

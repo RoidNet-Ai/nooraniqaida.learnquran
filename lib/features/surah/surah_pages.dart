@@ -70,9 +70,7 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
                         '${read > 0 ? ' · $read/${s.ayahCount}' : ''}',
                       ),
                       trailing: Text(s.nameAr, style: AppText.arabic(24)),
-                      onTap: () => context.push(
-                        '/surah/${s.number}',
-                      ),
+                      onTap: () => context.push('/surah/${s.number}'),
                     );
                   },
                 ),
@@ -108,9 +106,8 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
       ayah,
     );
     if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.t('audioFail'))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.t('audioFail'))));
     }
   }
 
@@ -130,10 +127,7 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
             icon: const Icon(Icons.quiz_outlined),
             onPressed: () => context.push(
               '/quiz',
-              extra: QuizArgs(
-                '',
-                surahWordQuestions(widget.number, Random()),
-              ),
+              extra: QuizArgs('', surahWordQuestions(widget.number, Random())),
             ),
           ),
         ],

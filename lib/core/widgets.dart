@@ -196,7 +196,11 @@ class ReadTile extends StatelessWidget {
               Text(
                 arabic,
                 textDirection: TextDirection.rtl,
-                style: AppText.arabic(size, color: scheme.onSurface, height: 1.9),
+                style: AppText.arabic(
+                  size,
+                  color: scheme.onSurface,
+                  height: 1.9,
+                ),
               ),
               if (lat.isNotEmpty)
                 Text(

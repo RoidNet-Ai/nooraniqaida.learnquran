@@ -121,15 +121,13 @@ class AppStore extends Notifier<AppState> {
       showLatin: _prefs.getBool('showLatin') ?? true,
       reciter: _prefs.getString('reciter') ?? 'ar.alafasy',
       lessonBest: json('lessonBest').map((k, v) => MapEntry(k, v as int)),
-      srs: json('srs').map(
-        (k, v) => MapEntry(k, (v as List).cast<int>()),
-      ),
+      srs: json('srs').map((k, v) => MapEntry(k, (v as List).cast<int>())),
       xp: _prefs.getInt('xp') ?? 0,
       streak: _prefs.getInt('streak') ?? 0,
       lastDay: _prefs.getInt('lastDay') ?? 0,
-      ayahsRead: json('ayahsRead').map(
-        (k, v) => MapEntry(int.parse(k), (v as List).cast<int>().toSet()),
-      ),
+      ayahsRead: json(
+        'ayahsRead',
+      ).map((k, v) => MapEntry(int.parse(k), (v as List).cast<int>().toSet())),
       setsDone: json('setsDone').map((k, v) => MapEntry(k, v as int)),
     );
   }

@@ -111,10 +111,7 @@ class _LetterSheet extends StatelessWidget {
             ),
             if (letter.hint) ...[
               const SizedBox(height: 10),
-              Text(
-                context.t('hint_${letter.id}'),
-                textAlign: TextAlign.center,
-              ),
+              Text(context.t('hint_${letter.id}'), textAlign: TextAlign.center),
             ],
             const SizedBox(height: 14),
             Wrap(

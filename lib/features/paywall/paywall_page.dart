@@ -130,10 +130,7 @@ class _PaywallPageState extends State<PaywallPage> {
             else if (_loading)
               const Center(child: CircularProgressIndicator())
             else if (_package == null)
-              Text(
-                context.t('storeUnavailable'),
-                textAlign: TextAlign.center,
-              )
+              Text(context.t('storeUnavailable'), textAlign: TextAlign.center)
             else ...[
               for (final p in _packages)
                 Card(

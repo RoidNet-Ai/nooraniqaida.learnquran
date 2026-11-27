@@ -11,7 +11,8 @@ class AppConfig {
   // Feature flags.
   static const bool supportsHuawei = false;
   static const bool isReligiousApp = true;
-  static const bool firebaseEnabled = true; // runs only when the build has the config
+  static const bool firebaseEnabled =
+      true; // runs only when the build has the config
   static const bool iapEnabled = true; // RevenueCat; inert without an SDK key
 
   static String get privacyPolicyUrl =>
@@ -30,6 +31,9 @@ class AppConfig {
   static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
+
+  // Firestore collection for in-app feedback (user decides the shared-DB rules).
+  static const String feedbackCollection = 'feedback';
 
   // Content sources, credited in Settings.
   static const String tanzilUrl = 'https://tanzil.net/';

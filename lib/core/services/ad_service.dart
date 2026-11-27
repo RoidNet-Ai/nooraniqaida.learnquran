@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,8 +41,23 @@ class AdService {
     return _initFuture ??= _doInit();
   }
 
+  /// iOS: ask for tracking permission once the app is active, before ads start.
+  static Future<void> _askTracking() async {
+    if (!Platform.isIOS) return;
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+      if (await AppTrackingTransparency.trackingAuthorizationStatus ==
+          TrackingStatus.notDetermined) {
+        await AppTrackingTransparency.requestTrackingAuthorization();
+      }
+    } catch (e) {
+      debugPrint('ATT: $e');
+    }
+  }
+
   static Future<void> _doInit() async {
     try {
+      await _askTracking();
       await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(
           ageRestrictedTreatment: AdConfig.tagForChildDirectedTreatment

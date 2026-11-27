@@ -61,8 +61,9 @@ class QuranRepo {
       (map[int.parse(p[0])] ??= []).add(p.sublist(2).join('|'));
     }
     _ayahs = map;
-    final words = jsonDecode(await b.loadString('assets/data/words.json'))
-        as Map<String, dynamic>;
+    final words = jsonDecode(
+      await b.loadString('assets/data/words.json'),
+    ) as Map<String, dynamic>;
     totalTokens = words['total_tokens'] as int;
     coveredTokens = words['covered'] as int;
     final list = (words['words'] as List).cast<List>();

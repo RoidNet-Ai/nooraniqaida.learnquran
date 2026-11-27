@@ -58,10 +58,14 @@ class LessonPage extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: SliverGrid.builder(
                   gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: lesson.n == 2 || lesson.n == 13 ? 150 : 104,
+                    maxCrossAxisExtent: lesson.n == 2 || lesson.n == 13
+                        ? 150
+                        : 104,
                     mainAxisSpacing: 8,
                     crossAxisSpacing: 8,
-                    childAspectRatio: lesson.n == 2 || lesson.n == 13 ? 1.1 : 0.7,
+                    childAspectRatio: lesson.n == 2 || lesson.n == 13
+                        ? 1.1
+                        : 0.7,
                   ),
                   itemCount: items.length,
                   itemBuilder: (_, i) {

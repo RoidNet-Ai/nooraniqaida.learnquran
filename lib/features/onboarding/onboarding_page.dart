@@ -17,7 +17,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _controller = PageController();
   int _page = 0;
 
-  static const _icons = [Icons.abc, Icons.local_fire_department, Icons.menu_book];
+  static const _icons = [
+    Icons.abc,
+    Icons.local_fire_department,
+    Icons.menu_book,
+  ];
 
   void _finish() {
     ref.read(appProvider.notifier).completeOnboarding();
@@ -42,7 +46,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   underline: const SizedBox.shrink(),
                   items: [
                     for (final c in supportedLangCodes)
-                      DropdownMenuItem(value: c, child: Text(langNativeNames[c]!)),
+                      DropdownMenuItem(
+                        value: c,
+                        child: Text(langNativeNames[c]!),
+                      ),
                   ],
                   onChanged: (v) => store.setLang(v!),
                 ),
@@ -86,7 +93,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     width: i == _page ? 22 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: i == _page ? AppColors.seed : AppColors.chipNeutral,
+                      color: i == _page
+                          ? AppColors.seed
+                          : AppColors.chipNeutral,
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
@@ -96,7 +105,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               padding: const EdgeInsets.all(20),
               child: Row(
                 children: [
-                  TextButton(onPressed: _finish, child: Text(context.t('skip'))),
+                  TextButton(
+                    onPressed: _finish,
+                    child: Text(context.t('skip')),
+                  ),
                   const Spacer(),
                   FilledButton(
                     onPressed: last

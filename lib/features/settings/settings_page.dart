@@ -2,18 +2,88 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/services/audio_service.dart';
+import '../../core/services/firebase_boot.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
+
+  Future<void> _share(BuildContext context) async {
+    final box =
+        context.findRenderObject() as RenderBox?; // iPad share sheet anchor
+    await SharePlus.instance.share(
+      ShareParams(
+        text: context.t('shareMessage', {
+          'name': AppConfig.appNameEn,
+          'url': AppConfig.playStoreUrl,
+        }),
+        sharePositionOrigin: box == null
+            ? null
+            : box.localToGlobal(Offset.zero) & box.size,
+      ),
+    );
+  }
+
+  Future<void> _feedback(BuildContext context) async {
+    final ctrl = TextEditingController();
+    final send = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.t('feedbackTitle')),
+        content: TextField(
+          controller: ctrl,
+          maxLines: 5,
+          maxLength: 1000,
+          decoration: InputDecoration(hintText: ctx.t('feedbackHint')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.t('feedbackCancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.t('feedbackSend')),
+          ),
+        ],
+      ),
+    );
+    final text = ctrl.text.trim();
+    if (send != true || text.isEmpty || !context.mounted) return;
+    final lang = Localizations.localeOf(context).languageCode;
+    var ok = false;
+    if (FirebaseBoot.ready) {
+      try {
+        final info = await PackageInfo.fromPlatform();
+        await FirebaseFirestore.instance
+            .collection(AppConfig.feedbackCollection)
+            .add({
+              'message': text,
+              'package': AppConfig.packageName,
+              'version': info.version,
+              'lang': lang,
+              'createdAt': FieldValue.serverTimestamp(),
+            });
+        ok = true;
+      } catch (_) {}
+    }
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.t(ok ? 'feedbackSent' : 'feedbackFailed')),
+      ),
+    );
+  }
 
   Future<void> _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -45,9 +115,7 @@ class SettingsPage extends ConsumerWidget {
             builder: (context, state, _) => Card(
               child: ListTile(
                 leading: const Icon(Icons.workspace_premium),
-                title: Text(
-                  context.t(state.pro ? 'proActive' : 'proTile'),
-                ),
+                title: Text(context.t(state.pro ? 'proActive' : 'proTile')),
                 onTap: state.pro ? null : () => context.push('/paywall'),
               ),
             ),
@@ -75,8 +143,14 @@ class SettingsPage extends ConsumerWidget {
           header(context.t('theme')),
           SegmentedButton<String>(
             segments: [
-              ButtonSegment(value: 'system', label: Text(context.t('themeSystem'))),
-              ButtonSegment(value: 'light', label: Text(context.t('themeLight'))),
+              ButtonSegment(
+                value: 'system',
+                label: Text(context.t('themeSystem')),
+              ),
+              ButtonSegment(
+                value: 'light',
+                label: Text(context.t('themeLight')),
+              ),
               ButtonSegment(value: 'dark', label: Text(context.t('themeDark'))),
             ],
             selected: {app.themeCode},
@@ -158,6 +232,18 @@ class SettingsPage extends ConsumerWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.feedback_outlined),
+            title: Text(context.t('feedbackTitle')),
+            onTap: () => _feedback(context),
+          ),
+          Builder(
+            builder: (context) => ListTile(
+              leading: const Icon(Icons.share_outlined),
+              title: Text(context.t('shareApp')),
+              onTap: () => _share(context),
+            ),
+          ),
+          ListTile(
             leading: const Icon(Icons.star_outline),
             title: Text(context.t('rateApp')),
             onTap: () => InAppReview.instance.openStoreListing(),
@@ -172,6 +258,14 @@ class SettingsPage extends ConsumerWidget {
             title: Text(context.t('contactUs')),
             subtitle: Text(AppConfig.supportEmail),
             onTap: () => _open('mailto:${AppConfig.supportEmail}'),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.code),
+              title: Text(context.t('developerCard')),
+              subtitle: Text(context.t('visitWebsite')),
+              onTap: () => _open(AppConfig.roidnetUrl),
+            ),
           ),
           FutureBuilder<PackageInfo>(
             future: PackageInfo.fromPlatform(),

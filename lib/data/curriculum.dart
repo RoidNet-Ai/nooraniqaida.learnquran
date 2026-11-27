@@ -136,10 +136,10 @@ List<DrillItem> lessonItems(int n) {
           for (var k = 0; k < 14; k++)
             DrillItem(
               '${_consonants[(k * 2 + 1) % _consonants.length].ch}$v'
-              '${_consonants[(k * 5 + 3) % _consonants.length].ch}$sukun',
+                  '${_consonants[(k * 5 + 3) % _consonants.length].ch}$sukun',
               '${_consonants[(k * 2 + 1) % _consonants.length].sound}'
-              '${_vowelLat[v]}'
-              '${_consonants[(k * 5 + 3) % _consonants.length].sound}',
+                  '${_vowelLat[v]}'
+                  '${_consonants[(k * 5 + 3) % _consonants.length].sound}',
             ),
       ];
     case 12:
@@ -175,10 +175,26 @@ List<RuleCard> ruleCards(int n) {
   switch (n) {
     case 14:
       return [
-        RuleCard('ruleIdhhar', 'ruleIdhharBody', noonRuleLetters[NoonRule.idhhar]!),
-        RuleCard('ruleIdgham', 'ruleIdghamBody', noonRuleLetters[NoonRule.idgham]!),
-        RuleCard('ruleIqlab', 'ruleIqlabBody', noonRuleLetters[NoonRule.iqlab]!),
-        RuleCard('ruleIkhfa', 'ruleIkhfaBody', noonRuleLetters[NoonRule.ikhfa]!),
+        RuleCard(
+          'ruleIdhhar',
+          'ruleIdhharBody',
+          noonRuleLetters[NoonRule.idhhar]!,
+        ),
+        RuleCard(
+          'ruleIdgham',
+          'ruleIdghamBody',
+          noonRuleLetters[NoonRule.idgham]!,
+        ),
+        RuleCard(
+          'ruleIqlab',
+          'ruleIqlabBody',
+          noonRuleLetters[NoonRule.iqlab]!,
+        ),
+        RuleCard(
+          'ruleIkhfa',
+          'ruleIkhfaBody',
+          noonRuleLetters[NoonRule.ikhfa]!,
+        ),
       ];
     case 15:
       return const [
@@ -394,7 +410,9 @@ List<Question> vocabQuestions(
   int count = 10,
 }) {
   if (entries.length < 4) return const [];
-  final glossPool = [for (final e in entries) Choice(e.meaning(lang), Kind.text)];
+  final glossPool = [
+    for (final e in entries) Choice(e.meaning(lang), Kind.text),
+  ];
   final wordPool = [for (final e in entries) Choice(e.word.text, Kind.arabic)];
   final picks = ([...entries]..shuffle(rnd)).take(count).toList();
   return [
