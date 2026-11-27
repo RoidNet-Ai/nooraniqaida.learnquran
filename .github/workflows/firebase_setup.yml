@@ -58,7 +58,9 @@ jobs:
               sleep 3
             done
             jq -r '"operation done=\(.done // false) error=\(.error.message // "-")"' op.json
-            APP=$(jq -r '.response.appId // empty' op.json)
+            sleep 5
+            curl -s -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/androidApps" > apps.json
+            APP=$(jq -r --arg p "$ANDROID_PACKAGE" '[.apps[]? | select(.packageName==$p) | .appId][0] // empty' apps.json)
           else
             echo "app already registered"
           fi
@@ -69,6 +71,7 @@ jobs:
           [ "$code" = 200 ] || { jq -r '.error.message' cfg.json; exit 1; }
           jq -r '.configFilename' cfg.json
           jq -r '.configFileContents' cfg.json | base64 -d > google-services.json
+          [ "$(jq -r '.client[0].client_info.android_client_info.package_name' google-services.json)" = "$ANDROID_PACKAGE" ] || { echo "config package mismatch"; exit 1; }
           jq -r '"config: project_id=\(.project_info.project_id) package=\(.client[0].client_info.android_client_info.package_name) clients=\(.client|length)"' google-services.json
           mkdir -p out && cp google-services.json out/google-services.json
           # iOS app
@@ -80,6 +83,12 @@ jobs:
             echo "ios app not registered, creating"
             code=$(curl -s -o icreate.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
               -d "{\"bundleId\":\"$IOS_BUNDLE\",\"displayName\":\"Noorani Qaida\"}" "$API/projects/$FIREBASE_PROJECT/iosApps")
+            for r in 1 2 3 4; do
+              [ "$code" = 429 ] || break
+              echo "rate limited, waiting 65s"; sleep 65
+              code=$(curl -s -o icreate.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+                -d "{\"bundleId\":\"$IOS_BUNDLE\",\"displayName\":\"Noorani Qaida\"}" "$API/projects/$FIREBASE_PROJECT/iosApps")
+            done
             echo "create ios app: HTTP $code"
             [ "$code" = 200 ] || { jq -r '.error.message' icreate.json; exit 1; }
             OP=$(jq -r '.name' icreate.json)
@@ -88,7 +97,9 @@ jobs:
               [ "$(jq -r '.done // false' iop.json)" = true ] && break
               sleep 3
             done
-            IAPP=$(jq -r '.response.appId // empty' iop.json)
+            sleep 5
+            curl -s -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps" > iapps.json
+            IAPP=$(jq -r --arg p "$IOS_BUNDLE" '[.apps[]? | select(.bundleId==$p) | .appId][0] // empty' iapps.json)
           else
             echo "ios app already registered"
           fi
@@ -98,7 +109,8 @@ jobs:
           echo "get ios config: HTTP $code"
           [ "$code" = 200 ] || { jq -r '.error.message' icfg.json; exit 1; }
           jq -r '.configFileContents' icfg.json | base64 -d > out/GoogleService-Info.plist
-          grep -c BUNDLE_ID out/GoogleService-Info.plist || true
+          grep -A1 '<key>BUNDLE_ID</key>' out/GoogleService-Info.plist | grep -q "$IOS_BUNDLE" || { echo "ios config bundle mismatch"; exit 1; }
+          echo "ios config bundle ok"
           rm -f "$KEY" google-services.json cfg.json icfg.json
       - name: Upload client config (not secret keys)
         uses: actions/upload-artifact@v4
