@@ -39,4 +39,6 @@ Note: One ayah, the start of the story of Yusuf. The following story must come f
 
 - 12:4  إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ
 
+Format note: in the app's Tanzil file the first ayah of each surah (except Al-Fatihah) is stored with the bismillah in front of it, so ayah 1 of Surahs 105, 106 and 108 above starts with the bismillah. The bismillah is not part of ayah 1; the story screens would show it as a header.
+
 Status: draft. Not wired into the app, no code written, gate unchanged.
