@@ -4,7 +4,7 @@
 Nuraniya-Kaida & Koranlesen
 
 ## Short description
-Arabische Buchstaben lernen, den Koran Schritt für Schritt lesen, mit Vers-Audio.
+Arabische Buchstaben lernen, den Koran Schritt für Schritt lesen, mit Audio.
 
 ## Full description
 Beginne beim ersten Buchstaben und arbeite dich zum Koranlesen vor.

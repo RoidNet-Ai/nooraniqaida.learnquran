@@ -160,7 +160,7 @@ BON À SAVOIR
 - Langues : anglais, ourdou, arabe, turc, indonésien, français, allemand, espagnol.''')
 D['de'] = dict(
  title='Nuraniya-Kaida & Koranlesen',
- short='Arabische Buchstaben lernen, den Koran Schritt für Schritt lesen, mit Vers-Audio.',
+ short='Arabische Buchstaben lernen, den Koran Schritt für Schritt lesen, mit Audio.',
  body='''Beginne beim ersten Buchstaben und arbeite dich zum Koranlesen vor.
 
 LERNEN
