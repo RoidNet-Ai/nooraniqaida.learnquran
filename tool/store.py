@@ -215,6 +215,9 @@ out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'store')
 for l, d in D.items():
     if len(d['title'])>30 or len(d['short'])>80: print('TOO LONG', l, len(d['title']), len(d['short']))
     assert len(d['body']) <= 4000, l
-    open(os.path.join(out, 'listing_%s.md' % l), 'w').write(
+    # Spanish has no demand evidence yet: kept, but outside the store set.
+    sub = 'excluded' if l == 'es' else ''
+    os.makedirs(os.path.join(out, sub), exist_ok=True)
+    open(os.path.join(out, sub, 'listing_%s.md' % l), 'w').write(
         '# Store listing draft (%s). Working name; confirm before publishing.\n\n## Title\n%s\n\n## Short description\n%s\n\n## Full description\n%s\n' % (l, d['title'], d['short'], d['body']))
     print(l, len(d['title']), len(d['short']), len(d['body']))

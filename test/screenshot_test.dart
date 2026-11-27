@@ -53,10 +53,6 @@ Future<void> _pump(WidgetTester tester, String lang) async {
     'onboarded': true,
     'langCode': lang,
     'themeCode': 'light',
-    'xp': 240,
-    'streak': 5,
-    'lastDay': dayNumber(DateTime.now()),
-    'lessonBest': '{"L1":90,"L2":80,"L3":100,"L4":70}',
   });
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
