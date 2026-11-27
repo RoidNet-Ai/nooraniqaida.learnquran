@@ -77,6 +77,18 @@ void main() {
     }
   });
 
+  test('ayah 1 never carries the bismillah (shown as a header), Fatihah keeps it', () async {
+    final r = QuranRepo.instance;
+    await r.load();
+    expect(r.ayah(1, 1), r.bismillah);
+    expect(r.ayah(105, 1).startsWith('أَلَمْ'), true);
+    expect(r.ayah(106, 1).startsWith('لِإِيلَٰفِ'), true);
+    expect(r.ayah(108, 1).split(' ').length, 3); // inna a'taynaka al-kawthar
+    for (var n = 2; n <= 114; n++) {
+      expect(r.ayah(n, 1).startsWith(r.bismillah.split(' ').first), false, reason: 'surah \$n');
+    }
+  });
+
   test('every word in the frequency list occurs in the Quran text', () async {
     final r = QuranRepo.instance;
     await r.load();
