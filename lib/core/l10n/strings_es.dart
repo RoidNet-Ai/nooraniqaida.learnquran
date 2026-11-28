@@ -102,6 +102,8 @@ const Map<String, String> esStrings = {
   'nastaliq': 'Fuente Nastaliq para urdu',
   'reciter': 'Recitador',
   'creditsTitle': 'Créditos y fuentes',
+  'continueLesson': 'Continuar: lección {n}',
+  'nextUp': 'Siguiente',
   'creditsKf': 'Texto y fuente del lector: Complejo del Rey Fahd, Hafs 3.0 (qurancomplex.gov.sa), sin modificar. El texto de Tanzil (tanzil.net, CC BY 3.0) se usa para las listas de palabras.',
   'creditsBody': 'Texto coránico: Proyecto Tanzil (tanzil.net), CC BY 3.0, sin modificar. El audio de recitación se transmite desde el CDN de audio de Islamic Network (alquran.cloud). Fuente árabe: Amiri Quran (SIL OFL). Los nombres de las letras usan la voz de tu dispositivo.',
   'privacyPolicy': 'Política de privacidad',

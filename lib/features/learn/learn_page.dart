@@ -35,6 +35,15 @@ class LearnPage extends ConsumerWidget {
     ];
   }
 
+  /// First lesson not yet passed that the user can open; null when all are done.
+  int? _nextLesson(AppState app, bool pro) {
+    for (var n = 1; n <= lessonCount; n++) {
+      if (!pro && n > IAPConfig.freeLessons) return null;
+      if (!app.lessonDone(n)) return n;
+    }
+    return null;
+  }
+
   int _dueCount(AppState app) {
     final today = dayNumber(DateTime.now());
     return app.srs.values.where((v) => v[1] <= today && v[0] == 0).length;
@@ -48,6 +57,8 @@ class LearnPage extends ConsumerWidget {
         .where(app.lessonDone)
         .length;
     final due = _dueCount(app);
+    final pro0 = PurchaseService.proUnlocked;
+    final next = _nextLesson(app, pro0);
     return UpdateChecker(
       child: Scaffold(
         appBar: AppBar(title: Text(context.t('learnTitle'))),
@@ -102,6 +113,19 @@ class LearnPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
+                if (next != null)
+                  Card(
+                    color: AppColors.gold.withValues(alpha: 0.25),
+                    child: ListTile(
+                      leading: const Icon(Icons.play_circle_fill, size: 36),
+                      title: Text(
+                        context.t('continueLesson', {'n': '$next'}),
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      subtitle: Text(context.t('lesson${next}Title')),
+                      onTap: () => context.push('/lesson/$next'),
+                    ),
+                  ),
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.replay_circle_filled),
@@ -132,6 +156,7 @@ class LearnPage extends ConsumerWidget {
                     locked: !pro && n > IAPConfig.freeLessons,
                     best: app.lessonBest['L$n'],
                     done: app.lessonDone(n),
+                    next: n == next,
                   ),
                 const SizedBox(height: 8),
                 Text(
@@ -156,15 +181,23 @@ class _LessonTile extends StatelessWidget {
     required this.locked,
     required this.best,
     required this.done,
+    this.next = false,
   });
   final int n;
   final bool locked;
   final int? best;
   final bool done;
+  final bool next;
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      shape: next
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: AppColors.gold, width: 2),
+            )
+          : null,
       child: ListTile(
         leading: CircleAvatar(
           backgroundColor: done ? AppColors.success : AppColors.chipNeutral,
@@ -175,6 +208,8 @@ class _LessonTile extends StatelessWidget {
         subtitle: Text(
           locked
               ? context.t('lockedPro')
+              : next
+              ? context.t('nextUp')
               : best == null
               ? context.t('lessonN', {'n': '$n'})
               : context.t('bestScore', {'p': '$best'}),

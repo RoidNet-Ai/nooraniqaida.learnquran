@@ -102,6 +102,8 @@ const Map<String, String> arStrings = {
   'nastaliq': 'خط النستعليق للأردية',
   'reciter': 'القارئ',
   'creditsTitle': 'الشكر والمصادر',
+  'continueLesson': 'تابع: الدرس {n}',
+  'nextUp': 'التالي',
   'creditsKf': 'نص القارئ وخطه: مجمع الملك فهد لطباعة المصحف الشريف، حفص 3.0 (qurancomplex.gov.sa)، دون تعديل. نص تنزيل (tanzil.net، CC BY 3.0) يُستخدم لقوائم الكلمات.',
   'creditsBody': 'نص القرآن: مشروع تنزيل (tanzil.net)، CC BY 3.0، دون تعديل. التلاوة تُبثّ من استضافة Quran Foundation الصوتية (quran.foundation). الخط العربي: أميري قرآن (رخصة SIL OFL). أسماء الحروف بصوت جهازك.',
   'privacyPolicy': 'سياسة الخصوصية',

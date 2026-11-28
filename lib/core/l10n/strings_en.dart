@@ -102,6 +102,8 @@ const Map<String, String> enStrings = {
   'nastaliq': 'Nastaliq font for Urdu',
   'reciter': 'Reciter',
   'creditsTitle': 'Credits and sources',
+  'continueLesson': 'Continue: lesson {n}',
+  'nextUp': 'Next',
   'creditsKf': 'Reader text and font: King Fahd Glorious Quran Printing Complex, Hafs 3.0 (qurancomplex.gov.sa), unmodified. The Tanzil text (tanzil.net, CC BY 3.0) is used for word lists.',
   'creditsBody': 'Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified. Recitation audio is streamed from the Quran Foundation audio host (quran.foundation). Arabic font: Amiri Quran (SIL Open Font License). Letter names use your device voice.',
   'privacyPolicy': 'Privacy policy',

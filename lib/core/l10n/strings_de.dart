@@ -102,6 +102,8 @@ const Map<String, String> deStrings = {
   'nastaliq': 'Nastaliq-Schrift für Urdu',
   'reciter': 'Rezitator',
   'creditsTitle': 'Quellen und Dank',
+  'continueLesson': 'Weiter: Lektion {n}',
+  'nextUp': 'Weiter',
   'creditsKf': 'Text und Schrift des Lesers: König-Fahd-Komplex, Hafs 3.0 (qurancomplex.gov.sa), unverändert. Der Tanzil-Text (tanzil.net, CC BY 3.0) dient für Wortlisten.',
   'creditsBody': 'Korantext: Tanzil-Projekt (tanzil.net), CC BY 3.0, unverändert. Rezitations-Audio wird vom Audio-CDN von Islamic Network (alquran.cloud) gestreamt. Arabische Schrift: Amiri Quran (SIL OFL). Buchstabennamen nutzen die Stimme deines Geräts.',
   'privacyPolicy': 'Datenschutz',

@@ -102,6 +102,8 @@ const Map<String, String> idStrings = {
   'nastaliq': 'Font Nastaliq untuk Urdu',
   'reciter': 'Qari',
   'creditsTitle': 'Kredit dan sumber',
+  'continueLesson': 'Lanjut: pelajaran {n}',
+  'nextUp': 'Berikutnya',
   'creditsKf': 'Teks dan font pembaca: Kompleks Percetakan Al-Quran Raja Fahd, Hafs 3.0 (qurancomplex.gov.sa), tanpa perubahan. Teks Tanzil (tanzil.net, CC BY 3.0) dipakai untuk daftar kata.',
   'creditsBody': 'Teks Quran: Proyek Tanzil (tanzil.net), CC BY 3.0, tanpa perubahan. Audio tilawah dialirkan dari server audio Quran Foundation (quran.foundation). Font Arab: Amiri Quran (SIL OFL). Nama huruf memakai suara perangkat Anda.',
   'privacyPolicy': 'Kebijakan privasi',

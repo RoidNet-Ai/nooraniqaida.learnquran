@@ -102,6 +102,8 @@ const Map<String, String> trStrings = {
   'nastaliq': 'Urduca için Nesta\'lik yazı tipi',
   'reciter': 'Kâri',
   'creditsTitle': 'Kaynaklar',
+  'continueLesson': 'Devam: ders {n}',
+  'nextUp': 'Sıradaki',
   'creditsKf': 'Okuyucu metni ve yazı tipi: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi, Hafs 3.0 (qurancomplex.gov.sa), değiştirilmemiş. Tanzil metni (tanzil.net, CC BY 3.0) kelime listeleri için kullanılır.',
   'creditsBody': 'Kur\'an metni: Tanzil Projesi (tanzil.net), CC BY 3.0, değiştirilmemiş. Tilavet sesi Quran Foundation ses sunucusundan (quran.foundation) aktarılır. Arapça yazı tipi: Amiri Quran (SIL OFL). Harf adları cihazınızın sesiyle okunur.',
   'privacyPolicy': 'Gizlilik politikası',
