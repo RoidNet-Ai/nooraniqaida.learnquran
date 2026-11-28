@@ -138,7 +138,7 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
           Text(
             meta.nameAr,
             textAlign: TextAlign.center,
-            style: AppText.arabic(34 * app.arabicScale),
+            style: AppText.arabic(34 * app.arabicScale, height: 2.3),
           ),
           Text(
             context.t('readProgress', {

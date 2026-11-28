@@ -43,6 +43,7 @@ Future<void> _loadFonts() async {
     'assets/fonts/noto/NotoSans-Bold.ttf',
   ]);
   await load('AmiriQuran', ['assets/fonts/amiri/AmiriQuran-Regular.ttf']);
+  await load('KFGQPCHafs', ['assets/fonts/kfgqpc/KFGQPC-Hafs-V30.ttf']);
 }
 
 Future<void> _pump(WidgetTester tester, String lang) async {
@@ -133,6 +134,8 @@ void main() {
       await _shot(tester, '/words/set/0', '${l}_set0');
       await _shot(tester, '/read', '${l}_read');
       await _shot(tester, '/surah/1', '${l}_surah1');
+      await _shot(tester, '/surah/112', '${l}_surah112');
+      await _shot(tester, '/surah/2', '${l}_surah2');
       await _shot(tester, '/settings', '${l}_settings');
       await _shot(tester, '/paywall', '${l}_paywall');
       _go(tester, '/lesson/3');
