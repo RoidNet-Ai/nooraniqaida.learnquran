@@ -1,0 +1,10 @@
+Learn to read Arabic and the Quran step by step.
+
+- Noorani Qaida in 17 structured lessons, from letters to joined words
+- Arabic letter forms and the most frequent Quranic words
+- Surah reader with per-ayah audio (streamed from Quran Foundation, with credit)
+- Quran text: King Fahd Complex Hafs edition
+- English, Arabic, Turkish and Indonesian interface
+- Works offline for lessons and text; audio streams when online.
+
+A learning aid. The recitation audio belongs to its reciter and Quran Foundation; the app credits both.
