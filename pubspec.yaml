@@ -43,6 +43,7 @@ flutter:
   assets:
     - assets/icon/icon.png
     - assets/data/quran_uthmani.txt
+    - assets/data/quran_kfgqpc.txt
     - assets/data/words.json
     - assets/data/vocab.json
   fonts:
@@ -68,6 +69,10 @@ flutter:
           weight: 400
         - asset: assets/fonts/noto/NotoNastaliqUrdu.ttf
           weight: 700
+    - family: KFGQPCHafs
+      fonts:
+        - asset: assets/fonts/kfgqpc/KFGQPC-Hafs-V30.ttf
+          weight: 400
     - family: AmiriQuran
       fonts:
         - asset: assets/fonts/amiri/AmiriQuran-Regular.ttf

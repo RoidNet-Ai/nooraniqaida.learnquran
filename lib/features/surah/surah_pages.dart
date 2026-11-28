@@ -151,10 +151,10 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
-                repo.bismillah,
+                repo.bismillahDisplay,
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
-                style: AppText.arabic(28 * app.arabicScale),
+                style: (repo.usesComplexText ? AppText.quran : AppText.arabic)(28 * app.arabicScale),
               ),
             ),
           for (var n = 1; n <= meta.ayahCount; n++)
@@ -165,9 +165,9 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      repo.ayah(widget.number, n),
+                      repo.ayahDisplay(widget.number, n),
                       textDirection: TextDirection.rtl,
-                      style: AppText.arabic(30 * app.arabicScale),
+                      style: (repo.usesComplexText ? AppText.quran : AppText.arabic)(30 * app.arabicScale),
                     ),
                     Row(
                       children: [
@@ -199,7 +199,7 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
           Padding(
             padding: const EdgeInsets.all(8),
             child: Text(
-              '${context.t('textSource')}\n${context.t('readerWarn')}\n${AppConfig.tanzilUrl}',
+              '${context.t(repo.usesComplexText ? 'textSourceKf' : 'textSource')}\n${context.t('readerWarn')}\n${repo.usesComplexText ? AppConfig.kfgqpcUrl : AppConfig.tanzilUrl}',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
             ),

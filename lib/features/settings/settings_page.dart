@@ -188,6 +188,8 @@ class SettingsPage extends ConsumerWidget {
             onChanged: (v) => store.setReciter(v!),
           ),
           header(context.t('creditsTitle')),
+          Text(context.t('creditsKf'), style: theme.textTheme.bodySmall),
+          const SizedBox(height: 8),
           Text(context.t('creditsBody'), style: theme.textTheme.bodySmall),
           header(''),
           ListTile(

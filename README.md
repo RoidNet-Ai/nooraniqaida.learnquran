@@ -19,3 +19,5 @@ Added as draft: Arabic starter (46 everyday MSA words in 6 topics, tool/msa_src.
 - Word glosses (`assets/data/vocab.json`): own drafts, need review.
 - Font: Amiri Quran (OFL).
 - Strings: edit `tool/s*.py`, then run `python3 tool/strings.py` (generates `lib/core/l10n/strings_*.dart`).
+
+- Quran text in the reader: King Fahd Complex Hafs 3.0 (`assets/data/quran_kfgqpc.txt`, unmodified, with its own font). Check with `python3 tool/kfgqpc.py verify`. Tanzil stays as fallback and for word lists. Gate unchanged (closed).

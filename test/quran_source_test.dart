@@ -13,6 +13,11 @@ import 'package:noorani_qaida/data/surah_meta.dart';
 const _sha256 =
     'bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8';
 
+const _kfSha256 =
+    '05558b3ef1b07abff24bc1303f2b7c719ea5c91548c053ec017ba90d34460798';
+const _kfFontSha256 =
+    'c9dd7e71a454565b13d89e5e6f2663a918acb0a20a23eea31eccb32a3aeec47a';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final file = File('assets/data/quran_uthmani.txt');
@@ -111,5 +116,33 @@ void quranVerificationRecord() {
     expect(rec['tanzil_file_sha256'], h,
         reason: 'text changed: re-run tool/compare_kfgqpc.py');
     expect(rec['ayahs_compared'], 6236);
+  });
+
+  group('King Fahd Complex text', () {
+    // Pinned after tool/kfgqpc.py verify matched it to the source document.
+    final kf = File('assets/data/quran_kfgqpc.txt');
+
+    test('file is the one produced and verified by tool/kfgqpc.py', () {
+      expect(sha256.convert(kf.readAsBytesSync()).toString(), _kfSha256);
+    });
+
+    test('6236 ayahs with the official counts, loaded by the repo', () async {
+      await QuranRepo.instance.load();
+      final repo = QuranRepo.instance;
+      expect(repo.usesComplexText, true);
+      for (final s in surahMeta) {
+        for (var n = 1; n <= s.ayahCount; n++) {
+          expect(repo.ayahDisplay(s.number, n).trim().isNotEmpty, true);
+        }
+      }
+      final line = kf.readAsLinesSync().firstWhere((l) => l.startsWith('112|1|'));
+      expect(repo.ayahDisplay(112, 1),
+          line.split('|')[2].split(' ').skip(4).join(' '));
+    });
+
+    test('font file is the unmodified Complex font', () {
+      final f = File('assets/fonts/kfgqpc/KFGQPC-Hafs-V30.ttf');
+      expect(sha256.convert(f.readAsBytesSync()).toString(), _kfFontSha256);
+    });
   });
 }

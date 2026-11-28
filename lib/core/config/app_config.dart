@@ -36,6 +36,7 @@ class AppConfig {
   static const String feedbackCollection = 'feedback';
 
   // Content sources, credited in Settings.
+  static const String kfgqpcUrl = 'https://qurancomplex.gov.sa/';
   static const String tanzilUrl = 'https://tanzil.net/';
   static const String audioCdnBase = 'https://verses.quran.com';
   static const String audioCreditUrl = 'https://quran.foundation/';

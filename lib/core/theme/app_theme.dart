@@ -104,6 +104,17 @@ class AppText {
         height: height,
       );
 
+  /// Quran text from the King Fahd Complex file. It needs the Complex's own
+  /// font: its marks use that font's encoding. Falls back to Amiri Quran when
+  /// the app is using the Tanzil text.
+  static TextStyle quran(double size, {Color? color, double height = 1.9}) =>
+      TextStyle(
+        fontFamily: 'KFGQPCHafs',
+        fontSize: size,
+        color: color,
+        height: height,
+      );
+
   /// Transliteration needs letters like ḥ, ṣ and ʿ that Noto Sans has.
   static TextStyle latin(double size, {Color? color, FontWeight? weight}) =>
       TextStyle(

@@ -28,6 +28,7 @@ class QuranRepo {
   static final QuranRepo instance = QuranRepo._();
 
   late final Map<int, List<String>> _ayahs;
+  Map<int, List<String>>? _complex;
   late final List<QuranWord> frequent;
   late final int totalTokens;
   late final int coveredTokens;
@@ -47,12 +48,7 @@ class QuranRepo {
     return o;
   }();
 
-  static int globalAyah(int surah, int ayah) => _offset[surah - 1] + ayah;
-
-  Future<void> load([AssetBundle? bundle]) async {
-    if (_loaded) return;
-    final b = bundle ?? rootBundle;
-    final raw = await b.loadString('assets/data/quran_uthmani.txt');
+  static Map<int, List<String>> _parse(String raw) {
     final map = <int, List<String>>{};
     for (final line in const LineSplitter().convert(raw)) {
       if (line.isEmpty || line.startsWith('#')) continue;
@@ -60,7 +56,26 @@ class QuranRepo {
       if (p.length < 3) continue;
       (map[int.parse(p[0])] ??= []).add(p.sublist(2).join('|'));
     }
+    return map;
+  }
+
+  static int globalAyah(int surah, int ayah) => _offset[surah - 1] + ayah;
+
+  Future<void> load([AssetBundle? bundle]) async {
+    if (_loaded) return;
+    final b = bundle ?? rootBundle;
+    final raw = await b.loadString('assets/data/quran_uthmani.txt');
+    final map = _parse(raw);
     _ayahs = map;
+    try {
+      _complex = _parse(await b.loadString('assets/data/quran_kfgqpc.txt'));
+      if (_complex!.length != 114 ||
+          _complex!.values.fold<int>(0, (a, l) => a + l.length) != 6236) {
+        _complex = null;
+      }
+    } catch (_) {
+      _complex = null; // fall back to the Tanzil text
+    }
     final words = jsonDecode(
       await b.loadString('assets/data/words.json'),
     ) as Map<String, dynamic>;
@@ -103,6 +118,25 @@ class QuranRepo {
     }
     return text;
   }
+
+  /// True when the King Fahd Complex text loaded and passed the size check.
+  bool get usesComplexText => _complex != null;
+
+  /// Ayah text for the reader: the King Fahd Complex Hafs 3.0 text, unchanged
+  /// (render with [AppText.quran]); the Tanzil text if that file is unusable.
+  /// Like [ayah], it drops the bismillah prefixed to ayah 1.
+  String ayahDisplay(int surah, int number) {
+    final c = _complex;
+    if (c == null) return ayah(surah, number);
+    final text = c[surah]![number - 1];
+    if (number == 1 && surah != 1 && surah != 9) {
+      return text.split(' ').skip(bismillahWords).join(' ');
+    }
+    return text;
+  }
+
+  String get bismillahDisplay =>
+      _complex != null ? _complex![1]![0] : bismillah;
 
   String get bismillah => _ayahs[1]![0];
 
