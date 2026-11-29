@@ -8,7 +8,7 @@ Added as draft: Arabic starter (46 everyday MSA words in 6 topics, tool/msa_src.
 
 ## Build
 - RevenueCat keys: `--dart-define=RC_ANDROID_KEY=... --dart-define=RC_IOS_KEY=...` (entitlement `pro`). Without a key everything is unlocked.
-- AdMob ids go in `lib/core/config/ad_config.dart`. Until they are set, release builds do not load the ad SDK. Never reuse another app's ids.
+- AdMob ids go in `lib/core/config/ad_config.dart`. Until they are set, release builds do not request ads (AdConfig.enabled). Never reuse another app's ids.
 - Signing keys and store upload are the owner's. `android_release.yml` is the template release workflow; do not run it before the owner confirms.
 
 ## Data and licences
