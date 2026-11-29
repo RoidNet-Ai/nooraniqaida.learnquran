@@ -119,7 +119,7 @@ const Map<String, String> frStrings = {
   'proB1': 'Les 17 leçons de la Qaida Nourania',
   'proB2': 'Les 114 sourates avec audio verset par verset',
   'proB3': 'Tous les lots de mots fréquents et tous les mots de base',
-  'proB4': 'Sans publicité',
+  'proB4': 'Soutient le développement continu',
   'oneTime': 'Achat unique',
   'buy': 'Acheter pour {price}',
   'restore': 'Restaurer les achats',

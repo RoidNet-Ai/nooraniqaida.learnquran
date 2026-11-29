@@ -34,7 +34,7 @@ When you feel ready, open the Quran reader. All 114 surahs are there in the Uthm
 
 🆓 Free and Pro
 
-Free: the full Quran reader, lessons 1 to 8, the first 30 core words and one set of frequent words. Pro unlocks the remaining lessons and removes ads. You can choose monthly or yearly (both renew automatically until you cancel in your Google Play account settings) or a one-time lifetime purchase.
+Free: the full Quran reader, lessons 1 to 8, the first 30 core words and one set of frequent words. Pro unlocks the remaining lessons and supports ongoing development. You can choose monthly or yearly (both renew automatically until you cancel in your Google Play account settings) or a one-time lifetime purchase.
 
 ℹ️ Good to Know
 

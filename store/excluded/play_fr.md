@@ -9,7 +9,7 @@ Alphabet arabe et Coran
 ## Short description (74/80)
 Alphabet arabe : apprenez à lire le Coran pas à pas avec 17 leçons courtes
 
-## Full description (3951/4000)
+## Full description (3961/4000)
 🌟 Alphabet arabe : apprendre à lire le Coran à partir de zéro
 
 Vous voulez lire le Coran, mais vous ne connaissez pas encore les lettres. Cette application part de la toute première lettre et vous mène vers le Coran lui-même, une courte leçon après l'autre. Elle suit le Noorani Qaida, la méthode classique : vous apprenez chez vous, sans professeur à vos côtés et sans connaître l'arabe. Débutants, enfants et adultes qui reprennent à zéro partent du même point.
@@ -40,7 +40,7 @@ Quand vous vous sentez prêt, ouvrez le lecteur du Coran. Les 114 sourates y son
 
 🆓 Gratuit et Pro
 
-Gratuit : le lecteur du Coran complet, les leçons 1 à 8, les 30 premiers mots de base et une série de mots fréquents. Pro débloque les leçons restantes et supprime les publicités. Choisissez un abonnement mensuel ou annuel (les deux se renouvellent automatiquement jusqu'à l'annulation dans les paramètres de votre compte Google Play) ou un achat unique à vie.
+Gratuit : le lecteur du Coran complet, les leçons 1 à 8, les 30 premiers mots de base et une série de mots fréquents. Pro débloque les leçons restantes et soutient le développement continu. Choisissez un abonnement mensuel ou annuel (les deux se renouvellent automatiquement jusqu'à l'annulation dans les paramètres de votre compte Google Play) ou un achat unique à vie.
 
 ℹ️ Bon à savoir
 

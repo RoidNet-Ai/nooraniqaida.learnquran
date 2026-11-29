@@ -119,7 +119,7 @@ const Map<String, String> idStrings = {
   'proB1': 'Semua 17 pelajaran Qaida Nurani',
   'proB2': 'Semua 114 surah dengan audio per ayat',
   'proB3': 'Semua set kata sering dan semua kata inti',
-  'proB4': 'Tanpa iklan',
+  'proB4': 'Mendukung pengembangan berkelanjutan',
   'oneTime': 'Pembelian sekali',
   'buy': 'Beli seharga {price}',
   'restore': 'Pulihkan pembelian',

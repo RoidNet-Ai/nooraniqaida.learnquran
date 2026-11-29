@@ -119,7 +119,7 @@ const Map<String, String> deStrings = {
   'proB1': 'Alle 17 Lektionen der Nuraniya-Kaida',
   'proB2': 'Alle 114 Suren mit Vers-für-Vers-Audio',
   'proB3': 'Alle Sets häufiger Wörter und alle Grundwörter',
-  'proB4': 'Keine Werbung',
+  'proB4': 'Unterstützt die Weiterentwicklung',
   'oneTime': 'Einmalkauf',
   'buy': 'Für {price} kaufen',
   'restore': 'Käufe wiederherstellen',

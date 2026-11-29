@@ -34,7 +34,7 @@ Wenn Sie sich bereit fühlen, öffnen Sie den Koranleser. Alle 114 Suren stehen 
 
 🆓 Kostenlos und Pro
 
-Kostenlos: der vollständige Koranleser, die Lektionen 1 bis 8, die ersten 30 Kernwörter und ein Set häufiger Wörter. Pro schaltet die übrigen Lektionen frei und entfernt Werbung. Wählen Sie ein Monats- oder Jahresabo (beide verlängern sich automatisch, bis Sie in den Einstellungen Ihres Google-Play-Kontos kündigen) oder einen einmaligen Lifetime-Kauf.
+Kostenlos: der vollständige Koranleser, die Lektionen 1 bis 8, die ersten 30 Kernwörter und ein Set häufiger Wörter. Pro schaltet die übrigen Lektionen frei und unterstützt die Weiterentwicklung. Wählen Sie ein Monats- oder Jahresabo (beide verlängern sich automatisch, bis Sie in den Einstellungen Ihres Google-Play-Kontos kündigen) oder einen einmaligen Lifetime-Kauf.
 
 ℹ️ Gut zu wissen
 

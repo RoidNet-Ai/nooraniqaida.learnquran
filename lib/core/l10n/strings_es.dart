@@ -119,7 +119,7 @@ const Map<String, String> esStrings = {
   'proB1': 'Las 17 lecciones de la Qaida Nurania',
   'proB2': 'Las 114 suras con audio aleya por aleya',
   'proB3': 'Todos los conjuntos de palabras frecuentes y todas las básicas',
-  'proB4': 'Sin anuncios',
+  'proB4': 'Apoya el desarrollo continuo',
   'oneTime': 'Compra única',
   'buy': 'Comprar por {price}',
   'restore': 'Restaurar compras',

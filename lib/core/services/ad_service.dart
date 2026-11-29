@@ -11,7 +11,7 @@ import '../config/iap_config.dart';
 import 'purchase_service.dart';
 
 /// AdMob with UMP consent. Ads start only after the consent flow finishes.
-/// Formats: adaptive banner and interstitial. Premium users see no ads.
+/// Formats: adaptive banner and interstitial. Pro status is checked before an ad is shown.
 class AdService {
   AdService._();
 

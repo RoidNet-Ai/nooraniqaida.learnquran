@@ -119,7 +119,7 @@ const Map<String, String> enStrings = {
   'proB1': 'All 17 Noorani Qaida lessons',
   'proB2': 'All 114 surahs with ayah-by-ayah audio',
   'proB3': 'All frequent word sets and every core word',
-  'proB4': 'No ads',
+  'proB4': 'Supports ongoing development',
   'oneTime': 'One-time purchase',
   'buy': 'Buy for {price}',
   'restore': 'Restore purchases',

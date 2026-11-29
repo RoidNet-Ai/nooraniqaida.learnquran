@@ -119,7 +119,7 @@ const Map<String, String> trStrings = {
   'proB1': '17 Nuranî Kaide dersinin tamamı',
   'proB2': '114 surenin tamamı, âyet âyet ses ile',
   'proB3': 'Tüm sık kelime setleri ve tüm temel kelimeler',
-  'proB4': 'Reklamsız',
+  'proB4': 'Geliştirmenin sürmesine destek olur',
   'oneTime': 'Tek seferlik satın alma',
   'buy': '{price} karşılığında satın al',
   'restore': 'Satın alımları geri yükle',

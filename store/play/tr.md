@@ -9,7 +9,7 @@ Elif Ba: Kuran Öğrenme
 ## Short description (76/80)
 Elif Ba dersleriyle Kuran öğrenme: Arap harflerini öğrenin, adım adım okuyun
 
-## Full description (3800/4000)
+## Full description (3816/4000)
 🌟 Elif Ba: Sıfırdan Kuran Öğrenme
 
 Kuran okumak istiyorsunuz ama harfleri henüz bilmiyorsunuz. Bu uygulama ilk harften başlar ve sizi kısa derslerle Kuran'ın kendisine götürür. Klasik Elif Ba ve Noorani Qaida yöntemini izler; böylece yanınızda öğretmen olmadan ve hiç Arapça bilmeden evinizde öğrenebilirsiniz. Yeni başlayanlar, çocuklar ve baştan başlamak isteyen yetişkinler aynı yerden yola çıkar.
@@ -40,7 +40,7 @@ Hazır hissettiğinizde Kuran okuyucusunu açın. 114 sûrenin tamamı Osmani ya
 
 🆓 Ücretsiz ve Pro
 
-Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve bir sık kelime seti. Pro kalan dersleri açar ve reklamları kaldırır. Aylık ya da yıllık abonelik (ikisi de Google Play hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
+Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve bir sık kelime seti. Pro kalan dersleri açar ve geliştirmenin sürmesine destek olur. Aylık ya da yıllık abonelik (ikisi de Google Play hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
 
 ℹ️ Bilmeniz Gerekenler
 
