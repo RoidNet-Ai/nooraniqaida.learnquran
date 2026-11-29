@@ -120,7 +120,8 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
     final showBismillah = widget.number != 1 && widget.number != 9;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${meta.number}. ${meta.nameLatin}'),
+        // LRI..PDI keeps "2. Al-Baqara" in reading order inside RTL screens.
+        title: Text('\u2066${meta.number}. ${meta.nameLatin}\u2069'),
         actions: [
           IconButton(
             tooltip: context.t('surahQuiz'),

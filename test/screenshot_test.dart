@@ -132,6 +132,8 @@ void main() {
       await _shot(tester, '/words', '${l}_words');
       await _shot(tester, '/words/core', '${l}_core');
       await _shot(tester, '/words/set/0', '${l}_set0');
+      await _shot(tester, '/words/msa', '${l}_msa');
+      await _shot(tester, '/words/msa/1', '${l}_msa1');
       await _shot(tester, '/read', '${l}_read');
       await _shot(tester, '/surah/1', '${l}_surah1');
       await _shot(tester, '/surah/112', '${l}_surah112');
