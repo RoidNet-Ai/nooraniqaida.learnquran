@@ -155,7 +155,9 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
                 repo.bismillahDisplay,
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
-                style: (repo.usesComplexText ? AppText.quran : AppText.arabic)(28 * app.arabicScale),
+                style: (repo.usesComplexText ? AppText.quran : AppText.arabic)(
+                  28 * app.arabicScale,
+                ),
               ),
             ),
           for (var n = 1; n <= meta.ayahCount; n++)
@@ -168,7 +170,9 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
                     Text(
                       repo.ayahDisplay(widget.number, n),
                       textDirection: TextDirection.rtl,
-                      style: (repo.usesComplexText ? AppText.quran : AppText.arabic)(30 * app.arabicScale),
+                      style: (repo.usesComplexText
+                          ? AppText.quran
+                          : AppText.arabic)(30 * app.arabicScale),
                     ),
                     Row(
                       children: [

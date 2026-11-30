@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
-import '../../core/services/app_update_service.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -59,117 +58,110 @@ class LearnPage extends ConsumerWidget {
     final due = _dueCount(app);
     final pro0 = PurchaseService.proUnlocked;
     final next = _nextLesson(app, pro0);
-    return UpdateChecker(
-      child: Scaffold(
-        appBar: AppBar(title: Text(context.t('learnTitle'))),
-        bottomNavigationBar: const BannerAdBox(),
-        body: ValueListenableBuilder(
-          valueListenable: PurchaseService.state,
-          builder: (context, _, _) {
-            final pro = PurchaseService.proUnlocked;
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                HeroCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.t('lessonsDone', {
-                          'a': '$done',
-                          'n': '$lessonCount',
-                        }),
-                        style: const TextStyle(
-                          color: AppColors.heroText,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 18,
+    return Scaffold(
+      appBar: AppBar(title: Text(context.t('learnTitle'))),
+      bottomNavigationBar: const BannerAdBox(),
+      body: ValueListenableBuilder(
+        valueListenable: PurchaseService.state,
+        builder: (context, _, _) {
+          final pro = PurchaseService.proUnlocked;
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              HeroCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.t('lessonsDone', {
+                        'a': '$done',
+                        'n': '$lessonCount',
+                      }),
+                      style: const TextStyle(
+                        color: AppColors.heroText,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    LinearProgressIndicator(
+                      value: done / lessonCount,
+                      minHeight: 8,
+                      borderRadius: BorderRadius.circular(8),
+                      color: AppColors.gold,
+                      backgroundColor: Colors.white24,
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        StatusChip(
+                          text: context.t('streakDays', {'n': '${app.streak}'}),
+                          good: app.streak > 0,
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      LinearProgressIndicator(
-                        value: done / lessonCount,
-                        minHeight: 8,
-                        borderRadius: BorderRadius.circular(8),
-                        color: AppColors.gold,
-                        backgroundColor: Colors.white24,
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          StatusChip(
-                            text: context.t('streakDays', {
-                              'n': '${app.streak}',
-                            }),
-                            good: app.streak > 0,
-                          ),
-                          StatusChip(
-                            text: context.t('xpPoints', {'n': '${app.xp}'}),
-                            good: app.xp > 0,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-                if (next != null)
-                  Card(
-                    color: AppColors.gold.withValues(alpha: 0.25),
-                    child: ListTile(
-                      leading: const Icon(Icons.play_circle_fill, size: 36),
-                      title: Text(
-                        context.t('continueLesson', {'n': '$next'}),
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      subtitle: Text(context.t('lesson${next}Title')),
-                      onTap: () => context.push('/lesson/$next'),
+                        StatusChip(
+                          text: context.t('xpPoints', {'n': '${app.xp}'}),
+                          good: app.xp > 0,
+                        ),
+                      ],
                     ),
-                  ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              if (next != null)
                 Card(
+                  color: AppColors.gold.withValues(alpha: 0.25),
                   child: ListTile(
-                    leading: const Icon(Icons.replay_circle_filled),
-                    title: Text(context.t('reviewStart')),
-                    subtitle: Text(
-                      due > 0
-                          ? context.t('reviewDue', {'n': '$due'})
-                          : context.t('reviewNone'),
+                    leading: const Icon(Icons.play_circle_fill, size: 36),
+                    title: Text(
+                      context.t('continueLesson', {'n': '$next'}),
+                      style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
-                    onTap: () {
-                      final lessonsToReview = _reviewLessons(app);
-                      final rnd = Random();
-                      final qs = [
-                        for (final n in lessonsToReview)
-                          ...lessonQuestions(n, rnd, count: 3),
-                      ]..shuffle(rnd);
-                      context.push(
-                        '/quiz',
-                        extra: QuizArgs('', qs.take(10).toList()),
-                      );
-                    },
+                    subtitle: Text(context.t('lesson${next}Title')),
+                    onTap: () => context.push('/lesson/$next'),
                   ),
                 ),
-                const SizedBox(height: 8),
-                for (var n = 1; n <= lessonCount; n++)
-                  _LessonTile(
-                    n: n,
-                    locked: !pro && n > IAPConfig.freeLessons,
-                    best: app.lessonBest['L$n'],
-                    done: app.lessonDone(n),
-                    next: n == next,
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.replay_circle_filled),
+                  title: Text(context.t('reviewStart')),
+                  subtitle: Text(
+                    due > 0
+                        ? context.t('reviewDue', {'n': '$due'})
+                        : context.t('reviewNone'),
                   ),
-                const SizedBox(height: 8),
-                Text(
-                  context.t('readingNote'),
-                  style: TextStyle(
-                    color: scheme.onSurfaceVariant,
-                    fontSize: 12,
-                  ),
+                  onTap: () {
+                    final lessonsToReview = _reviewLessons(app);
+                    final rnd = Random();
+                    final qs = [
+                      for (final n in lessonsToReview)
+                        ...lessonQuestions(n, rnd, count: 3),
+                    ]..shuffle(rnd);
+                    context.push(
+                      '/quiz',
+                      extra: QuizArgs('', qs.take(10).toList()),
+                    );
+                  },
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+              const SizedBox(height: 8),
+              for (var n = 1; n <= lessonCount; n++)
+                _LessonTile(
+                  n: n,
+                  locked: !pro && n > IAPConfig.freeLessons,
+                  best: app.lessonBest['L$n'],
+                  done: app.lessonDone(n),
+                  next: n == next,
+                ),
+              const SizedBox(height: 8),
+              Text(
+                context.t('readingNote'),
+                style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

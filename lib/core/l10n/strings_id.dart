@@ -14,7 +14,8 @@ const Map<String, String> idStrings = {
   'ob2Title': 'Berlatih setiap hari',
   'ob2Body': 'Kuis singkat, rangkaian harian, dan ulasan berjeda membantu huruf dan bunyi melekat.',
   'ob3Title': 'Lalu baca Quran',
-  'ob3Body': 'Baca surah dengan tulisan Utsmani dan dengarkan qari ayat demi ayat.',
+  'ob3Body':
+      'Baca surah dengan tulisan Utsmani dan dengarkan qari ayat demi ayat.',
   'start': 'Mulai',
   'skip': 'Lewati',
   'nextBtn': 'Lanjut',
@@ -139,13 +140,16 @@ const Map<String, String> idStrings = {
   'lesson3Title': 'Fathah: bunyi "a" pendek',
   'lesson3Note': 'Garis miring kecil di atas huruf memberinya bunyi "a" pendek. Baca setiap huruf dengan bunyinya ditambah "a".',
   'lesson4Title': 'Kasrah: bunyi "i" pendek',
-  'lesson4Note': 'Garis miring kecil di bawah huruf memberinya bunyi "i" pendek.',
+  'lesson4Note':
+      'Garis miring kecil di bawah huruf memberinya bunyi "i" pendek.',
   'lesson5Title': 'Dammah: bunyi "u" pendek',
-  'lesson5Note': 'Tanda melengkung kecil di atas huruf memberinya bunyi "u" pendek.',
+  'lesson5Note':
+      'Tanda melengkung kecil di atas huruf memberinya bunyi "u" pendek.',
   'lesson6Title': 'Menggabungkan tiga harakat',
   'lesson6Note': 'Baca tiap huruf dengan fathah, kasrah, dan dammah bergantian. Ini membangun kecepatan.',
   'lesson7Title': 'Tanwin: akhiran "n"',
-  'lesson7Note': 'Tanda ganda di akhir kata menambah bunyi "n": "an", "in", atau "un".',
+  'lesson7Note':
+      'Tanda ganda di akhir kata menambah bunyi "n": "an", "in", atau "un".',
   'lesson8Title': 'Fathah, kasrah, dammah berdiri',
   'lesson8Note': 'Tanda tegak kecil memanjangkan vokal. Tahan sekitar dua kali lebih lama dari vokal pendek.',
   'lesson9Title': 'Mad: vokal panjang',
@@ -186,7 +190,8 @@ const Map<String, String> idStrings = {
   'msaColours': 'Warna',
   'msaThings': 'Benda sehari-hari',
   'ruleIdhhar': 'Izhar (jelas)',
-  'ruleIdhharBody': 'Bacalah nun dengan jelas tanpa dilebur sebelum huruf tenggorokan.',
+  'ruleIdhharBody':
+      'Bacalah nun dengan jelas tanpa dilebur sebelum huruf tenggorokan.',
   'ruleIdgham': 'Idgham (melebur)',
   'ruleIdghamBody': 'Lebur nun ke huruf berikutnya: dengan dengung sebelum ya, nun, mim, waw, dan tanpa dengung sebelum lam dan ra.',
   'ruleIqlab': 'Iqlab (mengganti)',
@@ -194,7 +199,8 @@ const Map<String, String> idStrings = {
   'ruleIkhfa': 'Ikhfa (menyamarkan)',
   'ruleIkhfaBody': 'Sebelum lima belas huruf lainnya, samarkan nun dalam dengung ringan dan siapkan lidah untuk huruf berikutnya.',
   'ruleMeemIkhfa': 'Mim: ikhfa syafawi',
-  'ruleMeemIkhfaBody': 'Sebelum ba, samarkan mim dengan dengung, bibir saling menempel ringan.',
+  'ruleMeemIkhfaBody':
+      'Sebelum ba, samarkan mim dengan dengung, bibir saling menempel ringan.',
   'ruleMeemIdgham': 'Mim: idgham syafawi',
   'ruleMeemIdghamBody': 'Sebelum mim lain, lebur keduanya menjadi satu mim bertasydid dengan dengung.',
   'ruleMeemIdhhar': 'Mim: izhar syafawi',
@@ -213,10 +219,12 @@ const Map<String, String> idStrings = {
   'hint_saad': '"s" tebal: ucapkan dengan lidah terangkat dan mulut terisi.',
   'hint_daad': '"d" tebal: lidah terangkat dan bunyi penuh.',
   'hint_taa2': '"t" tebal: ucapkan dengan lidah terangkat, tidak seperti ta (ت) yang ringan.',
-  'hint_zaa2': '"dh" tebal: seperti dzal (ذ) tetapi lidah terangkat dan mulut terisi.',
+  'hint_zaa2':
+      '"dh" tebal: seperti dzal (ذ) tetapi lidah terangkat dan mulut terisi.',
   'hint_ayn': 'Bunyi yang keluar dengan menekan tenggorokan. Tidak ada padanannya, dengarkan dari guru.',
   'hint_ghayn': 'Seperti "r" yang digarau, mirip "r" bahasa Prancis.',
-  'hint_qaaf': '"k" yang keluar dari tenggorokan dalam, lebih ke belakang dari kaf (ك).',
+  'hint_qaaf':
+      '"k" yang keluar dari tenggorokan dalam, lebih ke belakang dari kaf (ك).',
   'themeSystem': 'Sistem',
   'version': 'Versi {v}',
   'showMore': 'Tampilkan lagi',

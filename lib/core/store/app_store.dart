@@ -10,7 +10,12 @@ final prefsProvider = Provider<SharedPreferences>((ref) {
 int dayNumber(DateTime d) =>
     DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ 86400000;
 
-const _reciterIds = ['Alafasy', 'Sudais', 'Minshawi/Murattal', 'AbdulBaset/Murattal'];
+const _reciterIds = [
+  'Alafasy',
+  'Sudais',
+  'Minshawi/Murattal',
+  'AbdulBaset/Murattal',
+];
 
 /// Old saved ids (from the previous audio host) fall back to the default.
 String _validReciter(String? v) => _reciterIds.contains(v) ? v! : 'Alafasy';

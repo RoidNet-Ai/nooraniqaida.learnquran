@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,7 +10,6 @@ import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/services/audio_service.dart';
-import '../../core/services/firebase_boot.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 
@@ -60,29 +58,9 @@ class SettingsPage extends ConsumerWidget {
     );
     final text = ctrl.text.trim();
     if (send != true || text.isEmpty || !context.mounted) return;
-    final lang = Localizations.localeOf(context).languageCode;
-    var ok = false;
-    if (FirebaseBoot.ready) {
-      try {
-        final info = await PackageInfo.fromPlatform();
-        await FirebaseFirestore.instance
-            .collection(AppConfig.feedbackCollection)
-            .add({
-              'message': text,
-              'package': AppConfig.packageName,
-              'version': info.version,
-              'lang': lang,
-              'createdAt': FieldValue.serverTimestamp(),
-            });
-        ok = true;
-      } catch (_) {}
-    }
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.t(ok ? 'feedbackSent' : 'feedbackFailed')),
-      ),
-    );
+    // Feedback delivery is disabled in this build (no backend configured).
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.t('feedbackFailed'))));
   }
 
   Future<void> _open(String url) =>
