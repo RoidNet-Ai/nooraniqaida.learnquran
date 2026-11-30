@@ -32,37 +32,6 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 
-  Future<void> _feedback(BuildContext context) async {
-    final ctrl = TextEditingController();
-    final send = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(ctx.t('feedbackTitle')),
-        content: TextField(
-          controller: ctrl,
-          maxLines: 5,
-          maxLength: 1000,
-          decoration: InputDecoration(hintText: ctx.t('feedbackHint')),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(ctx.t('feedbackCancel')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(ctx.t('feedbackSend')),
-          ),
-        ],
-      ),
-    );
-    final text = ctrl.text.trim();
-    if (send != true || text.isEmpty || !context.mounted) return;
-    // Feedback delivery is disabled in this build (no backend configured).
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(context.t('feedbackFailed'))));
-  }
-
   Future<void> _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
@@ -210,11 +179,6 @@ class SettingsPage extends ConsumerWidget {
                 ),
               );
             },
-          ),
-          ListTile(
-            leading: const Icon(Icons.feedback_outlined),
-            title: Text(context.t('feedbackTitle')),
-            onTap: () => _feedback(context),
           ),
           Builder(
             builder: (context) => ListTile(
