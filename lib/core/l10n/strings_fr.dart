@@ -236,4 +236,11 @@ const Map<String, String> frStrings = {
   'planLifetimeNote': 'Un seul paiement, sans renouvellement',
   'renewTerms': 'Les formules mensuelle et annuelle se renouvellent automatiquement jusqu\'à résiliation. Le paiement est débité sur votre compte de la boutique. Résiliez à tout moment dans les réglages de votre compte ; l\'accès reste actif jusqu\'à la fin de la période payée. La formule à vie est un achat unique.',
   'subscribe': 'Continuer',
+  'reminderTitle': 'Rappel quotidien',
+  'reminderSubtitle': 'Facultatif. L\'autorisation de notification est demandée à l\'activation.',
+  'reminderTime': 'Heure du rappel',
+  'reminderNotifTitle': 'C\'est l\'heure d\'étudier',
+  'reminderNotifBody': 'Une courte leçon de Qaida Nourania vous attend aujourd\'hui.',
+  'reminderChannel': 'Rappels d\'étude',
+  'reminderDenied': 'Les notifications ne sont pas autorisées, le rappel reste désactivé.',
 };

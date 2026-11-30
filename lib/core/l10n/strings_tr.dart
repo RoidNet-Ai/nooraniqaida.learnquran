@@ -240,4 +240,11 @@ const Map<String, String> trStrings = {
   'planLifetimeNote': 'Tek ödeme, yenileme yok',
   'renewTerms': 'Aylık ve yıllık planlar siz iptal edene kadar otomatik yenilenir. Ödeme mağaza hesabınızdan tahsil edilir. İstediğiniz zaman mağaza hesap ayarlarından iptal edebilirsiniz; erişim ödenen dönemin sonuna kadar sürer. Ömür boyu plan tek seferlik satın almadır.',
   'subscribe': 'Devam',
+  'reminderTitle': 'Günlük hatırlatıcı',
+  'reminderSubtitle': 'İsteğe bağlı. Açtığında bildirim izni istenir.',
+  'reminderTime': 'Hatırlatma saati',
+  'reminderNotifTitle': 'Çalışma zamanı',
+  'reminderNotifBody': 'Kısa bir Nurani Kaide dersi bugün seni bekliyor.',
+  'reminderChannel': 'Çalışma hatırlatıcıları',
+  'reminderDenied': 'Bildirimlere izin verilmedi, hatırlatıcı kapalı kalıyor.',
 };

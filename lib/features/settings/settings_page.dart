@@ -12,6 +12,7 @@ import '../../core/services/ad_service.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
+import 'reminder_tile.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -57,6 +58,7 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24),
         children: [
+          const ReminderTile(),
           ValueListenableBuilder(
             valueListenable: PurchaseService.state,
             builder: (context, state, _) => Card(

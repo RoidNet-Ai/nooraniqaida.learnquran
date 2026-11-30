@@ -236,4 +236,11 @@ const Map<String, String> deStrings = {
   'planLifetimeNote': 'Einmal zahlen, keine Verlängerung',
   'renewTerms': 'Monats- und Jahrespläne verlängern sich automatisch, bis du kündigst. Die Zahlung wird deinem Store-Konto belastet. Kündige jederzeit in den Einstellungen deines Store-Kontos; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. „Lebenslang“ ist ein Einmalkauf.',
   'subscribe': 'Weiter',
+  'reminderTitle': 'Tägliche Erinnerung',
+  'reminderSubtitle': 'Optional. Die Benachrichtigungserlaubnis wird beim Einschalten abgefragt.',
+  'reminderTime': 'Erinnerungszeit',
+  'reminderNotifTitle': 'Zeit zum Lernen',
+  'reminderNotifBody': 'Eine kurze Lektion der Nuraniya-Kaida wartet heute auf dich.',
+  'reminderChannel': 'Lernerinnerungen',
+  'reminderDenied': 'Benachrichtigungen sind nicht erlaubt, die Erinnerung bleibt aus.',
 };

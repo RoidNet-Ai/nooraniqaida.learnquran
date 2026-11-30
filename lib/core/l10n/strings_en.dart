@@ -240,4 +240,11 @@ const Map<String, String> enStrings = {
   'planLifetimeNote': 'Pay once, no renewal',
   'renewTerms': 'Monthly and yearly plans renew automatically until you cancel. Payment is charged to your store account. Cancel anytime in your store account settings; access continues until the end of the paid period. Lifetime is a one-time purchase.',
   'subscribe': 'Continue',
+  'reminderTitle': 'Daily reminder',
+  'reminderSubtitle': 'Optional. Asks for notification permission when you turn it on.',
+  'reminderTime': 'Reminder time',
+  'reminderNotifTitle': 'Time to study',
+  'reminderNotifBody': 'A short Noorani Qaida lesson is waiting for you today.',
+  'reminderChannel': 'Study reminders',
+  'reminderDenied': 'Notifications are not allowed, so the reminder stays off.',
 };

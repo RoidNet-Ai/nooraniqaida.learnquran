@@ -245,4 +245,11 @@ const Map<String, String> esStrings = {
   'planLifetimeNote': 'Un solo pago, sin renovación',
   'renewTerms': 'Los planes mensual y anual se renuevan automáticamente hasta que los canceles. El pago se carga en tu cuenta de la tienda. Cancela cuando quieras en los ajustes de tu cuenta; el acceso sigue hasta el final del periodo pagado. De por vida es una compra única.',
   'subscribe': 'Continuar',
+  'reminderTitle': 'Recordatorio diario',
+  'reminderSubtitle': 'Opcional. Se pide permiso de notificaciones al activarlo.',
+  'reminderTime': 'Hora del recordatorio',
+  'reminderNotifTitle': 'Hora de estudiar',
+  'reminderNotifBody': 'Una lección corta de Qaida Nuraniya te espera hoy.',
+  'reminderChannel': 'Recordatorios de estudio',
+  'reminderDenied': 'Las notificaciones no están permitidas, así que el recordatorio sigue apagado.',
 };

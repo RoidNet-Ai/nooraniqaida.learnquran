@@ -236,4 +236,11 @@ const Map<String, String> idStrings = {
   'planLifetimeNote': 'Bayar sekali, tanpa perpanjangan',
   'renewTerms': 'Paket bulanan dan tahunan diperpanjang otomatis sampai Anda membatalkan. Pembayaran ditagih ke akun toko Anda. Batalkan kapan saja di pengaturan akun toko; akses berlanjut sampai akhir periode berbayar. Seumur hidup adalah pembelian sekali.',
   'subscribe': 'Lanjutkan',
+  'reminderTitle': 'Pengingat harian',
+  'reminderSubtitle': 'Opsional. Izin notifikasi diminta saat kamu mengaktifkannya.',
+  'reminderTime': 'Waktu pengingat',
+  'reminderNotifTitle': 'Waktunya belajar',
+  'reminderNotifBody': 'Pelajaran singkat Qaidah Nuraniyah menunggumu hari ini.',
+  'reminderChannel': 'Pengingat belajar',
+  'reminderDenied': 'Notifikasi tidak diizinkan, jadi pengingat tetap mati.',
 };
