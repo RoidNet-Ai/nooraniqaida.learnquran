@@ -11,7 +11,7 @@ import 'package:noorani_qaida/data/surah_meta.dart';
 /// by hand or by a script, fails this test. To update the text, download a
 /// new file from tanzil.net, review the change, then update [_sha256].
 const _sha256 =
-    'bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8';
+    '18c719bb3ba26d32ef457f40dad77cd28c4c5a34156833e26a8e5fcfdd246fb1';
 
 const _kfSha256 =
     '05558b3ef1b07abff24bc1303f2b7c719ea5c91548c053ec017ba90d34460798';
@@ -50,7 +50,7 @@ void main() {
   });
 
   test('only Arabic letters, marks and spaces appear in the text', () {
-    final ok = RegExp(r'^[\u0621-\u063A\u0640-\u0655\u0670\u0671\u06DC\u06DF-\u06E8\u06EA-\u06ED ]+$');
+    final ok = RegExp(r'^[\u0621-\u063A\u0640-\u0655\u0670\u0671\u06D6-\u06DC\u06DF-\u06ED ]+$');
     for (final l in file.readAsLinesSync()) {
       if (l.startsWith('#') || l.isEmpty) continue;
       expect(ok.hasMatch(l.split('|')[2]), true, reason: l.split('|').take(2).join(':'));

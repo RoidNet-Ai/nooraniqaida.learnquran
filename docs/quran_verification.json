@@ -4,7 +4,7 @@
   "zip_sha256": "db6329e457b912e012160ec1eaa5cf15bd2116f47ea0f466a6c8951ea5f95c29",
   "version": "KFGQPC Hafs 3.0 (docx)"
  },
- "tanzil_file_sha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8",
+ "tanzil_file_sha256": "18c719bb3ba26d32ef457f40dad77cd28c4c5a34156833e26a8e5fcfdd246fb1",
  "ayahs_compared": 6236,
  "identical_raw": 78,
  "identical_after_encoding_map_and_dropping_waqf_hizb_sajda_marks": 3565,
@@ -103,13 +103,13 @@
      }
     },
     {
-     "tanzil": "",
-     "kfgqpc": "06DC",
-     "count": 5,
+     "tanzil": "0020",
+     "kfgqpc": "",
+     "count": 6,
      "example": {
-      "ayah": "18:1",
-      "tanzil": " عِوَجَا",
-      "kfgqpc": " عِوَجَاۜ"
+      "ayah": "15:7",
+      "tanzil": "لَّوْ مَا تَأْ",
+      "kfgqpc": "لَّوْمَا تَأْ"
      }
     },
     {
@@ -150,16 +150,6 @@
       "ayah": "12:11",
       "tanzil": "ا تَأْمَ۫نَّا عَل",
       "kfgqpc": "ا تَأْمَ۬نَّا عَل"
-     }
-    },
-    {
-     "tanzil": "0020",
-     "kfgqpc": "",
-     "count": 1,
-     "example": {
-      "ayah": "15:7",
-      "tanzil": "لَّوْ مَا تَأْ",
-      "kfgqpc": "لَّوْمَا تَأْ"
      }
     },
     {
