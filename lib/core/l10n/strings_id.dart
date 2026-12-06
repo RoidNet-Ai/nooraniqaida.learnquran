@@ -226,7 +226,7 @@ const Map<String, String> idStrings = {
   'planMonthlyNote': 'Diperpanjang tiap bulan',
   'planYearlyNote': 'Diperpanjang tiap tahun',
   'planLifetimeNote': 'Bayar sekali, tanpa perpanjangan',
-  'renewTerms': 'Paket bulanan dan tahunan diperpanjang otomatis sampai Anda membatalkan. Pembayaran ditagih ke akun toko Anda. Batalkan kapan saja di pengaturan akun toko; akses berlanjut sampai akhir periode berbayar. Seumur hidup adalah pembelian sekali.',
+  'renewTerms': 'Paket tahunan diperpanjang otomatis sampai Anda membatalkan. Pembayaran ditagih ke akun toko Anda. Batalkan kapan saja di pengaturan akun toko; akses berlanjut sampai akhir periode berbayar. Seumur hidup adalah pembelian sekali.',
   'subscribe': 'Lanjutkan',
   'reminderTitle': 'Pengingat harian',
   'reminderSubtitle': 'Opsional. Izin notifikasi diminta saat kamu mengaktifkannya.',

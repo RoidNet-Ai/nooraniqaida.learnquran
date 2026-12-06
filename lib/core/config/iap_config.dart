@@ -14,7 +14,9 @@ class IAPConfig {
   static const String entitlementPro = 'pro';
 
   /// Suggested store product ids (set up later in the stores):
-  /// com.roidnet.nooraniqaida.learnquran.monthly / .yearly / .lifetime
+  /// com.roidnet.nooraniqaida.learnquran.yearly / .lifetime
+  /// No monthly plan (decision 6 Dec, docs/release_prep.md: finite content).
+  /// The paywall still renders a monthly package if an offering ever has one.
   static const String premiumStatusKey = 'is_premium';
 
   // Free tier: what stays open without Pro.

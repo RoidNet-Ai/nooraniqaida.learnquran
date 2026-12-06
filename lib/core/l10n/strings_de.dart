@@ -226,7 +226,7 @@ const Map<String, String> deStrings = {
   'planMonthlyNote': 'Verlängert sich monatlich',
   'planYearlyNote': 'Verlängert sich jährlich',
   'planLifetimeNote': 'Einmal zahlen, keine Verlängerung',
-  'renewTerms': 'Monats- und Jahrespläne verlängern sich automatisch, bis du kündigst. Die Zahlung wird deinem Store-Konto belastet. Kündige jederzeit in den Einstellungen deines Store-Kontos; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. „Lebenslang“ ist ein Einmalkauf.',
+  'renewTerms': 'Der Jahresplan verlängert sich automatisch, bis du kündigst. Die Zahlung wird deinem Store-Konto belastet. Kündige jederzeit in den Einstellungen deines Store-Kontos; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. „Lebenslang“ ist ein Einmalkauf.',
   'subscribe': 'Weiter',
   'reminderTitle': 'Tägliche Erinnerung',
   'reminderSubtitle': 'Optional. Die Benachrichtigungserlaubnis wird beim Einschalten abgefragt.',

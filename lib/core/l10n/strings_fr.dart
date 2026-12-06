@@ -226,7 +226,7 @@ const Map<String, String> frStrings = {
   'planMonthlyNote': 'Renouvelé chaque mois',
   'planYearlyNote': 'Renouvelé chaque année',
   'planLifetimeNote': 'Un seul paiement, sans renouvellement',
-  'renewTerms': 'Les formules mensuelle et annuelle se renouvellent automatiquement jusqu\'à résiliation. Le paiement est débité sur votre compte de la boutique. Résiliez à tout moment dans les réglages de votre compte ; l\'accès reste actif jusqu\'à la fin de la période payée. La formule à vie est un achat unique.',
+  'renewTerms': 'La formule annuelle se renouvelle automatiquement jusqu\'à résiliation. Le paiement est débité sur votre compte de la boutique. Résiliez à tout moment dans les réglages de votre compte ; l\'accès reste actif jusqu\'à la fin de la période payée. La formule à vie est un achat unique.',
   'subscribe': 'Continuer',
   'reminderTitle': 'Rappel quotidien',
   'reminderSubtitle': 'Facultatif. L\'autorisation de notification est demandée à l\'activation.',

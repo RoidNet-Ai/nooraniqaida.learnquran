@@ -226,7 +226,7 @@ const Map<String, String> trStrings = {
   'planMonthlyNote': 'Her ay yenilenir',
   'planYearlyNote': 'Her yıl yenilenir',
   'planLifetimeNote': 'Tek ödeme, yenileme yok',
-  'renewTerms': 'Aylık ve yıllık planlar siz iptal edene kadar otomatik yenilenir. Ödeme mağaza hesabınızdan tahsil edilir. İstediğiniz zaman mağaza hesap ayarlarından iptal edebilirsiniz; erişim ödenen dönemin sonuna kadar sürer. Ömür boyu plan tek seferlik satın almadır.',
+  'renewTerms': 'Yıllık plan siz iptal edene kadar otomatik yenilenir. Ödeme mağaza hesabınızdan tahsil edilir. İstediğiniz zaman mağaza hesap ayarlarından iptal edebilirsiniz; erişim ödenen dönemin sonuna kadar sürer. Ömür boyu plan tek seferlik satın almadır.',
   'subscribe': 'Devam',
   'reminderTitle': 'Günlük hatırlatıcı',
   'reminderSubtitle': 'İsteğe bağlı. Açtığında bildirim izni istenir.',

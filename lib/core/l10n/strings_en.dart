@@ -226,7 +226,7 @@ const Map<String, String> enStrings = {
   'planMonthlyNote': 'Renews every month',
   'planYearlyNote': 'Renews every year',
   'planLifetimeNote': 'Pay once, no renewal',
-  'renewTerms': 'Monthly and yearly plans renew automatically until you cancel. Payment is charged to your store account. Cancel anytime in your store account settings; access continues until the end of the paid period. Lifetime is a one-time purchase.',
+  'renewTerms': 'The yearly plan renews automatically until you cancel. Payment is charged to your store account. Cancel anytime in your store account settings; access continues until the end of the paid period. Lifetime is a one-time purchase.',
   'subscribe': 'Continue',
   'reminderTitle': 'Daily reminder',
   'reminderSubtitle': 'Optional. Asks for notification permission when you turn it on.',
