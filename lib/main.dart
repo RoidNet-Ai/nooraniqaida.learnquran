@@ -16,8 +16,8 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
   await prefs.setInt('open_count', opens);
-  if (opens == 5) {
-    // Review prompt on the 5th open, a few seconds after launch.
+  if (opens == 2) {
+    // Review prompt on the 2nd open (RoidNet checklist), a few seconds after launch.
     Future.delayed(const Duration(seconds: 3), () async {
       final r = InAppReview.instance;
       if (await r.isAvailable()) await r.requestReview();

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -213,16 +214,45 @@ class SettingsPage extends ConsumerWidget {
               onTap: () => _open(AppConfig.roidnetUrl),
             ),
           ),
-          FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
-            builder: (context, snap) => Center(
-              child: Text(
-                context.t('version', {'v': snap.data?.version ?? ''}),
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-          ),
+          const _VersionTile(),
         ],
+      ),
+    );
+  }
+}
+
+/// Version line. Seven taps open the AdMob ad inspector (RoidNet checklist).
+class _VersionTile extends StatefulWidget {
+  const _VersionTile();
+
+  @override
+  State<_VersionTile> createState() => _VersionTileState();
+}
+
+class _VersionTileState extends State<_VersionTile> {
+  int _taps = 0;
+
+  void _tap() {
+    if (++_taps >= 7) {
+      _taps = 0;
+      MobileAds.instance.openAdInspector((_) {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _tap,
+      child: FutureBuilder<PackageInfo>(
+        future: PackageInfo.fromPlatform(),
+        builder: (context, snap) => Center(
+          child: Text(
+            context.t('version', {'v': snap.data?.version ?? ''}),
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
       ),
     );
   }
