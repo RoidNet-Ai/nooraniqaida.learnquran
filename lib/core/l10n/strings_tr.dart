@@ -105,7 +105,7 @@ const Map<String, String> trStrings = {
   'continueLesson': 'Devam: ders {n}',
   'nextUp': 'Sıradaki',
   'creditsKf': 'Okuyucu metni ve yazı tipi: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi, Hafs 3.0 (qurancomplex.gov.sa), değiştirilmemiş. Tanzil metni (tanzil.net, CC BY 3.0) kelime listeleri için kullanılır. Doğrulanmış kaynak: quran.ws Quran Text (CC BY 4.0).',
-  'creditsBody': 'Kur\'an metni: Tanzil Projesi (tanzil.net), CC BY 3.0, değiştirilmemiş. Tilavet sesi Quran Foundation ses sunucusundan (quran.foundation) aktarılır. Arapça yazı tipi: Amiri Quran (SIL OFL). Harf adları cihazınızın sesiyle okunur.',
+  'creditsBody': 'Kur\'an metni: Tanzil Projesi (tanzil.net), CC BY 3.0, değiştirilmemiş. Tilavet sesi Quran Foundation ses sunucusundan (quran.foundation) aktarılır. Okuyucular: Mishary Alafasy, Abdur-Rahman As-Sudais, Mohamed Siddiq Al-Minshawi, Abdul Basit. Arapça yazı tipi: Amiri Quran (SIL OFL). Harf adları cihazınızın sesiyle okunur.',
   'privacyPolicy': 'Gizlilik politikası',
   'termsOfUse': 'Kullanım şartları',
   'adPrivacy': 'Reklam gizliliği seçenekleri',

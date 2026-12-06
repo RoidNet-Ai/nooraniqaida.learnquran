@@ -105,7 +105,7 @@ const Map<String, String> esStrings = {
   'continueLesson': 'Continuar: lección {n}',
   'nextUp': 'Siguiente',
   'creditsKf': 'Texto y fuente del lector: Complejo del Rey Fahd, Hafs 3.0 (qurancomplex.gov.sa), sin modificar. El texto de Tanzil (tanzil.net, CC BY 3.0) se usa para las listas de palabras. Fuente verificada: quran.ws Quran Text (CC BY 4.0).',
-  'creditsBody': 'Texto coránico: Proyecto Tanzil (tanzil.net), CC BY 3.0, sin modificar. El audio de recitación se transmite desde el CDN de audio de Islamic Network (alquran.cloud). Fuente árabe: Amiri Quran (SIL OFL). Los nombres de las letras usan la voz de tu dispositivo.',
+  'creditsBody': 'Texto coránico: Proyecto Tanzil (tanzil.net), CC BY 3.0, sin modificar. El audio de recitación se transmite desde el servidor de audio de Quran Foundation (quran.foundation). Recitadores: Mishary Alafasy, Abdur-Rahman As-Sudais, Mohamed Siddiq Al-Minshawi, Abdul Basit. Fuente árabe: Amiri Quran (SIL OFL). Los nombres de las letras usan la voz de tu dispositivo.',
   'privacyPolicy': 'Política de privacidad',
   'termsOfUse': 'Términos de uso',
   'adPrivacy': 'Opciones de privacidad de anuncios',

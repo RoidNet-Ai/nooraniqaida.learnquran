@@ -105,7 +105,7 @@ const Map<String, String> arStrings = {
   'continueLesson': 'تابع: الدرس {n}',
   'nextUp': 'التالي',
   'creditsKf': 'نص القارئ وخطه: مجمع الملك فهد لطباعة المصحف الشريف، حفص 3.0 (qurancomplex.gov.sa)، دون تعديل. نص تنزيل (tanzil.net، CC BY 3.0) يُستخدم لقوائم الكلمات. إعادة توزيع موثّقة: quran.ws Quran Text (CC BY 4.0).',
-  'creditsBody': 'نص القرآن: مشروع تنزيل (tanzil.net)، CC BY 3.0، دون تعديل. التلاوة تُبثّ من استضافة Quran Foundation الصوتية (quran.foundation). الخط العربي: أميري قرآن (رخصة SIL OFL). أسماء الحروف بصوت جهازك.',
+  'creditsBody': 'نص القرآن: مشروع تنزيل (tanzil.net)، CC BY 3.0، دون تعديل. التلاوة تُبثّ من استضافة Quran Foundation الصوتية (quran.foundation). القرّاء: مشاري العفاسي، عبد الرحمن السديس، محمد صديق المنشاوي، عبد الباسط عبد الصمد. الخط العربي: أميري قرآن (رخصة SIL OFL). أسماء الحروف بصوت جهازك.',
   'privacyPolicy': 'سياسة الخصوصية',
   'termsOfUse': 'شروط الاستخدام',
   'adPrivacy': 'خيارات خصوصية الإعلانات',

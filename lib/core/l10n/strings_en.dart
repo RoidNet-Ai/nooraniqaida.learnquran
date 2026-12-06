@@ -105,7 +105,7 @@ const Map<String, String> enStrings = {
   'continueLesson': 'Continue: lesson {n}',
   'nextUp': 'Next',
   'creditsKf': 'Reader text and font: King Fahd Glorious Quran Printing Complex, Hafs 3.0 (qurancomplex.gov.sa), unmodified. The Tanzil text (tanzil.net, CC BY 3.0) is used for word lists. Verified redistribution: quran.ws Quran Text (CC BY 4.0).',
-  'creditsBody': 'Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified. Recitation audio is streamed from the Quran Foundation audio host (quran.foundation). Arabic font: Amiri Quran (SIL Open Font License). Letter names use your device voice.',
+  'creditsBody': 'Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified. Recitation audio is streamed from the Quran Foundation audio host (quran.foundation). Reciters: Mishary Alafasy, Abdur-Rahman As-Sudais, Mohamed Siddiq Al-Minshawi, Abdul Basit. Arabic font: Amiri Quran (SIL Open Font License). Letter names use your device voice.',
   'privacyPolicy': 'Privacy policy',
   'termsOfUse': 'Terms of use',
   'adPrivacy': 'Ad privacy options',

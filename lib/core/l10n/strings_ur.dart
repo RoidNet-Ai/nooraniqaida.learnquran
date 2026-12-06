@@ -105,7 +105,7 @@ const Map<String, String> urStrings = {
   'continueLesson': 'جاری رکھیں: سبق {n}',
   'nextUp': 'اگلا',
   'creditsKf': 'قاری کا متن اور فونٹ: شاہ فہد قرآن پرنٹنگ کمپلیکس، حفص 3.0 (qurancomplex.gov.sa)، بغیر تبدیلی۔ تنزیل کا متن (tanzil.net، CC BY 3.0) الفاظ کی فہرستوں کے لیے ہے۔ تصدیق شدہ ماخذ: quran.ws Quran Text (CC BY 4.0)۔',
-  'creditsBody': 'قرآنی متن: تنزیل پروجیکٹ (tanzil.net)، CC BY 3.0، بغیر تبدیلی۔ تلاوت کی آواز Quran Foundation کے آڈیو سرور (quran.foundation) سے چلتی ہے۔ عربی فونٹ: Amiri Quran (SIL OFL)۔ حروف کے نام آپ کے فون کی آواز سے۔',
+  'creditsBody': 'قرآنی متن: تنزیل پروجیکٹ (tanzil.net)، CC BY 3.0، بغیر تبدیلی۔ تلاوت کی آواز Quran Foundation کے آڈیو سرور (quran.foundation) سے چلتی ہے۔ قراء: مشاری راشد العفاسی، عبد الرحمٰن السدیس، محمد صدیق المنشاوی، عبد الباسط عبد الصمد۔ عربی فونٹ: Amiri Quran (SIL OFL)۔ حروف کے نام آپ کے فون کی آواز سے۔',
   'privacyPolicy': 'پرائیویسی پالیسی',
   'termsOfUse': 'استعمال کی شرائط',
   'adPrivacy': 'اشتہارات کی پرائیویسی',

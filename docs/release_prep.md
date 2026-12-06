@@ -72,3 +72,15 @@ mass cleanup before this app was designated flagship.)
 
 ## Still his calls before upload
 Release build (Codemagic or local), signing secrets, store uploads.
+
+## Audio terms (verified 6 Dec 2026)
+Ayah recitation streams from verses.quran.com. Source checked:
+api-docs.quran.foundation/legal/developer-terms/ (updated 2026-11-20).
+- Direct audio URLs (verses.quran.com named explicitly) are Quran Foundation
+  Content even without an API account; streaming them in an app is covered.
+- Monetization is allowed: paid app, subscriptions, IAP, ads, freemium - the
+  content itself must not be sold or redistributed as data.
+- Required: credit Quran Foundation and the reciter (done in Settings
+  credits, all 8 locales). No rehosting; no bundling audio in the app build.
+- Offline: end-user-requested downloads may stay on device (conditions a-d in
+  the terms); server copies max 1 week. We stream only, no download feature.

@@ -105,7 +105,7 @@ const Map<String, String> deStrings = {
   'continueLesson': 'Weiter: Lektion {n}',
   'nextUp': 'Weiter',
   'creditsKf': 'Text und Schrift des Lesers: König-Fahd-Komplex, Hafs 3.0 (qurancomplex.gov.sa), unverändert. Der Tanzil-Text (tanzil.net, CC BY 3.0) dient für Wortlisten. Geprüfte Quelle: quran.ws Quran Text (CC BY 4.0).',
-  'creditsBody': 'Korantext: Tanzil-Projekt (tanzil.net), CC BY 3.0, unverändert. Rezitations-Audio wird vom Audio-CDN von Islamic Network (alquran.cloud) gestreamt. Arabische Schrift: Amiri Quran (SIL OFL). Buchstabennamen nutzen die Stimme deines Geräts.',
+  'creditsBody': 'Korantext: Tanzil-Projekt (tanzil.net), CC BY 3.0, unverändert. Rezitations-Audio wird vom Audio-Host der Quran Foundation (quran.foundation) gestreamt. Rezitatoren: Mishary Alafasy, Abdur-Rahman As-Sudais, Mohamed Siddiq Al-Minshawi, Abdul Basit. Arabische Schrift: Amiri Quran (SIL OFL). Buchstabennamen nutzen die Stimme deines Geräts.',
   'privacyPolicy': 'Datenschutz',
   'termsOfUse': 'Nutzungsbedingungen',
   'adPrivacy': 'Datenschutz für Werbung',
