@@ -1,209 +1,222 @@
 {
- "reference": {
-  "url": "https://qurancomplex.gov.sa/files/fonts/hafs-3.0.zip",
-  "zip_sha256": "db6329e457b912e012160ec1eaa5cf15bd2116f47ea0f466a6c8951ea5f95c29",
-  "version": "KFGQPC Hafs 3.0 (docx)"
- },
- "tanzil_file_sha256": "18c719bb3ba26d32ef457f40dad77cd28c4c5a34156833e26a8e5fcfdd246fb1",
- "ayahs_compared": 6236,
- "identical_raw": 78,
- "identical_after_encoding_map_and_dropping_waqf_hizb_sajda_marks": 3565,
- "ayahs_with_remaining_differences": 2671,
- "categories": {
-  "yeh_vs_alef_maksura": {
-   "positions": 3690,
-   "ayahs": 2388,
-   "variants": [
-    {
-     "tanzil": "0649",
-     "kfgqpc": "064A",
-     "count": 3690,
-     "example": {
-      "ayah": "2:10",
-      "tanzil": "فِى قُلُوبِ",
-      "kfgqpc": "فِي قُلُوبِ"
-     }
-    }
-   ]
+  "reference": {
+    "url": "https://qurancomplex.gov.sa/files/fonts/hafs-3.0.zip",
+    "zip_sha256": "db6329e457b912e012160ec1eaa5cf15bd2116f47ea0f466a6c8951ea5f95c29",
+    "version": "KFGQPC Hafs 3.0 (docx)"
   },
-  "hamza_on_alef_encoding": {
-   "positions": 277,
-   "ayahs": 272,
-   "variants": [
-    {
-     "tanzil": "0640 0654 064E 0627",
-     "kfgqpc": "0623 0653",
-     "count": 277,
-     "example": {
-      "ayah": "2:4",
-      "tanzil": " وَبِٱلْـَٔاخِرَةِ ه",
-      "kfgqpc": " وَبِٱلْأٓخِرَةِ ه"
-     }
+  "tanzil_file_sha256": "18c719bb3ba26d32ef457f40dad77cd28c4c5a34156833e26a8e5fcfdd246fb1",
+  "ayahs_compared": 6236,
+  "identical_raw": 78,
+  "identical_after_encoding_map_and_dropping_waqf_hizb_sajda_marks": 3565,
+  "ayahs_with_remaining_differences": 2671,
+  "categories": {
+    "yeh_vs_alef_maksura": {
+      "positions": 3690,
+      "ayahs": 2388,
+      "variants": [
+        {
+          "tanzil": "0649",
+          "kfgqpc": "064A",
+          "count": 3690,
+          "example": {
+            "ayah": "2:10",
+            "tanzil": "فِى قُلُوبِ",
+            "kfgqpc": "فِي قُلُوبِ"
+          }
+        }
+      ]
+    },
+    "hamza_on_alef_encoding": {
+      "positions": 277,
+      "ayahs": 272,
+      "variants": [
+        {
+          "tanzil": "0640 0654 064E 0627",
+          "kfgqpc": "0623 0653",
+          "count": 277,
+          "example": {
+            "ayah": "2:4",
+            "tanzil": " وَبِٱلْـَٔاخِرَةِ ه",
+            "kfgqpc": " وَبِٱلْأٓخِرَةِ ه"
+          }
+        }
+      ]
+    },
+    "iqlab_tanween_vs_vowel": {
+      "positions": 338,
+      "ayahs": 320,
+      "variants": [
+        {
+          "tanzil": "064C",
+          "kfgqpc": "064F",
+          "count": 134,
+          "example": {
+            "ayah": "2:10",
+            "tanzil": "ٌ أَلِيمٌۢ بِمَا ",
+            "kfgqpc": "ٌ أَلِيمُۢ بِمَا "
+          }
+        },
+        {
+          "tanzil": "064B",
+          "kfgqpc": "064E",
+          "count": 106,
+          "example": {
+            "ayah": "2:95",
+            "tanzil": "هُ أَبَدًۢا بِمَا",
+            "kfgqpc": "هُ أَبَدَۢا بِمَا"
+          }
+        },
+        {
+          "tanzil": "064D",
+          "kfgqpc": "0650",
+          "count": 98,
+          "example": {
+            "ayah": "2:41",
+            "tanzil": "َ كَافِرٍۭ بِهِۦ ",
+            "kfgqpc": "َ كَافِرِۭ بِهِۦ "
+          }
+        }
+      ]
+    },
+    "other": {
+      "positions": 52,
+      "ayahs": 40,
+      "variants": [
+        {
+          "tanzil": "",
+          "kfgqpc": "06E4",
+          "count": 26,
+          "example": {
+            "ayah": "7:206",
+            "tanzil": "ْجُدُونَ",
+            "kfgqpc": "ْجُدُونَۤ"
+          }
+        },
+        {
+          "tanzil": "0626",
+          "kfgqpc": "064A 0655",
+          "count": 12,
+          "example": {
+            "ayah": "10:15",
+            "tanzil": "تِلْقَآئِ نَفْسِ",
+            "kfgqpc": "تِلْقَآيِٕ نَفْسِ"
+          }
+        },
+        {
+          "tanzil": "0020",
+          "kfgqpc": "",
+          "count": 6,
+          "example": {
+            "ayah": "15:7",
+            "tanzil": "لَّوْ مَا تَأْ",
+            "kfgqpc": "لَّوْمَا تَأْ"
+          }
+        },
+        {
+          "tanzil": "0654",
+          "kfgqpc": "0621",
+          "count": 1,
+          "example": {
+            "ayah": "2:72",
+            "tanzil": "ٱدَّٰرَْٰٔتُمْ فِ",
+            "kfgqpc": "ٱدَّٰرَٰءْتُمْ فِ"
+          }
+        },
+        {
+          "tanzil": "",
+          "kfgqpc": "0640",
+          "count": 1,
+          "example": {
+            "ayah": "2:97",
+            "tanzil": "وًّا لِّجِبْرِيل",
+            "kfgqpc": "وًّا لِّـجِبْرِيل"
+          }
+        },
+        {
+          "tanzil": "06EA",
+          "kfgqpc": "065C",
+          "count": 1,
+          "example": {
+            "ayah": "11:41",
+            "tanzil": "هِ مَجْر۪ىٰهَا وَ",
+            "kfgqpc": "هِ مَجْرٜىٰهَا وَ"
+          }
+        },
+        {
+          "tanzil": "06EB",
+          "kfgqpc": "06EC",
+          "count": 1,
+          "example": {
+            "ayah": "12:11",
+            "tanzil": "ا تَأْمَ۫نَّا عَل",
+            "kfgqpc": "ا تَأْمَ۬نَّا عَل"
+          }
+        },
+        {
+          "tanzil": "0640 06E5 0653",
+          "kfgqpc": "",
+          "count": 1,
+          "example": {
+            "ayah": "17:7",
+            "tanzil": "ِ لِيَسُـۥٓـُٔوا۟ و",
+            "kfgqpc": "ِ لِيَسُـُٔوا۟ و"
+          }
+        },
+        {
+          "tanzil": "0626",
+          "kfgqpc": "064A 0654",
+          "count": 1,
+          "example": {
+            "ayah": "35:43",
+            "tanzil": "ٱلسَّيِّئُ إِلَّا",
+            "kfgqpc": "ٱلسَّيِّئُ إِلَّا"
+          }
+        },
+        {
+          "tanzil": "0626 064D",
+          "kfgqpc": "064A 0655 0650",
+          "count": 1,
+          "example": {
+            "ayah": "52:21",
+            "tanzil": "ُّ ٱمْرِئٍۭ بِمَا ",
+            "kfgqpc": "ُّ ٱمْرِيِٕۭ بِمَا "
+          }
+        },
+        {
+          "tanzil": "0624",
+          "kfgqpc": "0648 0655",
+          "count": 1,
+          "example": {
+            "ayah": "56:23",
+            "tanzil": "للُّؤْلُؤِ ٱلْمَك",
+            "kfgqpc": "للُّؤْلُوِٕ ٱلْمَك"
+          }
+        }
+      ]
     }
-   ]
   },
-  "iqlab_tanween_vs_vowel": {
-   "positions": 338,
-   "ayahs": 320,
-   "variants": [
-    {
-     "tanzil": "064C",
-     "kfgqpc": "064F",
-     "count": 134,
-     "example": {
-      "ayah": "2:10",
-      "tanzil": "ٌ أَلِيمٌۢ بِمَا ",
-      "kfgqpc": "ٌ أَلِيمُۢ بِمَا "
-     }
-    },
-    {
-     "tanzil": "064B",
-     "kfgqpc": "064E",
-     "count": 106,
-     "example": {
-      "ayah": "2:95",
-      "tanzil": "هُ أَبَدًۢا بِمَا",
-      "kfgqpc": "هُ أَبَدَۢا بِمَا"
-     }
-    },
-    {
-     "tanzil": "064D",
-     "kfgqpc": "0650",
-     "count": 98,
-     "example": {
-      "ayah": "2:41",
-      "tanzil": "َ كَافِرٍۭ بِهِۦ ",
-      "kfgqpc": "َ كَافِرِۭ بِهِۦ "
-     }
-    }
-   ]
+  "normalisation": [
+    "KFGQPC U+06E1 -> 0652 and 0652 -> 06DF (font-specific sukun/zero encoding)",
+    "KFGQPC U+08F0..08F2 -> 064B..064D (open tanween)",
+    "dropped from both: U+06D6-06DB waqf signs, 06DE rub el hizb, 06E9 sajdah sign (absent in the Tanzil file)"
+  ],
+  "signoff": {
+    "approved": true,
+    "approved_for_tanzil_sha256": "18c719bb3ba26d32ef457f40dad77cd28c4c5a34156833e26a8e5fcfdd246fb1",
+    "approved_for_kfgqpc_sha256": "05558b3ef1b07abff24bc1303f2b7c719ea5c91548c053ec017ba90d34460798",
+    "approved_for_quran_ws_sha256": "ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419",
+    "by": "Muhammad Ramadan",
+    "date": "2026-12-06",
+    "decision": "quran.ws Quran Text (hafs.json) approved as the Quran text source for all RoidNet Quran apps (user, 6 Dec 2026 17:32 +03). The app text is the King Fahd Complex Hafs 3.0, verified word-for-word identical to quran.ws hafs.json.",
+    "note": "Text source gate cleared for the flagship. Publishing (store upload, release build) still requires the user's explicit go-ahead."
   },
-  "other": {
-   "positions": 52,
-   "ayahs": 40,
-   "variants": [
-    {
-     "tanzil": "",
-     "kfgqpc": "06E4",
-     "count": 26,
-     "example": {
-      "ayah": "7:206",
-      "tanzil": "ْجُدُونَ",
-      "kfgqpc": "ْجُدُونَۤ"
-     }
-    },
-    {
-     "tanzil": "0626",
-     "kfgqpc": "064A 0655",
-     "count": 12,
-     "example": {
-      "ayah": "10:15",
-      "tanzil": "تِلْقَآئِ نَفْسِ",
-      "kfgqpc": "تِلْقَآيِٕ نَفْسِ"
-     }
-    },
-    {
-     "tanzil": "0020",
-     "kfgqpc": "",
-     "count": 6,
-     "example": {
-      "ayah": "15:7",
-      "tanzil": "لَّوْ مَا تَأْ",
-      "kfgqpc": "لَّوْمَا تَأْ"
-     }
-    },
-    {
-     "tanzil": "0654",
-     "kfgqpc": "0621",
-     "count": 1,
-     "example": {
-      "ayah": "2:72",
-      "tanzil": "ٱدَّٰرَْٰٔتُمْ فِ",
-      "kfgqpc": "ٱدَّٰرَٰءْتُمْ فِ"
-     }
-    },
-    {
-     "tanzil": "",
-     "kfgqpc": "0640",
-     "count": 1,
-     "example": {
-      "ayah": "2:97",
-      "tanzil": "وًّا لِّجِبْرِيل",
-      "kfgqpc": "وًّا لِّـجِبْرِيل"
-     }
-    },
-    {
-     "tanzil": "06EA",
-     "kfgqpc": "065C",
-     "count": 1,
-     "example": {
-      "ayah": "11:41",
-      "tanzil": "هِ مَجْر۪ىٰهَا وَ",
-      "kfgqpc": "هِ مَجْرٜىٰهَا وَ"
-     }
-    },
-    {
-     "tanzil": "06EB",
-     "kfgqpc": "06EC",
-     "count": 1,
-     "example": {
-      "ayah": "12:11",
-      "tanzil": "ا تَأْمَ۫نَّا عَل",
-      "kfgqpc": "ا تَأْمَ۬نَّا عَل"
-     }
-    },
-    {
-     "tanzil": "0640 06E5 0653",
-     "kfgqpc": "",
-     "count": 1,
-     "example": {
-      "ayah": "17:7",
-      "tanzil": "ِ لِيَسُـۥٓـُٔوا۟ و",
-      "kfgqpc": "ِ لِيَسُـُٔوا۟ و"
-     }
-    },
-    {
-     "tanzil": "0626",
-     "kfgqpc": "064A 0654",
-     "count": 1,
-     "example": {
-      "ayah": "35:43",
-      "tanzil": "ٱلسَّيِّئُ إِلَّا",
-      "kfgqpc": "ٱلسَّيِّئُ إِلَّا"
-     }
-    },
-    {
-     "tanzil": "0626 064D",
-     "kfgqpc": "064A 0655 0650",
-     "count": 1,
-     "example": {
-      "ayah": "52:21",
-      "tanzil": "ُّ ٱمْرِئٍۭ بِمَا ",
-      "kfgqpc": "ُّ ٱمْرِيِٕۭ بِمَا "
-     }
-    },
-    {
-     "tanzil": "0624",
-     "kfgqpc": "0648 0655",
-     "count": 1,
-     "example": {
-      "ayah": "56:23",
-      "tanzil": "للُّؤْلُؤِ ٱلْمَك",
-      "kfgqpc": "للُّؤْلُوِٕ ٱلْمَك"
-     }
-    }
-   ]
+  "kfgqpc_file_sha256": "05558b3ef1b07abff24bc1303f2b7c719ea5c91548c053ec017ba90d34460798",
+  "quran_ws": {
+    "source": "quran.ws Quran Text (hafs.json), https://github.com/quran-ws/quran-text data/mushaf/hafs.json",
+    "hafs_json_sha256": "ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419",
+    "license": "CC BY 4.0, attribution waived for use inside a product; text under the King Fahd Complex published usage rights (free digital copy of Mus'haf al-Madinah for use in software)",
+    "words_compared": 77432,
+    "mismatched_word_positions": 0,
+    "note": "App asset quran_kfgqpc.txt is word-for-word identical to quran.ws hafs.json (marks stripped; quran.ws stores marks in a separate layer). Marks level is verified against the KFGQPC hafs-3.0.zip document by tool/kfgqpc.py (two parsers, 6236 ayahs). Verify with tool/quran_ws.py."
   }
- },
- "normalisation": [
-  "KFGQPC U+06E1 -> 0652 and 0652 -> 06DF (font-specific sukun/zero encoding)",
-  "KFGQPC U+08F0..08F2 -> 064B..064D (open tanween)",
-  "dropped from both: U+06D6-06DB waqf signs, 06DE rub el hizb, 06E9 sajdah sign (absent in the Tanzil file)"
- ],
- "signoff": {
-  "approved": false,
-  "approved_for_tanzil_sha256": null,
-  "by": null,
-  "note": "Release is blocked until the user reviews this report and sets approved=true for this exact file hash."
- }
 }

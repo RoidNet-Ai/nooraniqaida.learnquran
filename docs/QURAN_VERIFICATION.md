@@ -22,3 +22,33 @@ Decision (user, relayed 9:44 AM): use the Complex Hafs text, reading its publish
 - Font licence: the file carries its own end-user licence text (copied to `assets/fonts/kfgqpc/LICENSE.txt`). It says free use, copy and distribution, but the font may not be sold, modified, altered or reverse engineered. The app does not modify it. Whether shipping it inside an app with in-app purchases fits "cannot be sold" is a reading the user must accept; the text file itself carries no licence text.
 - Tanzil stays in the app as the fallback (used if the Complex file fails its size check) and for word lists and frequency counts. The old comparison (`quran_verification.json`) is unchanged and its sign-off stays `approved=false`. The release gate is closed until the user signs off.
 - Not verified: the page https://qurancomplex.gov.sa/fonts/hafs shows no licence text in what I could read; the terms the user relies on are on /mushaf-printing and cover the vector copy. No device run of the new reader.
+
+## Update 6 Dec 2026: quran.ws approved as the text source; gate cleared
+
+Decision (user, 6 Dec 2026 17:32 +03): quran.ws Quran Text (hafs.json) is the
+approved Quran text source for all RoidNet Quran apps.
+
+What quran.ws is: https://github.com/quran-ws/quran-text, package
+@quran.ws/text, data/mushaf/hafs.json. License CC BY 4.0 with attribution
+waived for use inside a product; its LICENSE reproduces the King Fahd
+Complex's published usage statement in full (the Complex presents a complete
+free digital copy of Mus'haf al-Madinah for use in websites and software).
+The dataset is measured from the Complex's own UthmanicHafs-v-3.0.zip - the
+same package this app's text was extracted from.
+
+Verification (tool/quran_ws.py, pinned hafs.json SHA-256
+ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419):
+the app asset assets/data/quran_kfgqpc.txt is word-for-word identical to
+quran.ws hafs.json - 77,432 words, 0 mismatched positions (marks stripped,
+because quran.ws stores marks in a separate layer). Marks-level accuracy is
+covered by tool/kfgqpc.py against the Complex's own hafs-3.0.zip document
+(two independent parsers, 6236 ayahs, SHA-256 checked against the hash the
+Complex publishes).
+
+Gate: docs/quran_verification.json signoff.approved = true for the exact
+file hashes above; tool/quran_gate.py passes. Publishing (store upload,
+release build) still requires the user's explicit go-ahead.
+
+Credits: the in-app credits (creditsKf, 8 languages) now name quran.ws
+Quran Text (CC BY 4.0) as the verified redistribution alongside the King
+Fahd Complex.
