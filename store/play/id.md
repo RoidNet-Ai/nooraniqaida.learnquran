@@ -9,7 +9,7 @@ Belajar Iqro & Al-Quran
 ## Short description (78/80)
 Belajar Iqro dan belajar membaca Al-Quran dari nol, pelajaran singkat dan kuis
 
-## Full description (3939/4000)
+## Full description (3968/4000)
 🌟 Belajar Iqro: Belajar Membaca Al-Quran dari Nol
 
 Anda ingin membaca Al-Quran tetapi belum mengenal hurufnya. Aplikasi ini mulai dari huruf pertama dan mengantar Anda ke Al-Quran sendiri, satu pelajaran singkat demi satu. Alurnya mengikuti Noorani Qaida yang klasik, jadi Anda bisa belajar di rumah tanpa guru di samping dan tanpa bisa bahasa Arab. Pemula, anak-anak, dan orang dewasa yang mulai lagi dari awal berangkat dari titik yang sama.
@@ -44,7 +44,7 @@ Gratis: pembaca Al-Quran lengkap, pelajaran 1 sampai 8, 30 kata inti pertama, da
 
 ℹ️ Perlu Diketahui
 
-Aplikasi ini alat bantu belajar. Huruf Latin untuk bunyi dibuat sederhana, dan guru tetap jalan yang aman untuk pelafalan dan tajwid yang tepat. Teks Al-Quran: Proyek Tanzil (tanzil.net), tanpa perubahan. Audio: Islamic Network. Terjemahan Al-Quran tidak disertakan. Bahasa aplikasi: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman.
+Aplikasi ini alat bantu belajar. Huruf Latin untuk bunyi dibuat sederhana, dan guru tetap jalan yang aman untuk pelafalan dan tajwid yang tepat. Teks Al-Quran: Kompleks Raja Fahd (Hafs), Tanzil, tanpa perubahan. Audio: Quran Foundation (streaming). Terjemahan Al-Quran tidak disertakan. Bahasa aplikasi: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol.
 
 💡 Mengapa Pelajar Menyukai Cara Ini
 

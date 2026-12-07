@@ -28,11 +28,11 @@ WORDS
 
 READ
 - All 114 surahs in the Uthmani script
-- A reciter for each ayah, streamed over the internet
+- A reciter for each ayah, streaming
 - Mark what you have read and set the text size
 
 GOOD TO KNOW
-This app is a learning aid. A teacher is the sure way to learn exact pronunciation and tajweed. Quran text: Tanzil Project (tanzil.net). Audio: Islamic Network. No Quran translation is included.
+This app is a learning aid. A teacher is the sure way to learn exact pronunciation and tajweed. Quran text: King Fahd Complex (Hafs), Tanzil. Audio: Quran Foundation (streamed). No Quran translation is included.
 
 For support: info@roidnet.com
 Terms of Use: https://roidnet.com/links/app-terms.html

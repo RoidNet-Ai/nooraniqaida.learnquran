@@ -9,7 +9,7 @@ Noorani Qaida: Learn Quran
 ## Short description (80/80)
 Noorani Qaida lessons: learn Quran reading and the Arabic alphabet, step by step
 
-## Full description (4005/4000)
+## Full description (3993/4000)
 🌟 Noorani Qaida: Learn to Read the Quran From Zero
 
 You want to read the Quran but do not know the letters yet. This app starts at the very first letter and walks you toward the Quran itself, one short lesson at a time. It follows the classic Noorani Qaida, so you can learn at home without a teacher by your side and without any Arabic. Beginners, children and adults who are starting again all begin in the same place.
@@ -44,7 +44,7 @@ Free: the full Quran reader, lessons 1 to 8, the first 30 core words and one set
 
 ℹ️ Good to Know
 
-This app is a learning aid. The Latin letters shown for sounds are simplified, and a teacher is still the sure way to learn exact pronunciation and tajweed. Quran text: Tanzil Project (tanzil.net), unmodified. Audio: Islamic Network. No Quran translation is included. App languages: English, Urdu, Arabic, Turkish, Indonesian, French, German.
+This app is a learning aid. Latin letters for sounds are simplified; a teacher is still the sure way to learn tajweed. Quran text: King Fahd Complex (Hafs), Tanzil, unmodified. Audio: Quran Foundation (streamed). No Quran translation is included. App languages: English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish.
 
 💡 Why Learners Like This Approach
 

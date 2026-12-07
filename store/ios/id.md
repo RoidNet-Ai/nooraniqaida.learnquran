@@ -12,7 +12,7 @@ tajwid,pemula,pelajaran,surah,ayat,kata,anak,harakat,tanwin,qaida,noorani,mengaj
 ## Promotional text (118/170)
 Belajar membaca Al-Quran dari huruf pertama. 17 pelajaran singkat, huruf hijaiyah, dan pembaca tenang untuk 114 surah.
 
-## Description (924/4000)
+## Description (943/4000)
 Belajar Iqro: belajar membaca Al-Quran dari huruf pertama.
 
 Cara yang tenang, langkah demi langkah, untuk belajar membaca Al-Quran. Tidak perlu guru atau bahasa Arab untuk mulai. Anda belajar huruf, lalu bunyi, lalu membaca.
@@ -32,7 +32,7 @@ BACA
 - Tandai yang sudah dibaca dan atur ukuran teks
 
 PERLU DIKETAHUI
-Aplikasi ini alat bantu belajar. Untuk pelafalan dan tajwid yang tepat, guru adalah jalan yang aman. Teks Al-Quran: Proyek Tanzil (tanzil.net). Audio: Islamic Network. Tidak ada terjemahan Al-Quran.
+Aplikasi ini alat bantu belajar. Untuk pelafalan dan tajwid yang tepat, guru adalah jalan yang aman. Teks Al-Quran: Kompleks Raja Fahd (Hafs), Tanzil. Audio: Quran Foundation (streamed). Tidak ada terjemahan Al-Quran.
 
 Dukungan: info@roidnet.com
 Ketentuan Penggunaan: https://roidnet.com/links/app-terms.html
