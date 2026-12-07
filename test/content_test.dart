@@ -12,9 +12,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('l10n', () {
-    test('all 8 languages have identical keys', () {
+    test('all 9 languages have identical keys', () {
       final en = allStrings['en']!.keys.toSet();
-      expect(allStrings.length, 8);
+      expect(allStrings.length, 9);
       for (final e in allStrings.entries) {
         expect(e.value.keys.toSet(), en, reason: e.key);
       }

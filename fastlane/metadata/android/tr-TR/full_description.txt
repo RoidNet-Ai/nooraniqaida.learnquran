@@ -4,7 +4,7 @@ Arapça ve Kuran okumayı adım adım öğrenin.
 - Arapça harf biçimleri ve en sık geçen Kuran kelimeleri
 - Ayet ayet sesli sure okuyucu (Quran Foundation'dan, kaynak gösterilerek)
 - Kuran metni: Kral Fahd Külliyesi Hafs nüshası
-- İngilizce, Arapça, Türkçe ve Endonezce arayüz
+- İngilizce, Arapça, Urduca, Endonezce, Türkçe, Bengalce ve Fransızca arayüz
 - Dersler ve metinler çevrimdışı; ses çevrimiçi akışla.
 
 Bir öğrenme aracıdır. Tilavet okuyucusuna ve Quran Foundation'a aittir; uygulama ikisini de anar.

@@ -6,6 +6,7 @@ translations of verses. They are drafts that still need review by a native
 speaker and a religious reviewer before release.
 """
 import json
+exec(open('tool/bn_gloss.py', encoding='utf8').read())
 
 langs = ['en', 'ar', 'tr', 'ur', 'id', 'fr', 'de', 'es']
 freq = json.load(open('assets/data/words.json', encoding='utf8'))['words']
@@ -39,7 +40,7 @@ for line in open('tool/vocab_src.txt', encoding='utf8'):
     assert key not in seen, parts[0]
     seen.add(key)
     r, n, s, a, w = rank[key]
-    out.append({'w': w, 'r': r, 'n': n, 's': s, 'a': a, 'g': dict(zip(langs, parts[1:]))})
+    out.append({'w': w, 'r': r, 'n': n, 's': s, 'a': a, 'g': {**dict(zip(langs, parts[1:])), 'bn': BNG[parts[1]]}})
 out.sort(key=lambda e: e['r'])
 json.dump(out, open('assets/data/vocab.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out))

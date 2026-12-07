@@ -7,7 +7,8 @@
   "id",
   "fr",
   "de",
-  "es"
+  "es",
+  "bn"
  ],
  "shots": [
   {
@@ -20,7 +21,8 @@
     "id": "Belajar Arab dari huruf pertama",
     "fr": "Apprenez l'arabe dès la première lettre",
     "de": "Arabisch ab dem ersten Buchstaben lernen",
-    "es": "Aprende árabe desde la primera letra"
+    "es": "Aprende árabe desde la primera letra",
+    "bn": "একদম প্রথম হরফ থেকে আরবি শিখুন"
    }
   },
   {
@@ -33,7 +35,8 @@
     "id": "Setiap huruf dengan semua bentuknya",
     "fr": "Chaque lettre et toutes ses formes",
     "de": "Jeder Buchstabe in all seinen Formen",
-    "es": "Cada letra y todas sus formas"
+    "es": "Cada letra y todas sus formas",
+    "bn": "প্রতিটি হরফ ও তার সব আকৃতি"
    }
   },
   {
@@ -46,7 +49,8 @@
     "id": "Pelajaran singkat, kaidah jelas",
     "fr": "Des leçons courtes, des règles claires",
     "de": "Kurze Lektionen, klare Regeln",
-    "es": "Lecciones cortas, reglas claras"
+    "es": "Lecciones cortas, reglas claras",
+    "bn": "স্পষ্ট নিয়মসহ ছোট পাঠ"
    }
   },
   {
@@ -59,7 +63,8 @@
     "id": "Baca Quran ayat demi ayat",
     "fr": "Lisez le Coran, verset par verset",
     "de": "Lies den Koran Vers für Vers",
-    "es": "Lee el Corán, aleya por aleya"
+    "es": "Lee el Corán, aleya por aleya",
+    "bn": "আয়াতে আয়াতে কুরআন পড়ুন"
    }
   },
   {
@@ -72,7 +77,8 @@
     "id": "Pelajari kata yang paling sering muncul di Quran",
     "fr": "Apprenez les mots les plus fréquents du Coran",
     "de": "Lerne die häufigsten Wörter des Korans",
-    "es": "Aprende las palabras más frecuentes del Corán"
+    "es": "Aprende las palabras más frecuentes del Corán",
+    "bn": "কুরআনে সবচেয়ে বেশি আসা শব্দ শিখুন"
    }
   }
  ],
@@ -84,6 +90,7 @@
   "id": "Dari huruf pertama sampai membaca Quran",
   "fr": "De la première lettre à la lecture du Coran",
   "de": "Vom ersten Buchstaben zum Koranlesen",
-  "es": "De la primera letra a leer el Corán"
+  "es": "De la primera letra a leer el Corán",
+  "bn": "প্রথম হরফ থেকে কুরআন পড়া পর্যন্ত"
  }
 }

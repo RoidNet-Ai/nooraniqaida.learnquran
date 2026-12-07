@@ -4,7 +4,7 @@ Learn to read Arabic and the Quran step by step.
 - Arabic letter forms and the most frequent Quranic words
 - Surah reader with per-ayah audio (streamed from Quran Foundation, with credit)
 - Quran text: King Fahd Complex Hafs edition
-- English, Arabic, Turkish and Indonesian interface
+- English, Arabic, Urdu, Indonesian, Turkish, Bengali and French interface
 - Works offline for lessons and text; audio streams when online.
 
 A learning aid. The recitation audio belongs to its reciter and Quran Foundation; the app credits both.

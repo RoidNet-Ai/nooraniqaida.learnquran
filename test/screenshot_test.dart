@@ -38,6 +38,10 @@ Future<void> _loadFonts() async {
     for (final w in ['Light', 'Regular', 'Bold', 'ExtraBold'])
       'assets/fonts/almarai/Almarai-$w.ttf',
   ]);
+  await load('NotoSansBengali', [
+    'assets/fonts/noto/NotoSansBengali-Regular.ttf',
+    'assets/fonts/noto/NotoSansBengali-Bold.ttf',
+  ]);
   await load('NotoSans', [
     'assets/fonts/noto/NotoSans-Regular.ttf',
     'assets/fonts/noto/NotoSans-Bold.ttf',

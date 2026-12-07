@@ -9,7 +9,7 @@ void main() {
       expect(enStrings.containsKey(t.titleKey), true, reason: t.titleKey);
       for (final w in t.words) {
         expect(seen.add(w.ar), true, reason: 'duplicate ${w.ar}');
-        for (final l in ['en', 'tr', 'ur', 'id', 'fr', 'de', 'es']) {
+        for (final l in ['en', 'tr', 'ur', 'id', 'fr', 'de', 'es', 'bn']) {
           expect(w.gloss[l]?.trim().isNotEmpty, true, reason: '${w.ar} $l');
         }
         expect(

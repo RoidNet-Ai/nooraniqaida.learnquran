@@ -68,6 +68,7 @@
 		AB100005CAFE0000AA550005 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AB100006CAFE0000AA550006 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AB100007CAFE0000AA550007 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AB100008CAFE0000AA550008 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -216,6 +217,7 @@
 				fr,
 				de,
 				es,
+				bn,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
@@ -361,6 +363,7 @@
 				AB100005CAFE0000AA550005 /* fr */,
 				AB100006CAFE0000AA550006 /* de */,
 				AB100007CAFE0000AA550007 /* es */,
+				AB100008CAFE0000AA550008 /* bn */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

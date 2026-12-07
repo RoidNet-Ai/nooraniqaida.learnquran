@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+# Bengali word glosses keyed by the English gloss. DRAFT: needs native and religious review.
+BNG = {
+'Peace be upon you (greeting)':'আপনার উপর শান্তি বর্ষিত হোক (অভিবাদন)','Hello, welcome':'হ্যালো, স্বাগতম','Good morning':'সুপ্রভাত','Good evening':'শুভ সন্ধ্যা',
+'Thank you':'ধন্যবাদ','You are welcome; excuse me':'আপনাকে স্বাগতম; মাফ করবেন','Please (to a man)':'দয়া করে (পুরুষকে)','Yes':'হ্যাঁ','No':'না','Goodbye':'বিদায়',
+'I':'আমি','you (to a man)':'তুমি/আপনি (পুরুষ)','you (to a woman)':'তুমি/আপনি (নারী)','he':'সে (পুরুষ)','she':'সে (নারী)','we':'আমরা',
+'one':'এক','two':'দুই','three':'তিন','four':'চার','five':'পাঁচ','six':'ছয়','seven':'সাত','eight':'আট','nine':'নয়','ten':'দশ',
+'father':'বাবা','mother':'মা','brother':'ভাই','sister':'বোন','son':'ছেলে','daughter':'মেয়ে','grandfather':'দাদা/নানা','grandmother':'দাদি/নানি',
+'red':'লাল','blue':'নীল','green':'সবুজ','yellow':'হলুদ','white':'সাদা','black':'কালো',
+'house':'বাড়ি','book':'বই','water':'পানি','bread':'রুটি','school':'স্কুল','pen':'কলম',
+'in':'মধ্যে','from, of':'থেকে, এর','what, not':'কী, না','no, not':'না, নয়','except, but':'ছাড়া, কিন্তু','on, upon':'উপর','to, towards':'দিকে, প্রতি',
+'from, about':'থেকে, সম্পর্কে','or':'অথবা','then':'তারপর','he said':'সে বলল','he was':'সে ছিল','that':'ওটা','this':'এটা','they':'তারা',
+'for them':'তাদের জন্য','for you (pl.)':'তোমাদের জন্য','say!':'বলো!','when, if':'যখন, যদি','when (past)':'যখন (অতীত)','indeed, already':'নিশ্চয়, ইতিমধ্যে',
+'rather, nay':'বরং, না','is it...? (question)':'...কি? (প্রশ্ন)','how':'কীভাবে','never (will not)':'কখনো না','did not':'করেনি','after':'পরে','before':'আগে',
+'between':'মধ্যে (দুয়ের)','with':'সঙ্গে','day':'দিন','thing':'জিনিস','good, better':'ভালো, উত্তম','punishment':'শাস্তি','great':'মহান, বিরাট','all-knowing':'সর্বজ্ঞ',
+'wise':'প্রজ্ঞাময়','all-powerful':'সর্বশক্তিমান','forgiving':'ক্ষমাশীল','painful':'যন্ত্রণাদায়ক','way, path of':'পথ','Hell (Jahannam)':'জাহান্নাম','gardens':'বাগান, জান্নাত',
+'people (a nation)':'জাতি, সম্প্রদায়','he created':'সে সৃষ্টি করল','he made':'সে বানাল','he knows':'সে জানে','they know':'তারা জানে','you (pl.) do':'তোমরা করো',
+'they believe':'তারা বিশ্বাস করে','little, few':'অল্প, কম','much, many':'অনেক','all together':'সবাই একসঙ্গে','is not':'নয়','he wants':'সে চায়','he loves':'সে ভালোবাসে',
+'he says':'সে বলে','they say':'তারা বলে','abiding forever':'চিরস্থায়ী','companions of':'সঙ্গীরা, অধিবাসীরা','righteous, good':'নেক, সৎ','truthful ones':'সত্যবাদীরা',
+'he believed':'সে বিশ্বাস করল','we believed':'আমরা বিশ্বাস করলাম','most, more':'অধিকাংশ, আরও বেশি','our Lord':'আমাদের রব','your Lord':'তোমার রব',
+'Musa (Moses)':'মূসা','Ibrahim (Abraham)':'ইবরাহীম','Pharaoh':'ফেরাউন','Maryam (Mary)':'মারইয়াম','ever, forever':'কখনো, চিরকাল','knowledge':'জ্ঞান',
+'their hearts':'তাদের অন্তর','their hands':'তাদের হাত','you (pl.) use reason':'তোমরা বুদ্ধি খাটাও','this (fem.)':'এটা (স্ত্রীবাচক)','that (fem.)':'ওটা (স্ত্রীবাচক)',
+'possessor of':'অধিকারী','where':'যেখানে','some, one another':'কিছু, একে অপরের','every, all':'প্রতিটি, সব','if (hypothetical)':'যদি (কাল্পনিক)','or (in questions)':'নাকি (প্রশ্নে)',
+'indeed':'নিশ্চয়','and not':'এবং না','who':'কে','that (conjunction)':'যে (সংযোজক)','upon him, upon it':'তার উপর, এর উপর','in it, in them':'এতে, তাতে','to him, for Him':'তার জন্য, তাঁর জন্য',
+'with it, by him':'এর সঙ্গে, তার দ্বারা',
+}

@@ -33,13 +33,17 @@ Future<void> _fonts() async {
     for (final w in ['Regular', 'Bold', 'ExtraBold'])
       'assets/fonts/almarai/Almarai-$w.ttf',
   ]);
+  await load('NotoSansBengali', [
+    'assets/fonts/noto/NotoSansBengali-Regular.ttf',
+    'assets/fonts/noto/NotoSansBengali-Bold.ttf',
+  ]);
   await load('NotoSans', [
     'assets/fonts/noto/NotoSans-Regular.ttf',
     'assets/fonts/noto/NotoSans-Bold.ttf',
   ]);
 }
 
-String _font(String lang) => (lang == 'ar' || lang == 'ur') ? 'Almarai' : 'NotoSans';
+String _font(String lang) => (lang == 'ar' || lang == 'ur') ? 'Almarai' : (lang == 'bn' ? 'NotoSansBengali' : 'NotoSans');
 
 Future<ui.Image> _decode(WidgetTester tester, String path) async {
   return (await tester.runAsync(() async {

@@ -8,11 +8,12 @@ import 'strings_id.dart';
 import 'strings_fr.dart';
 import 'strings_de.dart';
 import 'strings_es.dart';
+import 'strings_bn.dart';
 
-/// Every user-facing string in eight languages (generated from tool/strings.py).
+/// Every user-facing string in nine languages (generated from tool/strings.py).
 /// A test asserts all maps have exactly the same keys.
 const List<String> supportedLangCodes = [
-  'en', 'ur', 'ar', 'tr', 'id', 'fr', 'de', 'es', //
+  'en', 'ur', 'ar', 'tr', 'id', 'fr', 'de', 'es', 'bn', //
 ];
 
 /// Native names for the language picker.
@@ -25,6 +26,7 @@ const Map<String, String> langNativeNames = {
   'fr': 'Français',
   'de': 'Deutsch',
   'es': 'Español',
+  'bn': 'বাংলা',
 };
 
 const Set<String> rtlLangCodes = {'ar', 'ur'};
@@ -38,6 +40,7 @@ Map<String, Map<String, String>> get allStrings => {
   'fr': frStrings,
   'de': deStrings,
   'es': esStrings,
+  'bn': bnStrings,
 };
 
 extension Tr on BuildContext {
