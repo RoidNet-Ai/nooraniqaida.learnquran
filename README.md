@@ -21,3 +21,6 @@ Added as draft: Arabic starter (46 everyday MSA words in 6 topics, tool/msa_src.
 - Strings: edit `tool/s*.py`, then run `python3 tool/strings.py` (generates `lib/core/l10n/strings_*.dart`).
 
 - Quran text in the reader: King Fahd Complex Hafs 3.0 (`assets/data/quran_kfgqpc.txt`, unmodified, with its own font). Check with `python3 tool/kfgqpc.py verify`. Tanzil stays as fallback and for word lists. Gate unchanged (closed).
+
+## RevenueCat keys
+Public RevenueCat SDK keys (not secrets) are in `revenuecat.dart_defines.json`. Build with `flutter build ... --dart-define-from-file=revenuecat.dart_defines.json`; the code reads `RC_IOS_KEY` / `RC_ANDROID_KEY` via `String.fromEnvironment`. For CI, pass the same two values as dart-defines.
