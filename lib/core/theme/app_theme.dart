@@ -36,6 +36,7 @@ class AppTheme {
     switch (lang) {
       case 'tr' || 'id' || 'fr' || 'de' || 'es':
         family = 'NotoSans';
+        fallback = const ['Almarai'];
       case 'ur' when nastaliq:
         family = 'NotoNastaliqUrdu';
         fallback = const ['Almarai'];
