@@ -13,8 +13,9 @@ class IAPConfig {
   /// RevenueCat entitlement that unlocks all lessons and removes ads.
   static const String entitlementPro = 'pro';
 
-  /// Suggested store product ids (set up later in the stores):
-  /// com.roidnet.nooraniqaida.learnquran.yearly / .lifetime
+  /// Store product ids are not hardcoded; packages come from the RevenueCat
+  /// offering. Android yearly id is nq.pro_yearly (Play id limit is 40 chars).
+  /// Planned ids: nq.pro_yearly, lifetime one-time purchase.
   /// No monthly plan (decision 6 Dec, docs/release_prep.md: finite content).
   /// The paywall still renders a monthly package if an offering ever has one.
   static const String premiumStatusKey = 'is_premium';
