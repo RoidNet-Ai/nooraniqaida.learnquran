@@ -25,7 +25,7 @@ Lafz reviews complain about heavy ads and ask for paid removal; the
 subscription path is unproven in this niche and the content is finite.
 Decision:
 - Free: full 114-surah Quran reader with ads, all 28 alphabet letters,
-  Qaida lessons 1-8 of 17, 30 core word meanings, the first frequent-word set.
+  Qaida lessons 1-8 of 17, 30 core word meanings, the first 10 of 30 frequent-word sets.
 - Pro (RevenueCat entitlement `pro`, already coded): lessons 9-17, all 94 core
   words, all 1,500 frequent word forms, and removes ads. Neutral wording, no
   "ad-free" claims (guard test exists).

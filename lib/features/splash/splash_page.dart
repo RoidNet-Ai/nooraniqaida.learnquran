@@ -57,18 +57,26 @@ class _SplashPageState extends ConsumerState<SplashPage> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  context.t('appName'),
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: AppColors.heroText,
-                    fontWeight: FontWeight.w800,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: Text(
+                    context.t('appName'),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: AppColors.heroText,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  context.t('appTagline'),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.heroSub,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: Text(
+                    context.t('appTagline'),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: AppColors.heroSub,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 36),

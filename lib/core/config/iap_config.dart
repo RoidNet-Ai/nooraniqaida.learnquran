@@ -23,6 +23,6 @@ class IAPConfig {
   // Free tier: what stays open without Pro.
   static const int freeLessons = 8; // Qaida lessons 1 to 8
   static const int freeVocab = 30; // core word meanings
-  static const int freeWordSets = 1; // of the frequent-word sets
+  static const int freeWordSets = 10; // of the frequent-word sets
   // The whole Quran reader is free (with ads), so no surah is locked.
 }

@@ -40,7 +40,7 @@ Hazır hissettiğinizde Kuran okuyucusunu açın. 114 sûrenin tamamı Osmani ya
 
 🆓 Ücretsiz ve Pro
 
-Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve bir sık kelime seti. Pro kalan dersleri açar ve geliştirmenin sürmesine destek olur. Aylık ya da yıllık abonelik (ikisi de Google Play hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
+Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve ilk 10 sık kelime seti (500 biçim). Pro kalan dersleri açar ve geliştirmenin sürmesine destek olur. Aylık ya da yıllık abonelik (ikisi de Google Play hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
 
 ℹ️ Bilmeniz Gerekenler
 

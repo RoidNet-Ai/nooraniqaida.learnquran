@@ -40,7 +40,7 @@ Saat merasa siap, buka pembaca Al-Quran. Semua 114 surah tersedia dalam rasm Uts
 
 🆓 Gratis dan Pro
 
-Gratis: pembaca Al-Quran lengkap, pelajaran 1 sampai 8, 30 kata inti pertama, dan satu set kata sering. Pro membuka pelajaran lainnya dan mendukung pengembangan berkelanjutan. Pilih langganan bulanan atau tahunan (keduanya diperpanjang otomatis sampai Anda membatalkan di pengaturan akun Google Play) atau pembelian sekali bayar seumur hidup.
+Gratis: pembaca Al-Quran lengkap, pelajaran 1 sampai 8, 30 kata inti pertama, dan 10 set pertama kata sering (500 bentuk). Pro membuka pelajaran lainnya dan mendukung pengembangan berkelanjutan. Pilih langganan bulanan atau tahunan (keduanya diperpanjang otomatis sampai Anda membatalkan di pengaturan akun Google Play) atau pembelian sekali bayar seumur hidup.
 
 ℹ️ Perlu Diketahui
 
