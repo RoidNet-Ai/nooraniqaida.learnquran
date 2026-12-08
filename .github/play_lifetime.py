@@ -1,11 +1,11 @@
 import sys,json
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
-pkg=sys.argv[1]; pid='nq.pro_lifetime'
+pkg=sys.argv[1]; pid=sys.argv[2]
 c=service_account.Credentials.from_service_account_file('play-sa.json',scopes=['https://www.googleapis.com/auth/androidpublisher'])
 s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
-usd={'currencyCode':'USD','units':'9','nanos':990000000}; eur={'currencyCode':'EUR','units':'9','nanos':990000000}
+usd={'currencyCode':'USD','units':sys.argv[3],'nanos':990000000}; eur={'currencyCode':'EUR','units':sys.argv[3],'nanos':990000000}
 l={'packageName':pkg,'productId':pid,'listings':[{'languageCode':'en-US','title':'Pro Lifetime','description':'Unlocks all content and removes all ads.'}],
  'purchaseOptions':[{'purchaseOptionId':'lifetime','buyOption':{'legacyCompatible':True},
   'regionalPricingAndAvailabilityConfigs':[{'regionCode':'US','price':usd,'availability':'AVAILABLE'}],

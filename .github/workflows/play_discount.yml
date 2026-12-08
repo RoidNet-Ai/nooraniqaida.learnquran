@@ -12,4 +12,4 @@ jobs:
           PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
         run: |
           printf '%s' "$PLAY_SA_JSON" > play-sa.json
-          python3 .github/play_lifetime.py com.roidnet.nooraniqaida.learnquran
+          python3 .github/play_lifetime.py com.roidnet.nooraniqaida.learnquran nq.pro_lifetime_discount 6
