@@ -24,7 +24,10 @@ final _router = GoRouter(
   routes: [
     GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
     GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
-    GoRoute(path: '/paywall', builder: (_, _) => const PaywallPage()),
+    GoRoute(
+      path: '/paywall',
+      builder: (_, s) => PaywallPage(welcome: s.extra == 'welcome'),
+    ),
     GoRoute(
       path: '/lesson/:n',
       builder: (_, s) => LessonPage(n: int.parse(s.pathParameters['n']!)),

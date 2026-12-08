@@ -23,9 +23,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     Icons.menu_book,
   ];
 
-  void _finish() {
+  Future<void> _finish() async {
     ref.read(appProvider.notifier).completeOnboarding();
-    context.go('/learn');
+    // Last step of onboarding is the paywall; after it, the app.
+    await context.push('/paywall');
+    if (mounted) context.go('/learn');
   }
 
   @override
