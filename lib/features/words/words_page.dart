@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/widgets.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/arabic.dart';
@@ -127,11 +128,8 @@ class CoreWordsPage extends ConsumerWidget {
               subtitle: Text(
                 context.t('timesInQuran', {'n': '${e.word.count}'}),
               ),
-              trailing: Text(
-                e.word.text,
-                textDirection: TextDirection.rtl,
-                style: AppText.arabic(28),
-              ),
+              leading: arabicLeading(context, e.word.text, 28),
+              trailing: arabicTrailing(context, e.word.text, 28),
             ),
           if (!pro)
             ListTile(

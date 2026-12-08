@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
-import '../../core/theme/app_theme.dart';
+import '../../core/widgets.dart';
 import '../../data/msa_data.dart';
 
 /// Arabic starter: everyday Modern Standard Arabic words, fully vowelled.
@@ -57,11 +57,8 @@ class MsaTopicPage extends StatelessWidget {
                   vertical: 8,
                 ),
                 title: Text(w.meaning(lang)),
-                trailing: Text(
-                  w.ar,
-                  textDirection: TextDirection.rtl,
-                  style: AppText.arabic(32),
-                ),
+                leading: arabicLeading(context, w.ar, 32),
+                trailing: arabicTrailing(context, w.ar, 32),
               ),
             ),
         ],

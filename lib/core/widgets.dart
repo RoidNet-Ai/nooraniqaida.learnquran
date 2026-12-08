@@ -221,3 +221,23 @@ class ReadTile extends StatelessWidget {
     );
   }
 }
+
+
+/// Arabic words in list rows always sit on the physical right edge, next to
+/// the start of the Arabic reading direction. In a left-to-right UI that is
+/// the trailing slot; in a right-to-left UI (Arabic, Urdu) it is the leading
+/// slot, otherwise the word is pushed to the far left of the screen.
+bool isRtlUi(BuildContext context) =>
+    Directionality.of(context) == TextDirection.rtl;
+
+Widget? arabicLeading(BuildContext context, String text, double size) =>
+    isRtlUi(context) ? _arabicSlot(text, size) : null;
+
+Widget? arabicTrailing(BuildContext context, String text, double size) =>
+    isRtlUi(context) ? null : _arabicSlot(text, size);
+
+Widget _arabicSlot(String text, double size) => Text(
+  text,
+  textDirection: TextDirection.rtl,
+  style: AppText.arabic(size),
+);
