@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../widgets/back_scope.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -35,7 +36,15 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final app = ref.watch(appProvider);
     final store = ref.read(appProvider.notifier);
     final last = _page == 2;
-    return Scaffold(
+    return BackScope(
+      message: context.t('pressBackAgain'),
+      onBack: () {
+        if (_page == 0) return false;
+        _controller.previousPage(
+            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+        return true;
+      },
+      child: Scaffold(
       body: SafeArea(
         child: Column(
           children: [
@@ -127,6 +136,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ],
         ),
       ),
+    ),
     );
   }
 }
