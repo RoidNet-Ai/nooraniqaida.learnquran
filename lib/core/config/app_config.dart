@@ -40,4 +40,20 @@ class AppConfig {
   static const String tanzilUrl = 'https://tanzil.net/';
   static const String audioCdnBase = 'https://verses.quran.com';
   static const String audioCreditUrl = 'https://quran.foundation/';
+
+  // Standard RoidNet settings/contact config (skills: roidnet-standards)
+  static String get iqraUrl =>
+      'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
+  static String get whatsappChannelUrl =>
+      'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
+  static const String whatsappNumber = '+963933025098';
+  static const String contactPhone = '+963 933 025 098';
+  static String getWhatsappUrl(String languageCode) {
+    final isArabic = languageCode == 'ar';
+    final appName = isArabic ? appNameAr : appNameEn;
+    final message = isArabic
+        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
+        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
+    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
+  }
 }
