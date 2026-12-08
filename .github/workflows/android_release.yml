@@ -48,7 +48,7 @@ jobs:
     timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-      # Public RevenueCat SDK keys (repo secrets). Empty means purchases stay off.
+      # Public RevenueCat SDK keys now come from revenuecat.dart_defines.json (checked against RevenueCat); secrets unused.
       RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
       RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
       APP_NAME: ${{ github.event.repository.name }}
@@ -127,13 +127,13 @@ jobs:
       # --- Build Bundle (AAB) ---
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
+        run: flutter build appbundle --release --no-pub --dart-define-from-file=revenuecat.dart_defines.json
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
+        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define-from-file=revenuecat.dart_defines.json
 
 
       # --- Create GitHub Release ---

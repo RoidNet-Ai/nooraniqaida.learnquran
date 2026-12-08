@@ -4,7 +4,7 @@ Apprenez à lire l'arabe et le Coran pas à pas.
 - Formes des lettres arabes et mots coraniques les plus fréquents
 - Lecteur de sourates avec audio verset par verset (diffusé depuis Quran Foundation, avec mention)
 - Texte du Coran : édition Hafs du Complexe du Roi Fahd
-- Interface en anglais, arabe, ourdou, indonésien, turc, bengali et français
+- Interface en anglais, arabe, ourdou, indonésien, turc, français, allemand et espagnol
 - Leçons et texte hors ligne ; l'audio est diffusé en ligne.
 
 Un outil d'apprentissage. L'audio de récitation appartient à son récitant et à Quran Foundation ; l'application mentionne les deux.
