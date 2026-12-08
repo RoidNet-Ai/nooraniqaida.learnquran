@@ -14,10 +14,10 @@ def sc(p,f):
     q={'currencyCode':cur,'units':str(u)}
     if n: q['nanos']=n
     return q
-r=s.get(B+'/subscriptions/'+pkg+'.pro_yearly'); print('YEARLY_READ',r.status_code,r.text[:200] if not r.ok else '')
+r=s.get(B+'/subscriptions/'+'nq.pro_yearly'); print('YEARLY_READ',r.status_code,r.text[:200] if not r.ok else '')
 if not r.ok: sys.exit(0)
 y=r.json()
-pid=pkg+'.pro_yrdisc'
+pid='nq.pro_yrdisc'
 bp=y['basePlans'][0]; bp['basePlanId']='yearly'; bp.pop('state',None)
 for rc in bp['regionalConfigs']: rc['price']=sc(rc['price'],ys)
 o=bp['otherRegionsConfig']; o['usdPrice']=sc(o['usdPrice'],ys); o['eurPrice']=sc(o['eurPrice'],ys)
