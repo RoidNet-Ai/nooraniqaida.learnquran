@@ -187,19 +187,22 @@ void main() {
     final _n = DateTime.now();
     final _todayN = DateTime.utc(_n.year, _n.month, _n.day).millisecondsSinceEpoch ~/ 86400000;
     await sp.setBool('onboarded', true);
-    await sp.setInt('xp', 1240);
-    await sp.setInt('streak', 9);
+    await sp.setInt('xp', 3480);
+    await sp.setInt('streak', 14);
     await sp.setInt('lastDay', _todayN);
     await sp.setString('lessonBest', jsonEncode({
-      'L1': 100, 'L2': 92, 'L3': 86, 'L4': 100, 'L5': 78, 'L6': 94,
+      'L1': 100, 'L2': 92, 'L3': 86, 'L4': 100, 'L5': 78, 'L6': 94, 'L7': 100, 'L8': 88,
+      'L9': 96, 'L10': 82, 'L11': 100, 'L12': 90,
     }));
     await sp.setString('srs', jsonEncode({
       'L3:2': [1, _todayN + 1], 'L5:1': [2, _todayN + 2], 'L6:4': [1, _todayN + 1],
+      'L9:3': [1, _todayN + 1], 'L11:2': [3, _todayN + 3],
     }));
     await sp.setString('ayahsRead', jsonEncode({
-      '1': [1, 2, 3, 4, 5, 6, 7], '2': [1, 2, 3, 4, 5], '3': [1, 2, 3],
+      '1': [1, 2, 3, 4, 5, 6, 7], '2': [1, 2, 3, 4, 5], '3': [1, 2, 3], '4': [1, 2, 3, 4],
+      '5': [1, 2], '6': [1, 2, 3], '7': [1, 2, 3, 4, 5],
     }));
-    await sp.setString('setsDone', jsonEncode({'letters': 4, 'words': 2}));
+    await sp.setString('setsDone', jsonEncode({}));
     await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
 
