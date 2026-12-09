@@ -34,16 +34,18 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     // navigation result can strand the user here. Awaiting it was the dead
     // end: closing the paywall replaces its own route with the welcome offer,
     // which orphans the route whose future was being awaited.
-    context.go('/learn');
+    // The router is captured before leaving: go() disposes this page, and the
+    // paywall still has to open on top of the app when the store answers.
+    final router = GoRouter.of(context);
+    router.go('/learn');
     Offerings? plans;
     try {
       plans = await PurchaseService.offerings();
     } catch (e) {
       debugPrint('onboarding offerings: $e');
     }
-    if (!mounted) return;
     if (plans != null && plans.current != null) {
-      context.push('/paywall');
+      router.push('/paywall');
     }
   }
 
