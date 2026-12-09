@@ -64,14 +64,22 @@ class _BannerAdBoxState extends State<BannerAdBox> {
     super.dispose();
   }
 
+  /// Height held for the banner before it loads, so the page above it does not
+  /// jump when the ad arrives. Pro users get nothing at all.
+  static const double _reservedHeight = 56;
+
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (!_loaded || ad == null) return const SizedBox.shrink();
     return ValueListenableBuilder<ProState>(
       valueListenable: PurchaseService.state,
-      builder: (context, s, _) =>
-          s.noAds ? const SizedBox.shrink() : _banner(ad),
+      builder: (context, s, _) {
+        if (s.noAds) return const SizedBox.shrink();
+        if (!_loaded || ad == null) {
+          return const SizedBox(height: _reservedHeight);
+        }
+        return _banner(ad);
+      },
     );
   }
 
