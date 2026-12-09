@@ -32,9 +32,15 @@ final _router = GoRouter(
       path: '/lesson/:n',
       builder: (_, s) => LessonPage(n: int.parse(s.pathParameters['n']!)),
     ),
+    // The quiz needs the QuizArgs it was pushed with. A route can be
+    // re-resolved without them - a restore after the app was killed, a deep
+    // link, a shell rebuild - and a null assertion there throws while the page
+    // builds, which is the grey screen. Show the lesson list instead.
     GoRoute(
       path: '/quiz',
-      builder: (_, s) => QuizPage(args: s.extra! as QuizArgs),
+      builder: (_, s) => s.extra is QuizArgs
+          ? QuizPage(args: s.extra! as QuizArgs)
+          : const LearnPage(),
     ),
     GoRoute(path: '/words/core', builder: (_, _) => const CoreWordsPage()),
     GoRoute(path: '/words/msa', builder: (_, _) => const MsaPage()),
