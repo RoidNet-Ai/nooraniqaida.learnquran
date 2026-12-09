@@ -75,6 +75,9 @@ class _BannerAdBoxState extends State<BannerAdBox> {
       valueListenable: PurchaseService.state,
       builder: (context, s, _) {
         if (s.noAds) return const SizedBox.shrink();
+        // No unit id in this build (release is ads-free by design): take no
+        // space at all rather than leaving a blank strip.
+        if (!AdConfig.enabled) return const SizedBox.shrink();
         if (!_loaded || ad == null) {
           return const SizedBox(height: _reservedHeight);
         }
