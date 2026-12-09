@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:in_app_review/in_app_review.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
@@ -233,6 +234,9 @@ class _VersionTileState extends State<_VersionTile> {
   int _taps = 0;
 
   void _tap() {
+    // Debug only: the inspector needs an initialised SDK, and release builds here
+    // run with ads off, so the SDK is never initialised and this call would throw.
+    if (!kDebugMode) return;
     if (++_taps >= 7) {
       _taps = 0;
       MobileAds.instance.openAdInspector((_) {});
