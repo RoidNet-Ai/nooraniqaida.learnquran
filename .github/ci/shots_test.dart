@@ -183,7 +183,23 @@ void main() {
     }
 
     final sp = await SharedPreferences.getInstance();
+    // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
+    final _n = DateTime.now();
+    final _todayN = DateTime.utc(_n.year, _n.month, _n.day).millisecondsSinceEpoch ~/ 86400000;
     await sp.setBool('onboarded', true);
+    await sp.setInt('xp', 1240);
+    await sp.setInt('streak', 9);
+    await sp.setInt('lastDay', _todayN);
+    await sp.setString('lessonBest', jsonEncode({
+      'L1': 100, 'L2': 92, 'L3': 86, 'L4': 100, 'L5': 78, 'L6': 94,
+    }));
+    await sp.setString('srs', jsonEncode({
+      'L3:2': [1, _todayN + 1], 'L5:1': [2, _todayN + 2], 'L6:4': [1, _todayN + 1],
+    }));
+    await sp.setString('ayahsRead', jsonEncode({
+      '1': [1, 2, 3, 4, 5, 6, 7], '2': [1, 2, 3, 4, 5], '3': [1, 2, 3],
+    }));
+    await sp.setString('setsDone', jsonEncode({'letters': 4, 'words': 2}));
     await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
 
