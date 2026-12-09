@@ -7,10 +7,14 @@ import 'package:flutter/foundation.dart';
 /// builds use Google's public test units.
 class AdConfig {
   // Real ids go here (also in AndroidManifest.xml and Info.plist).
-  static const String _bannerAndroid = '';
-  static const String _interstitialAndroid = '';
-  static const String _bannerIos = '';
-  static const String _interstitialIos = '';
+  static const String _bannerAndroid =
+      'ca-app-pub-1953373847953177/5278249850';
+  static const String _interstitialAndroid =
+      'ca-app-pub-1953373847953177/8970082857';
+  static const String _bannerIos =
+      'ca-app-pub-1953373847953177/2404674502';
+  static const String _interstitialIos =
+      'ca-app-pub-1953373847953177/9968624708';
 
   // Google public test units.
   static const String _testBannerAndroid =
