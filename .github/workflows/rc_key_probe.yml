@@ -1,0 +1,19 @@
+name: RC key probe (one-shot)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print distinguishing chars only
+        env:
+          A: ${{ secrets.RC_ANDROID_KEY }}
+          I: ${{ secrets.RC_IOS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          out={}
+          for name in ('A','I'):
+              v=os.environ.get(name,'')
+              out[name]={'len':len(v),'prefix':v[:5],'chars6_10':v[5:10]}
+          print(json.dumps(out))
+          PY
