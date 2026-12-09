@@ -13,10 +13,14 @@ import '../../core/theme/app_theme.dart';
 /// One-time "Pro" purchase screen. Prices come from RevenueCat; nothing is
 /// shown as buyable until an offering with a package exists.
 class PaywallPage extends StatefulWidget {
-  const PaywallPage({super.key, this.welcome = false});
+  const PaywallPage({super.key, this.welcome = false, this.previewOfferings});
 
   /// True when showing the one-time welcome offer (offerings['welcome']).
   final bool welcome;
+
+  /// Test/review hook: render these offerings instead of loading from
+  /// RevenueCat. Null in production.
+  final Offerings? previewOfferings;
 
   @override
   State<PaywallPage> createState() => _PaywallPageState();
@@ -37,7 +41,7 @@ class _PaywallPageState extends State<PaywallPage> {
   Offerings? _offerings;
 
   Future<void> _load() async {
-    final o = await PurchaseService.offerings();
+    final o = widget.previewOfferings ?? await PurchaseService.offerings();
     _offerings = o;
     final pk = (widget.welcome ? o?.all['welcome'] : o?.current)
             ?.availablePackages ??
