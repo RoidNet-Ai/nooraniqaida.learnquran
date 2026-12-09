@@ -64,10 +64,6 @@ class _BannerAdBoxState extends State<BannerAdBox> {
     super.dispose();
   }
 
-  /// Height held for the banner before it loads, so the page above it does not
-  /// jump when the ad arrives. Pro users get nothing at all.
-  static const double _reservedHeight = 56;
-
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
@@ -78,9 +74,9 @@ class _BannerAdBoxState extends State<BannerAdBox> {
         // No unit id in this build (release is ads-free by design): take no
         // space at all rather than leaving a blank strip.
         if (!AdConfig.enabled) return const SizedBox.shrink();
-        if (!_loaded || ad == null) {
-          return const SizedBox(height: _reservedHeight);
-        }
+        // No ad, no space. A reserved strip with nothing in it is worse than the
+        // small jump the banner causes when it arrives.
+        if (!_loaded || ad == null) return const SizedBox.shrink();
         return _banner(ad);
       },
     );

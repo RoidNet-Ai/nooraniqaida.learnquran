@@ -1,0 +1,16 @@
+{
+  "not_applicable": [
+    {
+      "rule": "G9",
+      "why": "release builds ship with ads off: AdConfig.enabled is false in release until real unit ids exist, so MobileAds never initialises and the test app id in the manifest is never read. The rule applies again the day a real id is added."
+    },
+    {
+      "rule": "G2",
+      "why": "no rewarded format exists in this app and none is planned while release ships ads off; the paywall is the only unlock."
+    },
+    {
+      "rule": "G6",
+      "why": "ads are off in release builds, so there is no app-open or interstitial to preload or cap."
+    }
+  ]
+}
