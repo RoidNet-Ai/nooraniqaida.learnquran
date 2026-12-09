@@ -61,10 +61,28 @@ class PurchaseService {
     state.value = ProState(pro: pro);
   }
 
-  static Future<Offerings?> offerings() async {
+  /// Test hook: replaces the store call, including for the timeout test.
+  @visibleForTesting
+  static Future<Offerings?> Function()? offeringsOverride;
+
+  /// Never waits on the store forever: a stalled RevenueCat call returns null
+  /// after [timeout], so whatever screen asked can carry on instead of sitting
+  /// on a spinner or a disabled button.
+  static Future<Offerings?> offerings({
+    Duration timeout = const Duration(seconds: 5),
+  }) async {
+    final override = offeringsOverride;
+    if (override != null) {
+      try {
+        return await override().timeout(timeout);
+      } catch (e) {
+        debugPrint('Offerings (override): $e');
+        return null;
+      }
+    }
     if (!available) return null;
     try {
-      return await Purchases.getOfferings();
+      return await Purchases.getOfferings().timeout(timeout);
     } catch (e) {
       debugPrint('Offerings: $e');
       return null;

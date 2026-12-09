@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../widgets/back_scope.dart';
@@ -26,9 +28,23 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   Future<void> _finish() async {
     ref.read(appProvider.notifier).completeOnboarding();
-    // Last step of onboarding is the paywall; after it, the app.
-    await context.push('/paywall');
-    if (mounted) context.go('/learn');
+    if (!mounted) return;
+    // Leave onboarding for good BEFORE anything else happens. The paywall is
+    // pushed on top of the app and its result is never awaited, so no
+    // navigation result can strand the user here. Awaiting it was the dead
+    // end: closing the paywall replaces its own route with the welcome offer,
+    // which orphans the route whose future was being awaited.
+    context.go('/learn');
+    Offerings? plans;
+    try {
+      plans = await PurchaseService.offerings();
+    } catch (e) {
+      debugPrint('onboarding offerings: $e');
+    }
+    if (!mounted) return;
+    if (plans != null && plans.current != null) {
+      context.push('/paywall');
+    }
   }
 
   @override

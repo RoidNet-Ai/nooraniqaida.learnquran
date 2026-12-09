@@ -80,19 +80,24 @@ class _PaywallPageState extends State<PaywallPage> {
   /// Closing opens the one-time welcome offer once, only when the store
   /// actually has a welcome offering with packages.
   Future<void> _close() async {
-    if (!widget.welcome && !PurchaseService.state.value.pro) {
-      final prefs = await SharedPreferences.getInstance();
-      final already = prefs.getBool('pw_welcome_shown') ?? false;
-      if (!already) {
-        final w = _offerings?.all['welcome'];
-        if (w != null && w.availablePackages.isNotEmpty) {
-          await prefs.setBool('pw_welcome_shown', true);
-          if (!mounted) return;
-          context.pushReplacement('/paywall', extra: 'welcome');
-          return;
+    try {
+      if (!widget.welcome && !PurchaseService.state.value.pro) {
+        final prefs = await SharedPreferences.getInstance();
+        final already = prefs.getBool('pw_welcome_shown') ?? false;
+        if (!already) {
+          final w = _offerings?.all['welcome'];
+          if (w != null && w.availablePackages.isNotEmpty) {
+            await prefs.setBool('pw_welcome_shown', true);
+            if (!mounted) return;
+            context.pushReplacement('/paywall', extra: 'welcome');
+            return;
+          }
         }
       }
+    } catch (e) {
+      debugPrint('paywall close: $e');
     }
+    // The close button must always work, whatever the offer logic did.
     if (mounted) context.pop();
   }
 
