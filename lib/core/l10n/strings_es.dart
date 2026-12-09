@@ -126,6 +126,7 @@ const Map<String, String> esStrings = {
   'restoreDone': 'Compras restauradas',
   'restoreNone': 'No se encontró ninguna compra anterior',
   'storeUnavailable': 'Las compras no están disponibles ahora. Inténtalo más tarde.',
+  'pwRetry': 'Reintentar',
   'purchaseFailed': 'La compra no se completó',
   'purchaseDone': 'Gracias. Pro está activo.',
   'later': 'Ahora no',

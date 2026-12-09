@@ -126,6 +126,7 @@ const Map<String, String> idStrings = {
   'restoreDone': 'Pembelian dipulihkan',
   'restoreNone': 'Tidak ada pembelian sebelumnya',
   'storeUnavailable': 'Pembelian belum tersedia. Coba lagi nanti.',
+  'pwRetry': 'Coba lagi',
   'purchaseFailed': 'Pembelian tidak selesai',
   'purchaseDone': 'Terima kasih. Pro aktif.',
   'later': 'Nanti saja',

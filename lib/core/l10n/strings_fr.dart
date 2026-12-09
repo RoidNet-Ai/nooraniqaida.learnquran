@@ -126,6 +126,7 @@ const Map<String, String> frStrings = {
   'restoreDone': 'Achats restaurés',
   'restoreNone': 'Aucun achat antérieur trouvé',
   'storeUnavailable': 'Les achats ne sont pas disponibles pour le moment. Réessayez plus tard.',
+  'pwRetry': 'Réessayer',
   'purchaseFailed': 'L\'achat n\'a pas abouti',
   'purchaseDone': 'Merci. Pro est activé.',
   'later': 'Plus tard',

@@ -198,7 +198,23 @@ class _PaywallPageState extends State<PaywallPage> {
             else if (_loading)
               const Center(child: CircularProgressIndicator())
             else if (_package == null)
-              Text(context.t('storeUnavailable'), textAlign: TextAlign.center)
+              Column(
+                children: [
+                  Text(
+                    context.t('storeUnavailable'),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 4),
+                  TextButton.icon(
+                    onPressed: () {
+                      setState(() => _loading = true);
+                      _load();
+                    },
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: Text(context.t('pwRetry')),
+                  ),
+                ],
+              )
             else ...[
               for (final p in _packages)
                 Card(

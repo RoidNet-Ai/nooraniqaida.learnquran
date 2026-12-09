@@ -126,6 +126,7 @@ const Map<String, String> deStrings = {
   'restoreDone': 'Käufe wiederhergestellt',
   'restoreNone': 'Kein früherer Kauf gefunden',
   'storeUnavailable': 'Käufe sind gerade nicht verfügbar. Versuche es später erneut.',
+  'pwRetry': 'Erneut versuchen',
   'purchaseFailed': 'Der Kauf wurde nicht abgeschlossen',
   'purchaseDone': 'Danke. Pro ist aktiv.',
   'later': 'Später',

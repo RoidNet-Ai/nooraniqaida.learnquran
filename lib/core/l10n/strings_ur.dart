@@ -126,6 +126,7 @@ const Map<String, String> urStrings = {
   'restoreDone': 'خریداریاں بحال ہو گئیں',
   'restoreNone': 'کوئی پرانی خریداری نہیں ملی',
   'storeUnavailable': 'خریداری ابھی دستیاب نہیں۔ بعد میں کوشش کریں۔',
+  'pwRetry': 'دوبارہ کوشش کریں',
   'purchaseFailed': 'خریداری مکمل نہیں ہوئی',
   'purchaseDone': 'شکریہ۔ پرو فعال ہو گیا۔',
   'later': 'ابھی نہیں',

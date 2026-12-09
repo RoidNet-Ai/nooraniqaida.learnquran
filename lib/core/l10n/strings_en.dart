@@ -136,6 +136,7 @@ const Map<String, String> enStrings = {
   'restoreDone': 'Purchases restored',
   'restoreNone': 'No earlier purchase found',
   'storeUnavailable': 'Purchases are not available right now. Try again later.',
+  'pwRetry': 'Try again',
   'purchaseFailed': 'The purchase did not complete',
   'purchaseDone': 'Thank you. Pro is active.',
   'later': 'Not now',

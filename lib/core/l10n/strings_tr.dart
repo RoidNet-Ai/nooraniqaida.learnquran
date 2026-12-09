@@ -126,6 +126,7 @@ const Map<String, String> trStrings = {
   'restoreDone': 'Satın alımlar geri yüklendi',
   'restoreNone': 'Önceki satın alma bulunamadı',
   'storeUnavailable': 'Satın alma şu an kullanılamıyor. Daha sonra deneyin.',
+  'pwRetry': 'Tekrar dene',
   'purchaseFailed': 'Satın alma tamamlanmadı',
   'purchaseDone': 'Teşekkürler. Pro etkin.',
   'later': 'Şimdi değil',

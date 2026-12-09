@@ -126,6 +126,7 @@ const Map<String, String> bnStrings = {
   'restoreDone': 'ক্রয় পুনরুদ্ধার হয়েছে',
   'restoreNone': 'আগের কোনো ক্রয় পাওয়া যায়নি',
   'storeUnavailable': 'এই মুহূর্তে ক্রয় করা যাচ্ছে না। পরে আবার চেষ্টা করুন।',
+  'pwRetry': 'আবার চেষ্টা করুন',
   'purchaseFailed': 'ক্রয় সম্পন্ন হয়নি',
   'purchaseDone': 'ধন্যবাদ। Pro চালু হয়েছে।',
   'later': 'এখন নয়',

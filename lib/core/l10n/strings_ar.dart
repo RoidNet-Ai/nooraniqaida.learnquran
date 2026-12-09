@@ -135,6 +135,7 @@ const Map<String, String> arStrings = {
   'restoreDone': 'تمت استعادة المشتريات',
   'restoreNone': 'لا توجد مشتريات سابقة',
   'storeUnavailable': 'الشراء غير متاح الآن. حاول لاحقًا.',
+  'pwRetry': 'حاول مرة أخرى',
   'purchaseFailed': 'لم تكتمل عملية الشراء',
   'purchaseDone': 'شكرًا لك. تم تفعيل برو.',
   'later': 'لاحقًا',
