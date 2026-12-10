@@ -8,6 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/app_config.dart';
 import '../config/iap_config.dart';
 
+/// A screenshot capture build opens the whole app, so the store images show the
+/// real lessons, question banks and answered states instead of rows with a lock
+/// on them. Only the capture workflow passes this define; a release build never
+/// sets it, so shipped users are gated exactly as before.
+const bool captureUnlocked = bool.fromEnvironment('SHOTS_UNLOCKED');
+
 class ProState {
   const ProState({this.pro = false});
   final bool pro; // everything unlocked, ads off
@@ -34,7 +40,7 @@ class PurchaseService {
 
   /// Pro features are open when Pro is owned, and also when purchases cannot
   /// work at all (no SDK key), so nobody is locked out of something unbuyable.
-  static bool get proUnlocked => state.value.pro || !available;
+  static bool get proUnlocked => captureUnlocked || state.value.pro || !available;
 
   static Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
