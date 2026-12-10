@@ -92,7 +92,11 @@ class _MushafViewState extends ConsumerState<MushafView> {
                     child: Text(
                       item.text,
                       textDirection: TextDirection.rtl,
-                      textAlign: TextAlign.justify,
+                      // Ragged, as a book page: each line ends where its words
+                      // end. Justifying would stretch the gaps between words,
+                      // and wide gaps in Quran text read as a mistake. Never
+                      // stretch with kashida to fake a flush line either.
+                      textAlign: TextAlign.start,
                       style: AppText.quran(21 * app.arabicScale),
                     ),
                   ),
