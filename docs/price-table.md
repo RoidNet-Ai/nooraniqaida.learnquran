@@ -8,8 +8,9 @@ what each country is charged, so nobody has to guess later.
 
 ## Method
 
-- Base prices in USD: weekly $1.99, monthly $4.99, yearly $34.99, yearly discount $23.33,
-  lifetime $69.99, lifetime discount $46.66, ad removal $4.99.
+- Base prices in USD, for the four products this app sells: yearly $34.99, yearly discount
+  $23.33, lifetime $69.99, lifetime discount $46.66. This app has no weekly and no monthly
+  plan (decision 6 Dec: finite content), so none is listed above or priced.
 - Local price = base x the daily USD rate, snapped to a local price point (n.99 in cent
   currencies, whole units in JPY, KRW, VND, IDR and similar).
 - Rates: USD mid-market, 2026-12-10 00:02 UTC, open.er-api.com.
