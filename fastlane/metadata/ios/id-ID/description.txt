@@ -6,5 +6,6 @@ Belajar membaca bahasa Arab dan Al-Quran langkah demi langkah.
 - Teks Al-Quran: edisi Hafs Kompleks Raja Fahd
 - Antarmuka Inggris, Arab, Turki dan Indonesia
 - Pelajaran dan teks bekerja offline; audio streaming saat online.
+- Antarmuka Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol dan Bengali
 
 Alat bantu belajar. Audio bacaan milik qari dan Quran Foundation; aplikasi mencantumkan keduanya.

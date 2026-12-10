@@ -12,6 +12,6 @@ jobs:
           PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
         run: |
           # Internal draft scope: only en-US, ar, tr-TR (other locales are unreviewed religious translations)
-          cd fastlane/metadata/android && for d in *; do case $d in en-US|ar|tr-TR|bn) ;; *) rm -rf "$d";; esac; done && cd -
+          cd fastlane/metadata/android && for d in *; do case $d in en-US|ar|tr-TR|bn|fr|id|ur) ;; *) rm -rf "$d";; esac; done && cd -
           printf '%s' "$PLAY_SA_JSON" > play-sa.json
           python3 .github/play_listings.py com.roidnet.nooraniqaida.learnquran

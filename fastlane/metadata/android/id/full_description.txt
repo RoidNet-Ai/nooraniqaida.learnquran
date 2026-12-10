@@ -4,7 +4,7 @@ Belajar membaca bahasa Arab dan Al-Quran langkah demi langkah.
 - Bentuk huruf Arab dan kata-kata Al-Quran yang paling sering muncul
 - Pembaca surah dengan audio per ayat (streaming dari Quran Foundation, dengan kredit)
 - Teks Al-Quran: edisi Hafs Kompleks Raja Fahd
-- Antarmuka Inggris, Arab, Urdu, Indonesia, Turki, Prancis, Jerman dan Spanyol
+- Antarmuka Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol dan Bengali
 - Pelajaran dan teks bekerja offline; audio streaming saat online.
 
 Alat bantu belajar. Audio bacaan milik qari dan Quran Foundation; aplikasi mencantumkan keduanya.
