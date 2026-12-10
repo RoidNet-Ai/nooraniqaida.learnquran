@@ -1,6 +1,20 @@
 name: CI (analyze, test, debug-signed build)
 
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'fastlane/**'
+      - 'docs/**'
+      - '**.md'
+      - '.github/ISSUE_TEMPLATE/**'
+  pull_request:
+    paths-ignore:
+      - 'fastlane/**'
+      - 'docs/**'
+      - '**.md'
+      - '.github/ISSUE_TEMPLATE/**'
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
