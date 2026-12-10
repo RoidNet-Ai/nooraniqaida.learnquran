@@ -264,8 +264,11 @@ class _PaywallPageState extends State<PaywallPage> {
               ),
             ],
             const SizedBox(height: 8),
-            // A lifetime buyer must never be told the purchase renews.
-            if (_package?.packageType != PackageType.lifetime)
+            // Renewal terms only belong on a subscription offer. With no
+            // package at all (store unavailable, retry screen) there is
+            // nothing to renew, so show only the retry.
+            if (_package != null &&
+                _package!.packageType != PackageType.lifetime)
               Text(
                 context.t('renewTerms'),
                 textAlign: TextAlign.center,
