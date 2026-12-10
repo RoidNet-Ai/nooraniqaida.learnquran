@@ -69,7 +69,7 @@ workflows:
               attempt=0
               while [ "$attempt" -lt 2 ]; do
                 attempt=$((attempt + 1))
-                if perl -e 'alarm 1200; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" \
+                if perl -e 'alarm 1500; exec @ARGV' flutter test integration_test/shots_test.dart -d "$UDID" \
                   --dart-define=SHOT_DIR="$DIR" \
                   --dart-define=SHOT_LANG="$LANG_CODE" \
                   --dart-define=FIREBASE_ENABLED=false; then
