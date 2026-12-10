@@ -189,7 +189,7 @@ const Map<String, String> enStrings = {
   'visitWebsite': 'Visit our website',
   'msaTitle': 'Arabic starter',
   'msaSub': 'Everyday words in Modern Standard Arabic, fully vowelled',
-  'msaNote': 'Draft word list. A native speaker should review it.',
+  'msaNote': 'Draft word list.',
   'msaGreetings': 'Greetings and phrases',
   'msaPronouns': 'Pronouns',
   'msaNumbers': 'Numbers 1 to 10',
