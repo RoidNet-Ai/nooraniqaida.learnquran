@@ -8,3 +8,5 @@ Arapça ve Kuran okumayı adım adım öğrenin.
 - Dersler ve metinler çevrimdışı; ses çevrimiçi akışla.
 
 Bir öğrenme aracıdır. Tilavet okuyucusuna ve Quran Foundation'a aittir; uygulama ikisini de anar.
+
+Uygulama dilleri: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca ve Bengalce.
