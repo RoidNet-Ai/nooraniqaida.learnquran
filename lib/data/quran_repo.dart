@@ -20,15 +20,23 @@ class VocabEntry {
   String meaning(String lang) => gloss[lang] ?? gloss['en'] ?? '';
 }
 
-/// Quran text from the verbatim Tanzil file (assets/data/quran_uthmani.txt,
-/// CC BY 3.0, unmodified, copyright notice kept in the file), the frequency
-/// list counted from that text, and the curated word meanings.
+/// Quran text for the reader from the approved source file itself:
+/// assets/data/quran_ws_hafs.json, the byte-identical copy of quran.ws Quran
+/// Text `data/mushaf/hafs.json` (CC BY 4.0; the text is the King Fahd
+/// Glorious Quran Printing Complex Hafs 3.0, Madinah Mushaf). It is read as
+/// the file ships: words, and the 4,517 waqf/hizb/sajdah signs re-attached
+/// from the `marks` layer exactly as the file's own reattachment note
+/// prescribes. If that file is missing or unusable the reader falls back to
+/// assets/data/quran_kfgqpc.txt (the same text, extracted from the Complex's
+/// document) and then to the Tanzil text, which is also the source of the
+/// frequency list and the word meanings.
 class QuranRepo {
   QuranRepo._();
   static final QuranRepo instance = QuranRepo._();
 
   late final Map<int, List<String>> _ayahs;
   Map<int, List<String>>? _complex;
+  Map<int, List<String>>? _approved;
   late final List<QuranWord> frequent;
   late final int totalTokens;
   late final int coveredTokens;
@@ -59,6 +67,75 @@ class QuranRepo {
     return map;
   }
 
+  /// Parse the quran.ws mushaf file into per-surah ayah strings.
+  ///
+  /// The file keeps the signs out of the words: `words` is a flat list of
+  /// 77,432 word strings and `marks` lists [word position, mark type] pairs.
+  /// Its `layers.text.reattach` note says how to print what the release
+  /// prints: a mark whose side is "after" is appended to its word with no
+  /// space, and a mark whose side is "before" (۞) is written before the word,
+  /// separated by a space. Anything unexpected returns null so the reader
+  /// falls back instead of showing a partial text.
+  static Map<int, List<String>>? _parseMushaf(String raw) {
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map<String, dynamic>) return null;
+    final words = decoded['words'];
+    final starts = decoded['ayah_starts'];
+    final types = decoded['mark_types'];
+    final surahs = decoded['surahs'];
+    final rawMarks = decoded['marks'];
+    if (words is! List || starts is! List || types is! List) return null;
+    if (surahs is! List || rawMarks is! List) return null;
+    if (starts.length != 6236 || surahs.length != surahMeta.length) return null;
+
+    final w = words.cast<String>();
+    final st = starts.cast<int>();
+    final before = <int, String>{};
+    final after = <int, String>{};
+    for (final m in rawMarks.cast<List>()) {
+      final t = types[m[1] as int];
+      if (t is! Map) return null;
+      final sign = t['sign'] as String;
+      final pos = m[0] as int;
+      if (t['side'] == 'before') {
+        final prev = before[pos];
+        before[pos] = prev == null ? sign : '$prev $sign';
+      } else {
+        after[pos] = '${after[pos] ?? ''}$sign';
+      }
+    }
+
+    String render(int ayah) {
+      final w0 = st[ayah];
+      final w1 = ayah + 1 < 6236 ? st[ayah + 1] : w.length;
+      final b = StringBuffer();
+      for (var i = w0; i < w1; i++) {
+        if (i > w0) b.write(' ');
+        final pre = before[i];
+        if (pre != null) {
+          b.write(pre);
+          b.write(' ');
+        }
+        b.write(w[i]);
+        final post = after[i];
+        if (post != null) b.write(post);
+      }
+      return b.toString();
+    }
+
+    final out = <int, List<String>>{};
+    var ayah = 0;
+    for (var s = 0; s < surahs.length; s++) {
+      final meta = surahs[s];
+      if (meta is! Map) return null;
+      final n = meta['ayah_count'] as int;
+      if (n != surahMeta[s].ayahCount) return null;
+      out[s + 1] = [for (var k = 0; k < n; k++) render(ayah++)];
+    }
+    if (ayah != 6236) return null;
+    return out;
+  }
+
   static int globalAyah(int surah, int ayah) => _offset[surah - 1] + ayah;
 
   Future<void> load([AssetBundle? bundle]) async {
@@ -67,6 +144,11 @@ class QuranRepo {
     final raw = await b.loadString('assets/data/quran_uthmani.txt');
     final map = _parse(raw);
     _ayahs = map;
+    try {
+      _approved = _parseMushaf(await b.loadString('assets/data/quran_ws_hafs.json'));
+    } catch (_) {
+      _approved = null; // fall back to the extracted King Fahd Complex text
+    }
     try {
       _complex = _parse(await b.loadString('assets/data/quran_kfgqpc.txt'));
       if (_complex!.length != 114 ||
@@ -119,13 +201,24 @@ class QuranRepo {
     return text;
   }
 
-  /// True when the King Fahd Complex text loaded and passed the size check.
-  bool get usesComplexText => _complex != null;
+  /// True when the reader text is the approved quran.ws file itself.
+  bool get usesApprovedSource => _approved != null;
 
-  /// Ayah text for the reader: the King Fahd Complex Hafs 3.0 text, unchanged
-  /// (render with [AppText.quran]); the Tanzil text if that file is unusable.
-  /// Like [ayah], it drops the bismillah prefixed to ayah 1.
+  /// True when the reader has a King Fahd Complex text (approved source or
+  /// the copy extracted from the Complex's document).
+  bool get usesComplexText => _approved != null || _complex != null;
+
+  /// Ayah text for the reader: the approved quran.ws hafs.json text, unchanged
+  /// (render with [AppText.quran]); the extracted King Fahd Complex text if
+  /// that file is unusable, then the Tanzil text. Like [ayah], it drops the
+  /// bismillah prefixed to ayah 1.
   String ayahDisplay(int surah, int number) {
+    // The approved file carries no surah-opening bismillah: ayah 1 of every
+    // surah but Fatihah starts with the surah's own first word, and the
+    // basmalah appears only as 1:1 and inside 27:30. So its text is returned
+    // exactly as it ships.
+    final approved = _approved;
+    if (approved != null) return approved[surah]![number - 1];
     final c = _complex;
     if (c == null) return ayah(surah, number);
     final text = c[surah]![number - 1];
@@ -135,8 +228,10 @@ class QuranRepo {
     return text;
   }
 
-  String get bismillahDisplay =>
-      _complex != null ? _complex![1]![0] : bismillah;
+  String get bismillahDisplay {
+    final c = _approved ?? _complex;
+    return c == null ? bismillah : c[1]![0];
+  }
 
   String get bismillah => _ayahs[1]![0];
 

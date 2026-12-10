@@ -118,6 +118,63 @@ void quranVerificationRecord() {
     expect(rec['ayahs_compared'], 6236);
   });
 
+  group('Approved source: quran.ws hafs.json', () {
+    // quran.ws Quran Text, data/mushaf/hafs.json at commit c3b1983
+    // (2026-12-07). The publisher's own data/manifest.json lists this sha256
+    // for that path, and the user signed off this hash on 6 Dec 2026.
+    const approvedSha =
+        'ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419';
+    final approved = File('assets/data/quran_ws_hafs.json');
+    final kf = File('assets/data/quran_kfgqpc.txt');
+
+    test('shipped file is byte-identical to the approved quran.ws file', () {
+      expect(sha256.convert(approved.readAsBytesSync()).toString(), approvedSha);
+      final rec = jsonDecode(File('docs/quran_verification.json').readAsStringSync())
+          as Map<String, dynamic>;
+      expect((rec['quran_ws'] as Map)['hafs_json_sha256'], approvedSha);
+      expect((rec['quran_ws'] as Map)['shipped_file'],
+          'assets/data/quran_ws_hafs.json');
+    });
+
+    test('the reader shows that file, character for character', () async {
+      await QuranRepo.instance.load();
+      final r = QuranRepo.instance;
+      expect(r.usesApprovedSource, true);
+      final byKey = <String, String>{};
+      for (final l in kf.readAsLinesSync()) {
+        if (l.startsWith('#') || l.isEmpty) continue;
+        final p = l.split('|');
+        byKey['${p[0]}:${p[1]}'] = p[2];
+      }
+      for (final s in surahMeta) {
+        for (var a = 1; a <= s.ayahCount; a++) {
+          // The extracted text carries the surah-opening bismillah on ayah 1;
+          // the approved file does not, so that prefix is the only difference.
+          var want = byKey['${s.number}:$a']!;
+          if (a == 1 && s.number != 1 && s.number != 9) {
+            want = want.split(' ').skip(4).join(' ');
+          }
+          expect(r.ayahDisplay(s.number, a), want,
+              reason: '${s.number}:$a differs from the approved source');
+        }
+      }
+    });
+
+    test('the file keeps its signs: hizb, waqf and sajdah', () async {
+      await QuranRepo.instance.load();
+      final r = QuranRepo.instance;
+      // Rub el hizb, written before the word and separated by a space.
+      expect(r.ayahDisplay(2, 26).startsWith('\u06DE \u0625'), true);
+      // Waqf signs sit inside the words.
+      expect(r.ayahDisplay(2, 2), contains('\u06DB'));
+      // Sajdah sign at the end of the ayah.
+      expect(r.ayahDisplay(7, 206).endsWith('\u06E9'), true);
+      // Fatihah's first ayah is the bismillah, four words.
+      expect(r.ayahDisplay(1, 1), r.bismillahDisplay);
+      expect(r.bismillahDisplay.split(' ').length, 4);
+    });
+  });
+
   group('King Fahd Complex text', () {
     // Pinned after tool/kfgqpc.py verify matched it to the source document.
     final kf = File('assets/data/quran_kfgqpc.txt');

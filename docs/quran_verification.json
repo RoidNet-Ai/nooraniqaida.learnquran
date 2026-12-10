@@ -217,6 +217,16 @@
     "license": "CC BY 4.0, attribution waived for use inside a product; text under the King Fahd Complex published usage rights (free digital copy of Mus'haf al-Madinah for use in software)",
     "words_compared": 77432,
     "mismatched_word_positions": 0,
-    "note": "App asset quran_kfgqpc.txt is word-for-word identical to quran.ws hafs.json (marks stripped; quran.ws stores marks in a separate layer). Marks level is verified against the KFGQPC hafs-3.0.zip document by tool/kfgqpc.py (two parsers, 6236 ayahs). Verify with tool/quran_ws.py."
+    "note": "App asset quran_kfgqpc.txt is word-for-word identical to quran.ws hafs.json (marks stripped; quran.ws stores marks in a separate layer). Marks level is verified against the KFGQPC hafs-3.0.zip document by tool/kfgqpc.py (two parsers, 6236 ayahs). Verify with tool/quran_ws.py.",
+    "shipped_file": "assets/data/quran_ws_hafs.json",
+    "shipped_file_sha256": "ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419",
+    "upstream_repo": "https://github.com/quran-ws/quran-text",
+    "upstream_commit": "c3b19838f0c46adc09be0b6a2c7db337052993a5",
+    "upstream_commit_date": "2026-12-07",
+    "upstream_manifest_entry": "data/manifest.json files[].path == data/mushaf/hafs.json -> sha256 matches the shipped file",
+    "reader_uses_shipped_file": true,
+    "ayah_text_compared": 6236,
+    "ayah_text_differing": 0,
+    "ayah_text_note": "The file keeps the 4517 waqf/hizb/sajdah signs out of the words. They are re-attached exactly as the file's own layers.text.reattach note prescribes (side \"after\" appended with no space; side \"before\" ۞ written before the word, separated by a space). Rendered that way, all 6236 ayah strings are character-identical to assets/data/quran_kfgqpc.txt after the app's bismillah strip: 0 differences. Checked 10 Dec 2026 by two implementations (python gate and test/quran_source_test.dart)."
   }
 }

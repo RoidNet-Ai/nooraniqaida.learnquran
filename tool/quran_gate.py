@@ -20,6 +20,16 @@ if r.get('kfgqpc_file_sha256') != kf:
 qw = r.get('quran_ws') or {}
 if qw.get('mismatched_word_positions') != 0 or not qw.get('hafs_json_sha256'):
     sys.exit('GATE FAILED: the quran.ws verification is missing or has mismatches. Run tool/quran_ws.py.')
+sf = qw.get('shipped_file')
+if not sf:
+    sys.exit('GATE FAILED: the approved quran.ws file is not shipped in the app.')
+try:
+    shipped = sha(sf)
+except FileNotFoundError:
+    sys.exit('GATE FAILED: the approved quran.ws file %s is missing.' % sf)
+if shipped != qw.get('hafs_json_sha256'):
+    sys.exit('GATE FAILED: %s is not the approved quran.ws file (hash %s, expected %s).'
+             % (sf, shipped, qw.get('hafs_json_sha256')))
 if not (s.get('approved') and s.get('approved_for_kfgqpc_sha256') == kf and s.get('approved_for_quran_ws_sha256') == qw.get('hafs_json_sha256')):
     sys.exit('GATE FAILED: the Quran text is not signed off by the user for these exact files.')
-print('Quran gate passed. KFGQPC', kf[:12], 'quran.ws', qw['hafs_json_sha256'][:12], 'Tanzil', tz[:12])
+print('Quran gate passed. quran.ws', shipped[:12], 'KFGQPC', kf[:12], 'Tanzil', tz[:12])

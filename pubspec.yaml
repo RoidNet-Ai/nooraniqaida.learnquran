@@ -43,6 +43,7 @@ flutter:
     - assets/icon/icon.png
     - assets/data/quran_uthmani.txt
     - assets/data/quran_kfgqpc.txt
+    - assets/data/quran_ws_hafs.json
     - assets/data/words.json
     - assets/data/vocab.json
   fonts:

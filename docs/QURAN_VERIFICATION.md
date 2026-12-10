@@ -52,3 +52,25 @@ release build) still requires the user's explicit go-ahead.
 Credits: the in-app credits (creditsKf, 8 languages) now name quran.ws
 Quran Text (CC BY 4.0) as the verified redistribution alongside the King
 Fahd Complex.
+
+## Update 10 Dec 2026: the reader now ships the approved file itself
+
+The app no longer reads the text from an extraction of the Complex's document.
+`assets/data/quran_ws_hafs.json` is the byte-identical quran.ws file
+`data/mushaf/hafs.json` at commit `c3b19838f0c46adc09be0b6a2c7db337052993a5`
+(7 Dec 2026), SHA-256
+`ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419`, which is
+the value the publisher's own `data/manifest.json` lists for that path. Nothing
+in the file is edited, re-encoded or reordered.
+
+The reader re-attaches the signs the way the file says to: `marks` addresses
+words by position, an "after" sign is appended to its word with no space, and
+the "before" sign (۞) is written before the word, separated by a space. Rendered
+that way, all 6236 ayah strings are character-identical to
+`assets/data/quran_kfgqpc.txt` after the app's bismillah strip: 0 differences
+out of 6236, checked with a python renderer and again by
+`test/quran_source_test.dart` inside the app.
+
+Fallback order in the reader: the approved file, then the extracted King Fahd
+Complex text, then Tanzil. `tool/quran_gate.py` now also fails if the shipped
+file is missing or is not the approved hash.
