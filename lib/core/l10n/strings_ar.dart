@@ -188,7 +188,7 @@ const Map<String, String> arStrings = {
   'visitWebsite': 'زر موقعنا',
   'msaTitle': 'بداية العربية',
   'msaSub': 'كلمات يومية بالعربية الفصحى مشكولة بالكامل',
-  'msaNote': 'قائمة كلمات مبدئية. ينبغي أن يراجعها متحدث أصلي.',
+  'msaNote': 'قائمة كلمات مبدئية.',
   'msaGreetings': 'التحيات والعبارات',
   'msaPronouns': 'الضمائر',
   'msaNumbers': 'الأعداد من ١ إلى ١٠',
