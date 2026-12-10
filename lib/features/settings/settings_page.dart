@@ -14,6 +14,7 @@ import '../../core/services/ad_service.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
+import '../../data/riwayat.dart';
 import 'reminder_tile.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -127,6 +128,19 @@ class SettingsPage extends ConsumerWidget {
             title: Text(context.t('showLatin')),
             value: app.showLatin,
             onChanged: store.setShowLatin,
+          ),
+          header(context.t('riwayah')),
+          DropdownButton<String>(
+            value: app.riwayah,
+            isExpanded: true,
+            items: [
+              for (final r in riwayat)
+                DropdownMenuItem(
+                  value: r.key,
+                  child: Text('${r.nameEn} · ${r.nameAr}'),
+                ),
+            ],
+            onChanged: (v) => store.setRiwayah(v!),
           ),
           header(context.t('reciter')),
           DropdownButton<String>(

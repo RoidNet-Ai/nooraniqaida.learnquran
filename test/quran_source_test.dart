@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noorani_qaida/data/quran_repo.dart';
+import 'package:noorani_qaida/data/riwayat.dart';
 import 'package:noorani_qaida/data/surah_meta.dart';
 
 /// Guards the Quran text: it must stay byte-identical to the Tanzil file
@@ -200,6 +201,89 @@ void quranVerificationRecord() {
     test('font file is the unmodified Complex font', () {
       final f = File('assets/fonts/kfgqpc/KFGQPC-Hafs-V30.ttf');
       expect(sha256.convert(f.readAsBytesSync()).toString(), _kfFontSha256);
+    });
+  });
+
+  group('Riwayat beyond Hafs', () {
+    // quran.ws Quran Text, same commit and same publisher manifest as Hafs.
+    const shipped = <String, (String, String, int)>{
+      'warsh': (
+        'assets/data/quran_ws_warsh.json',
+        '4304dfe9b74b618067ac11c19bc78fd2520c975a1e920d1c9611a5055f2bccd7',
+        6214,
+      ),
+      'qalun': (
+        'assets/data/quran_ws_qalun.json',
+        'e80d4523823332777bb7562127a5e526384c2d1d1623d5fb54153cd1184f48f1',
+        6214,
+      ),
+      'duri': (
+        'assets/data/quran_ws_duri.json',
+        '4b70645b22d8ef275eacde7587370400fce8312f4ff54074f2d5b58311e9afcb',
+        6217,
+      ),
+      'susi': (
+        'assets/data/quran_ws_susi.json',
+        'dd11ebdb7d36eb25962bca99260cef593f2401bf2ac0a1ac2ff7416b61042745',
+        6218,
+      ),
+    };
+
+    test('every shipped riwayah file is the approved one', () {
+      final rec =
+          jsonDecode(File('docs/quran_verification.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final rw = (rec['riwayat'] as Map).cast<String, dynamic>();
+      for (final e in shipped.entries) {
+        final (path, hash, _) = e.value;
+        expect(
+          sha256.convert(File(path).readAsBytesSync()).toString(),
+          hash,
+          reason: path,
+        );
+        expect((rw[e.key] as Map)['sha256'], hash, reason: e.key);
+        expect((rw[e.key] as Map)['shipped_file'], path, reason: e.key);
+      }
+    });
+
+    test('each one loads with its own ayah count and no empty ayah', () async {
+      final r = QuranRepo.instance;
+      await r.load();
+      for (final e in shipped.entries) {
+        await r.loadRiwayah(e.key);
+        expect(r.hasRiwayah(e.key), true, reason: e.key);
+        var total = 0;
+        for (var s = 1; s <= 114; s++) {
+          final ayahs = r.surahAyahs(e.key, s);
+          expect(ayahs, isNotEmpty, reason: '${e.key} surah $s');
+          for (final a in ayahs) {
+            expect(a.trim(), isNotEmpty, reason: '${e.key} surah $s');
+          }
+          total += ayahs.length;
+        }
+        expect(total, e.value.$3, reason: e.key);
+      }
+    });
+
+    test('Warsh differs from Hafs where the counting differs', () async {
+      final r = QuranRepo.instance;
+      await r.load();
+      await r.loadRiwayah('warsh');
+      expect(r.ayahCountFor('hafs', 2), 286);
+      expect(r.ayahCountFor('warsh', 2), 285);
+      expect(r.surahAyahs('warsh', 2).first.trim(), isNotEmpty);
+    });
+
+    test('stream URLs point at mp3quran, one file per surah', () {
+      expect(
+        riwayahInfo('warsh').surahUrl(2),
+        'https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3',
+      );
+      expect(
+        riwayahInfo('duri').surahUrl(114),
+        'https://cdn.mp3quran.net/audio/mahmoud-husary/r4/114.mp3',
+      );
+      expect(riwayahInfo('hafs').hasStream, false);
     });
   });
 }

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../data/quran_repo.dart';
+import '../../data/riwayat.dart';
 import '../l10n/strings.dart';
 
 final prefsProvider = Provider<SharedPreferences>((ref) {
@@ -22,6 +24,9 @@ const _reciterIds = [
 /// Old saved ids (from the previous audio host) fall back to the default.
 String _validReciter(String? v) => _reciterIds.contains(v) ? v! : 'Alafasy';
 
+String _validRiwayah(String? v) =>
+    v != null && riwayat.any((r) => r.key == v) ? v : 'hafs';
+
 class AppState {
   const AppState({
     this.onboarded = false,
@@ -32,6 +37,7 @@ class AppState {
     this.nastaliq = false,
     this.showLatin = true,
     this.reciter = 'Alafasy',
+    this.riwayah = 'hafs',
     this.lessonBest = const {},
     this.srs = const {},
     this.xp = 0,
@@ -49,6 +55,10 @@ class AppState {
   final bool nastaliq; // Urdu Nastaliq script
   final bool showLatin; // show Latin readings next to Arabic
   final String reciter;
+
+  /// Riwayah shown in the reader: 'hafs' (default) or another key from
+  /// `lib/data/riwayat.dart`.
+  final String riwayah;
 
   /// Best quiz score (0 to 100) per key: 'L3', 'A', 'V', 'S2'.
   final Map<String, int> lessonBest;
@@ -74,6 +84,7 @@ class AppState {
     bool? nastaliq,
     bool? showLatin,
     String? reciter,
+    String? riwayah,
     Map<String, int>? lessonBest,
     Map<String, List<int>>? srs,
     int? xp,
@@ -90,6 +101,7 @@ class AppState {
     nastaliq: nastaliq ?? this.nastaliq,
     showLatin: showLatin ?? this.showLatin,
     reciter: reciter ?? this.reciter,
+    riwayah: riwayah ?? this.riwayah,
     lessonBest: lessonBest ?? this.lessonBest,
     srs: srs ?? this.srs,
     xp: xp ?? this.xp,
@@ -170,6 +182,7 @@ class AppStore extends Notifier<AppState> {
       nastaliq: _prefs.getBool('nastaliq') ?? false,
       showLatin: _prefs.getBool('showLatin') ?? true,
       reciter: _validReciter(_prefs.getString('reciter')),
+      riwayah: _validRiwayah(_prefs.getString('riwayah')),
       lessonBest: json('lessonBest').map((k, v) => MapEntry(k, v as int)),
       srs: json('srs').map((k, v) => MapEntry(k, (v as List).cast<int>())),
       xp: _prefs.getInt('xp') ?? 0,
@@ -222,6 +235,16 @@ class AppStore extends Notifier<AppState> {
   void setReciter(String v) {
     _set(state.copyWith(reciter: v));
     _prefs.setString('reciter', v);
+  }
+
+  /// Switches the reader text. The text is loaded before the setting changes,
+  /// so the reader never shows an empty page.
+  Future<void> setRiwayah(String v) async {
+    if (v == state.riwayah) return;
+    await QuranRepo.instance.loadRiwayah(v);
+    if (!QuranRepo.instance.hasRiwayah(v)) return;
+    _set(state.copyWith(riwayah: v));
+    _prefs.setString('riwayah', v);
   }
 
   /// Records a finished quiz: best score, XP and the daily streak.

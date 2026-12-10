@@ -119,6 +119,20 @@ class AppText {
         height: height,
       );
 
+  /// Quran text in a riwayah other than Hafs. Each King Fahd Complex release
+  /// ships its own font, and its marks only render correctly in that font.
+  static TextStyle quranRiwayah(
+    String family,
+    double size, {
+    Color? color,
+    double height = 1.9,
+  }) => TextStyle(
+    fontFamily: family,
+    fontSize: size,
+    color: color,
+    height: height,
+  );
+
   /// Transliteration needs letters like ḥ, ṣ and ʿ that Noto Sans has.
   static TextStyle latin(double size, {Color? color, FontWeight? weight}) =>
       TextStyle(

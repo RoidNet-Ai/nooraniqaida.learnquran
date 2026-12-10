@@ -30,6 +30,31 @@ except FileNotFoundError:
 if shipped != qw.get('hafs_json_sha256'):
     sys.exit('GATE FAILED: %s is not the approved quran.ws file (hash %s, expected %s).'
              % (sf, shipped, qw.get('hafs_json_sha256')))
+rw = r.get('riwayat') or {}
+for key, ent in rw.items():
+    if key == 'note' or not isinstance(ent, dict):
+        continue
+    path = ent.get('shipped_file')
+    try:
+        h = sha(path)
+    except FileNotFoundError:
+        sys.exit('GATE FAILED: the %s text %s is missing.' % (key, path))
+    if h != ent.get('sha256'):
+        sys.exit('GATE FAILED: %s is not the recorded %s file (%s, expected %s).'
+                 % (path, key, h, ent.get('sha256')))
+    fnt = ent.get('font') or {}
+    if fnt.get('file'):
+        try:
+            fh = sha(fnt['file'])
+        except FileNotFoundError:
+            sys.exit('GATE FAILED: the %s font %s is missing.' % (key, fnt['file']))
+        if fh != fnt.get('sha256'):
+            sys.exit('GATE FAILED: the %s font changed (%s, expected %s).'
+                     % (key, fh, fnt.get('sha256')))
+    if s.get('approved_for_%s_sha256' % key) != h:
+        sys.exit('GATE FAILED: the %s text is shipped but not signed off by the user. '
+                 'Record signoff.approved_for_%s_sha256 = %s after he reviews it.'
+                 % (key, key, h))
 if not (s.get('approved') and s.get('approved_for_kfgqpc_sha256') == kf and s.get('approved_for_quran_ws_sha256') == qw.get('hafs_json_sha256')):
     sys.exit('GATE FAILED: the Quran text is not signed off by the user for these exact files.')
 print('Quran gate passed. quran.ws', shipped[:12], 'KFGQPC', kf[:12], 'Tanzil', tz[:12])

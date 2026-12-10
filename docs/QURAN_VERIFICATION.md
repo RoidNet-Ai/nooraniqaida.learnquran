@@ -74,3 +74,38 @@ out of 6236, checked with a python renderer and again by
 Fallback order in the reader: the approved file, then the extracted King Fahd
 Complex text, then Tanzil. `tool/quran_gate.py` now also fails if the shipped
 file is missing or is not the approved hash.
+
+## Update 10 Dec 2026: four more riwayat, text and fonts
+
+The reader can now show Warsh, ad-Duri, Qalun and al-Susi beside Hafs. Each one
+is the byte-identical quran.ws file at the same commit `c3b1983`, and each hash
+is recorded in `quran_verification.json` under `riwayat`:
+
+| riwayah | file | SHA-256 | ayahs | counting |
+| --- | --- | --- | --- | --- |
+| Warsh | `quran_ws_warsh.json` | `4304dfe9...f2bccd7` | 6214 | madani-last |
+| Qalun | `quran_ws_qalun.json` | `e80d4523...1184f48f1` | 6214 | madani-last |
+| ad-Duri | `quran_ws_duri.json` | `4b70645b...11e9afcb` | 6217 | madani-first |
+| al-Susi | `quran_ws_susi.json` | `dd11ebdb...61042745` | 6218 | madani-first |
+
+Their ayah counts differ from Hafs because the counting system differs, so the
+reader takes the count per surah from the selected riwayah's own file and the
+surah list shows that count.
+
+Fonts: the Hafs font has no glyphs for the Warsh, Qalun, ad-Duri and al-Susi
+codepoints (U+0870 to U+0888, U+08C9 and others: 11 missing for Warsh, 9 for
+Qalun, 8 for al-Susi, 1 for ad-Duri). Each of those releases ships its own font
+in the same quran.ws `sources/kfgqpc` zip, and the app now ships those four
+fonts with their licence text and uses the matching one per riwayah. Glyph
+coverage checked for every character of each text: 0 missing.
+
+No surah-opening bismillah is printed for the four new riwayat: in their
+counting it is not part of ayah 1, and their files do not carry its text.
+
+Audio: one MP3 per surah from mp3quran.net (surah-level, not ayah-level), under
+their published permission. The play button in the reader streams the selected
+surah.
+
+`tool/quran_gate.py` now also fails until the user signs each of the four new
+hashes (`signoff.approved_for_<key>_sha256`) and checks every shipped file and
+font against its recorded hash. It currently fails on Warsh, as intended.

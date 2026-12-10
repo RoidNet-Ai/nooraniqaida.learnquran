@@ -228,5 +228,92 @@
     "ayah_text_compared": 6236,
     "ayah_text_differing": 0,
     "ayah_text_note": "The file keeps the 4517 waqf/hizb/sajdah signs out of the words. They are re-attached exactly as the file's own layers.text.reattach note prescribes (side \"after\" appended with no space; side \"before\" ۞ written before the word, separated by a space). Rendered that way, all 6236 ayah strings are character-identical to assets/data/quran_kfgqpc.txt after the app's bismillah strip: 0 differences. Checked 10 Dec 2026 by two implementations (python gate and test/quran_source_test.dart)."
+  },
+  "riwayat": {
+    "note": "Reader texts shipped in the app besides Hafs. Same publisher, same commit, same file format as hafs.json; each one is the byte-identical quran.ws file and its sha256 matches the publisher manifest. They are NOT signed off by the user yet, so tool/quran_gate.py fails until each hash is signed off. Audio for these is one MP3 per surah from mp3quran.net, which states on https://www.mp3quran.net/eng/privacy that anyone may copy any material or use any link. Each riwayah text needs the Complex font released with it; the app ships that font and uses it for that riwayah, because the Hafs font lacks the Warsh/Qalun/Susi/Duri codepoints (U+0870-0888, U+08C9 and others).",
+    "warsh": {
+      "shipped_file": "assets/data/quran_ws_warsh.json",
+      "sha256": "4304dfe9b74b618067ac11c19bc78fd2520c975a1e920d1c9611a5055f2bccd7",
+      "ayah_count": 6214,
+      "counting_system": "madani-last",
+      "name_en": "Warsh",
+      "qiraah_en": "Nāfiʿ al-Madanī",
+      "upstream_repo": "https://github.com/quran-ws/quran-text",
+      "upstream_commit": "c3b19838f0c46adc09be0b6a2c7db337052993a5",
+      "upstream_path": "data/mushaf/warsh.json",
+      "stream": "mp3quran.net, one MP3 per surah, under their published permission",
+      "font": {
+        "file": "assets/fonts/kfgqpc/KFGQPC-Warsh-V30.ttf",
+        "sha256": "b644f1c6665baa95c9c0ab40b01a7f3e89edc42a0f50d3b244318a843bec81a9",
+        "family": "KFGQPCWarsh",
+        "font_name": "KFGQPC Warsh Uthmanic Script",
+        "licence_text": "assets/fonts/kfgqpc/LICENSE-Warsh.txt",
+        "source": "the Complex font inside the same quran.ws sources/kfgqpc zip as the text",
+        "glyph_check": "every character of this riwayah text has a glyph in this font (checked 10 Dec 2026)"
+      }
+    },
+    "qalun": {
+      "shipped_file": "assets/data/quran_ws_qalun.json",
+      "sha256": "e80d4523823332777bb7562127a5e526384c2d1d1623d5fb54153cd1184f48f1",
+      "ayah_count": 6214,
+      "counting_system": "madani-last",
+      "name_en": "Qālūn",
+      "qiraah_en": "Nāfiʿ al-Madanī",
+      "upstream_repo": "https://github.com/quran-ws/quran-text",
+      "upstream_commit": "c3b19838f0c46adc09be0b6a2c7db337052993a5",
+      "upstream_path": "data/mushaf/qalun.json",
+      "stream": "mp3quran.net, one MP3 per surah, under their published permission",
+      "font": {
+        "file": "assets/fonts/kfgqpc/KFGQPC-Qaloun-V30.ttf",
+        "sha256": "3bf3432429f3bbde673982af2aab9b7a1a7329e295dce250bd96842c2a368ba9",
+        "family": "KFGQPCQaloun",
+        "font_name": "KFGQPC Qaloun Uthmanic Script",
+        "licence_text": "assets/fonts/kfgqpc/LICENSE-Qaloun.txt",
+        "source": "the Complex font inside the same quran.ws sources/kfgqpc zip as the text",
+        "glyph_check": "every character of this riwayah text has a glyph in this font (checked 10 Dec 2026)"
+      }
+    },
+    "duri": {
+      "shipped_file": "assets/data/quran_ws_duri.json",
+      "sha256": "4b70645b22d8ef275eacde7587370400fce8312f4ff54074f2d5b58311e9afcb",
+      "ayah_count": 6217,
+      "counting_system": "madani-first",
+      "name_en": "Dūrī",
+      "qiraah_en": "Abū ʿAmr al-Baṣrī",
+      "upstream_repo": "https://github.com/quran-ws/quran-text",
+      "upstream_commit": "c3b19838f0c46adc09be0b6a2c7db337052993a5",
+      "upstream_path": "data/mushaf/duri.json",
+      "stream": "mp3quran.net, one MP3 per surah, under their published permission",
+      "font": {
+        "file": "assets/fonts/kfgqpc/KFGQPC-Douri-V20.ttf",
+        "sha256": "3a862f8e4ba9b7fd024e2b74981026eb5a901cb292e2b43766795112a35a6b45",
+        "family": "KFGQPCDouri",
+        "font_name": "KFGQPC Douri Uthmanic Script",
+        "licence_text": "assets/fonts/kfgqpc/LICENSE-Douri.txt",
+        "source": "the Complex font inside the same quran.ws sources/kfgqpc zip as the text",
+        "glyph_check": "every character of this riwayah text has a glyph in this font (checked 10 Dec 2026)"
+      }
+    },
+    "susi": {
+      "shipped_file": "assets/data/quran_ws_susi.json",
+      "sha256": "dd11ebdb7d36eb25962bca99260cef593f2401bf2ac0a1ac2ff7416b61042745",
+      "ayah_count": 6218,
+      "counting_system": "madani-first",
+      "name_en": "Sūsī",
+      "qiraah_en": "Abū ʿAmr al-Baṣrī",
+      "upstream_repo": "https://github.com/quran-ws/quran-text",
+      "upstream_commit": "c3b19838f0c46adc09be0b6a2c7db337052993a5",
+      "upstream_path": "data/mushaf/susi.json",
+      "stream": "mp3quran.net, one MP3 per surah, under their published permission",
+      "font": {
+        "file": "assets/fonts/kfgqpc/KFGQPC-Sousi-V30.ttf",
+        "sha256": "3b003447bcd36306d76997f07472efef582773f2de6f8615b81c2c46ea4d5d78",
+        "family": "KFGQPCSousi",
+        "font_name": "KFGQPC Sousi Uthmanic Script",
+        "licence_text": "assets/fonts/kfgqpc/LICENSE-Sousi.txt",
+        "source": "the Complex font inside the same quran.ws sources/kfgqpc zip as the text",
+        "glyph_check": "every character of this riwayah text has a glyph in this font (checked 10 Dec 2026)"
+      }
+    }
   }
 }

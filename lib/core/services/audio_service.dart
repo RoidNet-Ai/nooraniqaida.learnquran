@@ -91,6 +91,23 @@ class AudioService {
     }
   }
 
+  /// Plays one whole surah from mp3quran (surah-level, used by the riwayat
+  /// whose audio is only published as one file per surah). Returns false when
+  /// it could not be played.
+  Future<bool> playSurahUrl(String url) async {
+    if (disabled) return false;
+    try {
+      final p = _player ??= AudioPlayer();
+      await p.stop();
+      await p.setUrl(url);
+      await p.play();
+      return true;
+    } catch (e) {
+      debugPrint('Audio: $e');
+      return false;
+    }
+  }
+
   Future<void> stop() async {
     playingGlobalAyah.value = null;
     await _player?.stop();

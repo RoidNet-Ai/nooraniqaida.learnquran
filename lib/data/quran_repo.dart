@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'riwayat.dart';
 import 'surah_meta.dart';
 
 class QuranWord {
@@ -37,6 +38,7 @@ class QuranRepo {
   late final Map<int, List<String>> _ayahs;
   Map<int, List<String>>? _complex;
   Map<int, List<String>>? _approved;
+  final Map<String, Map<int, List<String>>> _byRiwayah = {};
   late final List<QuranWord> frequent;
   late final int totalTokens;
   late final int coveredTokens;
@@ -86,7 +88,7 @@ class QuranRepo {
     final rawMarks = decoded['marks'];
     if (words is! List || starts is! List || types is! List) return null;
     if (surahs is! List || rawMarks is! List) return null;
-    if (starts.length != 6236 || surahs.length != surahMeta.length) return null;
+    if (surahs.length != surahMeta.length) return null;
 
     final w = words.cast<String>();
     final st = starts.cast<int>();
@@ -107,7 +109,7 @@ class QuranRepo {
 
     String render(int ayah) {
       final w0 = st[ayah];
-      final w1 = ayah + 1 < 6236 ? st[ayah + 1] : w.length;
+      final w1 = ayah + 1 < st.length ? st[ayah + 1] : w.length;
       final b = StringBuffer();
       for (var i = w0; i < w1; i++) {
         if (i > w0) b.write(' ');
@@ -129,10 +131,10 @@ class QuranRepo {
       final meta = surahs[s];
       if (meta is! Map) return null;
       final n = meta['ayah_count'] as int;
-      if (n != surahMeta[s].ayahCount) return null;
       out[s + 1] = [for (var k = 0; k < n; k++) render(ayah++)];
     }
-    if (ayah != 6236) return null;
+    // Every ayah of the file must be covered by a surah, no more, no fewer.
+    if (ayah != starts.length) return null;
     return out;
   }
 
@@ -145,7 +147,19 @@ class QuranRepo {
     final map = _parse(raw);
     _ayahs = map;
     try {
-      _approved = _parseMushaf(await b.loadString('assets/data/quran_ws_hafs.json'));
+      final hafs = _parseMushaf(await b.loadString('assets/data/quran_ws_hafs.json'));
+      // Hafs is the app's learning text, so it must match the official counts
+      // the lessons and quizzes are built on.
+      if (hafs != null &&
+          hafs.length == surahMeta.length &&
+          hafs.entries.every(
+            (e) => e.value.length == surahMeta[e.key - 1].ayahCount,
+          )) {
+        _approved = hafs;
+        _byRiwayah['hafs'] = hafs;
+      } else {
+        _approved = null;
+      }
     } catch (_) {
       _approved = null; // fall back to the extracted King Fahd Complex text
     }
@@ -239,4 +253,29 @@ class QuranRepo {
 
   /// Test hook: sum of all ayahs.
   int get totalAyahs => _ayahs.values.fold(0, (a, l) => a + l.length);
+
+  /// True when this riwayah's text is loaded and can be shown.
+  bool hasRiwayah(String key) => _byRiwayah.containsKey(key);
+
+  /// Load one riwayah's text from its shipped file. Hafs is loaded at start.
+  Future<void> loadRiwayah(String key) async {
+    if (_byRiwayah.containsKey(key)) return;
+    final info = riwayahInfo(key);
+    try {
+      final parsed = _parseMushaf(await rootBundle.loadString(info.asset));
+      if (parsed != null) _byRiwayah[key] = parsed;
+    } catch (_) {
+      // leave it unloaded; the reader keeps the default text
+    }
+  }
+
+  /// The ayahs of one surah in the given riwayah, as the file ships them.
+  /// Falls back to Hafs when that riwayah is not loaded.
+  List<String> surahAyahs(String key, int surah) {
+    final m = _byRiwayah[key] ?? _approved;
+    if (m != null) return m[surah] ?? const [];
+    return const [];
+  }
+
+  int ayahCountFor(String key, int surah) => surahAyahs(key, surah).length;
 }

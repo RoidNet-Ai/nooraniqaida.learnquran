@@ -44,6 +44,10 @@ flutter:
     - assets/data/quran_uthmani.txt
     - assets/data/quran_kfgqpc.txt
     - assets/data/quran_ws_hafs.json
+    - assets/data/quran_ws_warsh.json
+    - assets/data/quran_ws_qalun.json
+    - assets/data/quran_ws_duri.json
+    - assets/data/quran_ws_susi.json
     - assets/data/words.json
     - assets/data/vocab.json
   fonts:
@@ -78,6 +82,22 @@ flutter:
     - family: KFGQPCHafs
       fonts:
         - asset: assets/fonts/kfgqpc/KFGQPC-Hafs-V30.ttf
+          weight: 400
+    - family: KFGQPCWarsh
+      fonts:
+        - asset: assets/fonts/kfgqpc/KFGQPC-Warsh-V30.ttf
+          weight: 400
+    - family: KFGQPCQaloun
+      fonts:
+        - asset: assets/fonts/kfgqpc/KFGQPC-Qaloun-V30.ttf
+          weight: 400
+    - family: KFGQPCDouri
+      fonts:
+        - asset: assets/fonts/kfgqpc/KFGQPC-Douri-V20.ttf
+          weight: 400
+    - family: KFGQPCSousi
+      fonts:
+        - asset: assets/fonts/kfgqpc/KFGQPC-Sousi-V30.ttf
           weight: 400
     - family: AmiriQuran
       fonts:
