@@ -253,4 +253,9 @@ const Map<String, String> urStrings = {
   'repeat': 'تکرار',
   'repeatOnce': 'ایک بار',
   'stopAudio': 'روکیں',
+  'continueReading': 'پڑھنا جاری رکھیں',
+  'bookmarks': 'نشانات',
+  'bookmark': 'نشان لگائیں',
+  'removeBookmark': 'نشان ہٹائیں',
+  'noBookmarks': 'ابھی کوئی نشان نہیں۔ کسی آیت پر نشان کا آئیکن دبائیں۔',
 };

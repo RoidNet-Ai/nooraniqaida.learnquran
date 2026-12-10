@@ -253,4 +253,9 @@ const Map<String, String> enStrings = {
   'repeat': 'Repeat',
   'repeatOnce': 'Once',
   'stopAudio': 'Stop',
+  'continueReading': 'Continue reading',
+  'bookmarks': 'Bookmarks',
+  'bookmark': 'Add bookmark',
+  'removeBookmark': 'Remove bookmark',
+  'noBookmarks': 'No bookmarks yet. Tap the bookmark icon on any ayah.',
 };

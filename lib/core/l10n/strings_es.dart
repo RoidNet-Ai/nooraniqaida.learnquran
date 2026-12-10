@@ -253,4 +253,9 @@ const Map<String, String> esStrings = {
   'repeat': 'Repetir',
   'repeatOnce': 'Una vez',
   'stopAudio': 'Detener',
+  'continueReading': 'Seguir leyendo',
+  'bookmarks': 'Marcadores',
+  'bookmark': 'Añadir marcador',
+  'removeBookmark': 'Quitar marcador',
+  'noBookmarks': 'Aún no hay marcadores. Toca el icono de marcador en cualquier aleya.',
 };

@@ -253,4 +253,9 @@ const Map<String, String> frStrings = {
   'repeat': 'Répéter',
   'repeatOnce': 'Une fois',
   'stopAudio': 'Arrêter',
+  'continueReading': 'Continuer la lecture',
+  'bookmarks': 'Signets',
+  'bookmark': 'Ajouter un signet',
+  'removeBookmark': 'Retirer le signet',
+  'noBookmarks': 'Aucun signet pour l\'instant. Touchez l\'icône de signet sur un verset.',
 };

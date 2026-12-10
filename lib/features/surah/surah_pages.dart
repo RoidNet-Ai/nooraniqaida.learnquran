@@ -45,6 +45,19 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
         builder: (context, _, _) {
           return Column(
             children: [
+              if (app.lastSurah > 0)
+                _ContinueCard(surah: app.lastSurah, ayah: app.lastAyah),
+              ListTile(
+                leading: const Icon(Icons.bookmark_border),
+                // The count rides with the label: a trailing chevron mirrors
+                // in Arabic, and a bare trailing number floats away from it.
+                title: Text(
+                  app.bookmarks.isEmpty
+                      ? context.t('bookmarks')
+                      : '${context.t('bookmarks')} \u00b7 ${app.bookmarks.length}',
+                ),
+                onTap: () => context.push('/bookmarks'),
+              ),
               Padding(
                 padding: const EdgeInsets.all(12),
                 child: TextField(
@@ -89,14 +102,44 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
 }
 
 class SurahReaderPage extends ConsumerStatefulWidget {
-  const SurahReaderPage({super.key, required this.number});
+  const SurahReaderPage({super.key, required this.number, this.initialAyah});
+
   final int number;
+
+  /// Ayah to bring into view when the page opens, from Continue or a bookmark.
+  final int? initialAyah;
 
   @override
   ConsumerState<SurahReaderPage> createState() => _SurahReaderPageState();
 }
 
 class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
+  /// One key per ayah card, so a bookmark or Continue can scroll to it.
+  final Map<int, GlobalKey> _ayahKeys = {};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final app = ref.read(appProvider);
+      if (app.lastSurah != widget.number) {
+        ref
+            .read(appProvider.notifier)
+            .markLastRead(widget.number, widget.initialAyah ?? 1);
+      }
+      final target = widget.initialAyah;
+      final ctx = target == null ? null : _ayahKeys[target]?.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.1,
+          duration: const Duration(milliseconds: 250),
+        );
+      }
+    });
+  }
+
   @override
   void dispose() {
     AudioService.instance.stop();
@@ -111,6 +154,7 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
       await service.stop();
       return;
     }
+    ref.read(appProvider.notifier).markLastRead(widget.number, ayah);
     final ok = await service.playSequence(
       reciter: app.reciter,
       surah: widget.number,
@@ -236,6 +280,7 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
             ),
           for (var n = 1; n <= count; n++)
             Card(
+              key: _ayahKeys.putIfAbsent(n, GlobalKey.new),
               // The ayah being recited is tinted so the eye can follow it.
               color: playing == QuranRepo.globalAyah(widget.number, n)
                   ? AppColors.goldSoft.withValues(alpha: 0.55)
@@ -261,8 +306,12 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
                     ),
                     Row(
                       children: [
-                        Text(context.t('ayahNo', {'n': '$n'})),
-                        const Spacer(),
+                        Expanded(
+                          child: Text(
+                            context.t('ayahNo', {'n': '$n'}),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                         if (other.isEmpty) ...[
                           IconButton(
                             tooltip: context.t(
@@ -285,9 +334,32 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
                                   : Icons.radio_button_unchecked,
                               color: read.contains(n) ? AppColors.success : null,
                             ),
+                            onPressed: () {
+                              final notifier = ref.read(appProvider.notifier);
+                              final wasRead = read.contains(n);
+                              notifier.markAyah(widget.number, n, !wasRead);
+                              if (!wasRead) {
+                                notifier.markLastRead(widget.number, n);
+                              }
+                            },
+                          ),
+                          IconButton(
+                            tooltip: context.t(
+                              app.isBookmarked(widget.number, n)
+                                  ? 'removeBookmark'
+                                  : 'bookmark',
+                            ),
+                            icon: Icon(
+                              app.isBookmarked(widget.number, n)
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              color: app.isBookmarked(widget.number, n)
+                                  ? AppColors.gold
+                                  : null,
+                            ),
                             onPressed: () => ref
                                 .read(appProvider.notifier)
-                                .markAyah(widget.number, n, !read.contains(n)),
+                                .toggleBookmark(widget.number, n),
                           ),
                         ],
                       ],
@@ -394,6 +466,33 @@ class _ReaderControls extends StatelessWidget {
             ],
           ),
       ],
+    );
+  }
+}
+
+/// Offers the way back to where the reader stopped.
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard({required this.surah, required this.ayah});
+
+  final int surah;
+  final int ayah;
+
+  @override
+  Widget build(BuildContext context) {
+    final meta = surahMeta[surah - 1];
+    return Card(
+      margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+      color: AppColors.goldSoft.withValues(alpha: 0.5),
+      child: ListTile(
+        leading: const Icon(Icons.play_arrow),
+        title: Text(context.t('continueReading')),
+        subtitle: Text(
+          // LRI..PDI keeps the number and name in reading order in Arabic.
+          '\u2066${meta.number}. ${meta.nameLatin}\u2069 \u00b7 '
+          '${context.t('ayahNo', {'n': '$ayah'})}',
+        ),
+        onTap: () => context.push('/surah/$surah?ayah=$ayah'),
+      ),
     );
   }
 }

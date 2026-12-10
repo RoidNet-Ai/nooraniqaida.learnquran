@@ -253,4 +253,9 @@ const Map<String, String> trStrings = {
   'repeat': 'Tekrar',
   'repeatOnce': 'Bir kez',
   'stopAudio': 'Durdur',
+  'continueReading': 'Okumaya devam et',
+  'bookmarks': 'Yer imleri',
+  'bookmark': 'Yer imi ekle',
+  'removeBookmark': 'Yer imini kaldır',
+  'noBookmarks': 'Henüz yer imi yok. Bir âyetteki yer imi simgesine dokunun.',
 };

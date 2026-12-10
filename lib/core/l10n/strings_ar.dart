@@ -253,4 +253,9 @@ const Map<String, String> arStrings = {
   'repeat': 'التكرار',
   'repeatOnce': 'مرة',
   'stopAudio': 'إيقاف',
+  'continueReading': 'متابعة القراءة',
+  'bookmarks': 'العلامات',
+  'bookmark': 'إضافة علامة',
+  'removeBookmark': 'إزالة العلامة',
+  'noBookmarks': 'لا توجد علامات بعد. اضغط أيقونة العلامة عند أي آية.',
 };

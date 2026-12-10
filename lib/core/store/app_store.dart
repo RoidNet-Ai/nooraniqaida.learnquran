@@ -40,6 +40,9 @@ class AppState {
     this.riwayah = 'hafs',
     this.playbackSpeed = 1.0,
     this.repeatAyah = 1,
+    this.lastSurah = 0,
+    this.lastAyah = 0,
+    this.bookmarks = const {},
     this.lessonBest = const {},
     this.srs = const {},
     this.xp = 0,
@@ -69,6 +72,13 @@ class AppState {
   /// [AppStore.repeats]. 1 means play once.
   final int repeatAyah;
 
+  /// Where the reader last stopped: 1 to 114, or 0 when nothing is recorded.
+  final int lastSurah;
+  final int lastAyah;
+
+  /// Bookmarked ayahs as 'surah:ayah' keys.
+  final Set<String> bookmarks;
+
   /// Best quiz score (0 to 100) per key: 'L3', 'A', 'V', 'S2'.
   final Map<String, int> lessonBest;
 
@@ -84,6 +94,8 @@ class AppState {
 
   bool lessonDone(int n) => (lessonBest['L$n'] ?? -1) >= 70;
 
+  bool isBookmarked(int surah, int ayah) => bookmarks.contains('$surah:$ayah');
+
   AppState copyWith({
     bool? onboarded,
     String? langCode,
@@ -96,6 +108,9 @@ class AppState {
     String? riwayah,
     double? playbackSpeed,
     int? repeatAyah,
+    int? lastSurah,
+    int? lastAyah,
+    Set<String>? bookmarks,
     Map<String, int>? lessonBest,
     Map<String, List<int>>? srs,
     int? xp,
@@ -115,6 +130,9 @@ class AppState {
     riwayah: riwayah ?? this.riwayah,
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
     repeatAyah: repeatAyah ?? this.repeatAyah,
+    lastSurah: lastSurah ?? this.lastSurah,
+    lastAyah: lastAyah ?? this.lastAyah,
+    bookmarks: bookmarks ?? this.bookmarks,
     lessonBest: lessonBest ?? this.lessonBest,
     srs: srs ?? this.srs,
     xp: xp ?? this.xp,
@@ -182,6 +200,20 @@ class AppStore extends Notifier<AppState> {
     final cleanText = _snap(text, textScaleMin, textScaleStep, textScaleMax);
     final cleanArabic =
         _snap(arabic, arabicScaleMin, arabicScaleStep, arabicScaleMax);
+    final storedSurah = _prefs.getInt('lastSurah') ?? 0;
+    final storedAyah = _prefs.getInt('lastAyah') ?? 0;
+    final cleanSurah = (storedSurah >= 1 && storedSurah <= 114) ? storedSurah : 0;
+    final cleanAyah = cleanSurah == 0 ? 0 : (storedAyah >= 1 ? storedAyah : 1);
+    final marks = <String>{};
+    for (final m in _prefs.getStringList('bookmarks') ?? const <String>[]) {
+      final parts = m.split(':');
+      if (parts.length != 2) continue;
+      final surah = int.tryParse(parts[0]);
+      final ayah = int.tryParse(parts[1]);
+      if (surah == null || ayah == null) continue;
+      if (surah < 1 || surah > 114 || ayah < 1) continue;
+      marks.add('$surah:$ayah');
+    }
     final speed = _prefs.getDouble('playbackSpeed') ?? 1.0;
     final repeat = _prefs.getInt('repeatAyah') ?? 1;
     final cleanSpeed = speeds.contains(speed) ? speed : 1.0;
@@ -211,6 +243,9 @@ class AppStore extends Notifier<AppState> {
       riwayah: _validRiwayah(_prefs.getString('riwayah')),
       playbackSpeed: cleanSpeed,
       repeatAyah: cleanRepeat,
+      lastSurah: cleanSurah,
+      lastAyah: cleanAyah,
+      bookmarks: marks,
       lessonBest: json('lessonBest').map((k, v) => MapEntry(k, v as int)),
       srs: json('srs').map((k, v) => MapEntry(k, (v as List).cast<int>())),
       xp: _prefs.getInt('xp') ?? 0,
@@ -277,6 +312,38 @@ class AppStore extends Notifier<AppState> {
     if (!repeats.contains(v)) return;
     _set(state.copyWith(repeatAyah: v));
     _prefs.setInt('repeatAyah', v);
+  }
+
+  /// Remembers where the reader stopped so the list can offer a way back.
+  void markLastRead(int surah, int ayah) {
+    if (surah < 1 || surah > 114 || ayah < 1) return;
+    if (state.lastSurah == surah && state.lastAyah == ayah) return;
+    _set(state.copyWith(lastSurah: surah, lastAyah: ayah));
+    _prefs
+      ..setInt('lastSurah', surah)
+      ..setInt('lastAyah', ayah);
+  }
+
+  void toggleBookmark(int surah, int ayah) {
+    if (surah < 1 || surah > 114 || ayah < 1) return;
+    final key = '$surah:$ayah';
+    final next = {...state.bookmarks};
+    if (!next.remove(key)) next.add(key);
+    _set(state.copyWith(bookmarks: next));
+    _prefs.setStringList('bookmarks', next.toList());
+  }
+
+  /// Bookmarks in reading order: surah, then ayah.
+  List<List<int>> get bookmarksInOrder {
+    final keys = state.bookmarks.toList()
+      ..sort((a, b) {
+        final x = a.split(':').map(int.parse).toList();
+        final y = b.split(':').map(int.parse).toList();
+        return x[0] != y[0] ? x[0] - y[0] : x[1] - y[1];
+      });
+    return [
+      for (final k in keys) k.split(':').map(int.parse).toList(),
+    ];
   }
 
   /// Switches the reader text. The text is loaded before the setting changes,

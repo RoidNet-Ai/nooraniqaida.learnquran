@@ -72,3 +72,9 @@ K('speed', 'Speed', 'السرعة', 'Hız', 'رفتار', 'Kecepatan', 'Vitesse'
 K('repeat', 'Repeat', 'التكرار', 'Tekrar', 'تکرار', 'Ulangi', 'Répéter', 'Wiederholen', 'Repetir')
 K('repeatOnce', 'Once', 'مرة', 'Bir kez', 'ایک بار', 'Sekali', 'Une fois', 'Einmal', 'Una vez')
 K('stopAudio', 'Stop', 'إيقاف', 'Durdur', 'روکیں', 'Berhenti', 'Arrêter', 'Stopp', 'Detener')
+# reading position and bookmarks
+K('continueReading','Continue reading','متابعة القراءة','Okumaya devam et','پڑھنا جاری رکھیں','Lanjut membaca','Continuer la lecture','Weiterlesen','Seguir leyendo')
+K('bookmarks','Bookmarks','العلامات','Yer imleri','نشانات','Markah','Signets','Lesezeichen','Marcadores')
+K('bookmark','Add bookmark','إضافة علامة','Yer imi ekle','نشان لگائیں','Tandai','Ajouter un signet','Lesezeichen setzen','Añadir marcador')
+K('removeBookmark','Remove bookmark','إزالة العلامة','Yer imini kaldır','نشان ہٹائیں','Hapus markah','Retirer le signet','Lesezeichen entfernen','Quitar marcador')
+K('noBookmarks','No bookmarks yet. Tap the bookmark icon on any ayah.','لا توجد علامات بعد. اضغط أيقونة العلامة عند أي آية.','Henüz yer imi yok. Bir âyetteki yer imi simgesine dokunun.','ابھی کوئی نشان نہیں۔ کسی آیت پر نشان کا آئیکن دبائیں۔','Belum ada markah. Ketuk ikon markah pada ayat mana pun.','Aucun signet pour l\'instant. Touchez l\'icône de signet sur un verset.','Noch keine Lesezeichen. Tippe bei einem Vers auf das Lesezeichen-Symbol.','Aún no hay marcadores. Toca el icono de marcador en cualquier aleya.')

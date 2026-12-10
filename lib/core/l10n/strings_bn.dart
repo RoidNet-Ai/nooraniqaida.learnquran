@@ -253,4 +253,9 @@ const Map<String, String> bnStrings = {
   'repeat': 'পুনরাবৃত্তি',
   'repeatOnce': 'একবার',
   'stopAudio': 'থামুন',
+  'continueReading': 'পড়া চালিয়ে যান',
+  'bookmarks': 'বুকমার্ক',
+  'bookmark': 'বুকমার্ক করুন',
+  'removeBookmark': 'বুকমার্ক সরান',
+  'noBookmarks': 'এখনও কোনো বুকমার্ক নেই। যেকোনো আয়াতে বুকমার্ক আইকনে চাপ দিন।',
 };

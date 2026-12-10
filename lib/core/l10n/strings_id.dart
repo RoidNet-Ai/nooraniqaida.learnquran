@@ -253,4 +253,9 @@ const Map<String, String> idStrings = {
   'repeat': 'Ulangi',
   'repeatOnce': 'Sekali',
   'stopAudio': 'Berhenti',
+  'continueReading': 'Lanjut membaca',
+  'bookmarks': 'Markah',
+  'bookmark': 'Tandai',
+  'removeBookmark': 'Hapus markah',
+  'noBookmarks': 'Belum ada markah. Ketuk ikon markah pada ayat mana pun.',
 };

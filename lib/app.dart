@@ -16,6 +16,7 @@ import 'features/paywall/paywall_page.dart';
 import 'features/quiz/quiz_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
+import 'features/surah/bookmarks_page.dart';
 import 'features/surah/surah_pages.dart';
 import 'features/words/words_page.dart';
 
@@ -54,9 +55,12 @@ final _router = GoRouter(
     ),
     GoRoute(
       path: '/surah/:n',
-      builder: (_, s) =>
-          SurahReaderPage(number: int.parse(s.pathParameters['n']!)),
+      builder: (_, s) => SurahReaderPage(
+        number: int.parse(s.pathParameters['n']!),
+        initialAyah: int.tryParse(s.uri.queryParameters['ayah'] ?? ''),
+      ),
     ),
+    GoRoute(path: '/bookmarks', builder: (_, _) => const BookmarksPage()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [

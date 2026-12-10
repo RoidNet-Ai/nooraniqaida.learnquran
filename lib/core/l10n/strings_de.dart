@@ -253,4 +253,9 @@ const Map<String, String> deStrings = {
   'repeat': 'Wiederholen',
   'repeatOnce': 'Einmal',
   'stopAudio': 'Stopp',
+  'continueReading': 'Weiterlesen',
+  'bookmarks': 'Lesezeichen',
+  'bookmark': 'Lesezeichen setzen',
+  'removeBookmark': 'Lesezeichen entfernen',
+  'noBookmarks': 'Noch keine Lesezeichen. Tippe bei einem Vers auf das Lesezeichen-Symbol.',
 };
