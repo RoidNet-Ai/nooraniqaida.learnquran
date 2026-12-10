@@ -65,6 +65,8 @@ class QuranRepo {
   Map<int, List<String>>? _complex;
   Map<int, List<String>>? _approved;
   List<MushafPage>? _pages;
+  List<int>? _pageStarts;
+  List<int>? _ayahStarts;
   final Map<String, Map<int, List<String>>> _byRiwayah = {};
   late final List<QuranWord> frequent;
   late final int totalTokens;
@@ -270,7 +272,9 @@ class QuranRepo {
           final post = after[i];
           if (post != null) b.write(post);
           final n = endAyah[i];
-          if (n != null) b.write('\uFD3F${digits(n)}\uFD3E');
+          // The end-of-ayah mark, then the number: the shipped KFGQPC font has
+          // U+06DD and the Arabic-Indic digits but not the ornate brackets.
+          if (n != null) b.write('\u06DD${digits(n)}');
         }
         if (b.isNotEmpty) items.add(MushafPageItem.line(b.toString()));
       }
@@ -300,6 +304,15 @@ class QuranRepo {
         _approved = hafs;
         _byRiwayah['hafs'] = hafs;
         _pages = _parsePages(hafsRaw);
+        final decoded = jsonDecode(hafsRaw);
+        if (decoded is Map<String, dynamic>) {
+          final ps = decoded['page_starts'];
+          final as = decoded['ayah_starts'];
+          if (ps is List && as is List) {
+            _pageStarts = ps.cast<int>();
+            _ayahStarts = as.cast<int>();
+          }
+        }
       } else {
         _approved = null;
       }
@@ -373,6 +386,34 @@ class QuranRepo {
   /// King Fahd print. A caption may say that. It must never call this a printed
   /// or exact print layout, because the release does not encode printed lines.
   List<MushafPage>? get mushafPages => _pages;
+
+  /// Number of pages in the page layout, or 0 when it is not available.
+  int get pageCount => _pages?.length ?? 0;
+
+  /// The 1-based page that holds [ayah] of [surah], or null when the page
+  /// layout is not available. The ayah's own first word decides, so a page
+  /// break inside an ayah leaves the ayah on the page where it starts.
+  int? pageForAyah(int surah, int ayah) {
+    final pages = _pageStarts;
+    final ayahs = _ayahStarts;
+    if (pages == null || ayahs == null) return null;
+    if (surah < 1 || surah > 114 || ayah < 1) return null;
+    if (ayah > surahMeta[surah - 1].ayahCount) return null;
+    final g = globalAyah(surah, ayah);
+    if (g < 1 || g > ayahs.length) return null;
+    final word = ayahs[g - 1];
+    var lo = 0;
+    var hi = pages.length - 1;
+    while (lo < hi) {
+      final mid = (lo + hi + 1) ~/ 2;
+      if (pages[mid] <= word) {
+        lo = mid;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return lo + 1;
+  }
 
   /// Ayah text for the reader: the approved quran.ws hafs.json text, unchanged
   /// (render with [AppText.quran]); the extracted King Fahd Complex text if

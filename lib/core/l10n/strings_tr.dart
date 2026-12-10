@@ -258,4 +258,7 @@ const Map<String, String> trStrings = {
   'bookmark': 'Yer imi ekle',
   'removeBookmark': 'Yer imini kaldır',
   'noBookmarks': 'Henüz yer imi yok. Bir âyetteki yer imi simgesine dokunun.',
+  'pageView': 'Sayfalar',
+  'ayahView': 'Âyet listesi',
+  'pageViewUnavailable': 'Sayfa görünümü bu metin için yok.',
 };

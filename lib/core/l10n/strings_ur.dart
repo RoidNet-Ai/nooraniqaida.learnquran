@@ -258,4 +258,7 @@ const Map<String, String> urStrings = {
   'bookmark': 'نشان لگائیں',
   'removeBookmark': 'نشان ہٹائیں',
   'noBookmarks': 'ابھی کوئی نشان نہیں۔ کسی آیت پر نشان کا آئیکن دبائیں۔',
+  'pageView': 'صفحات',
+  'ayahView': 'آیات کی فہرست',
+  'pageViewUnavailable': 'اس متن کے لیے صفحات کی نمائش دستیاب نہیں۔',
 };

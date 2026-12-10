@@ -258,4 +258,7 @@ const Map<String, String> arStrings = {
   'bookmark': 'إضافة علامة',
   'removeBookmark': 'إزالة العلامة',
   'noBookmarks': 'لا توجد علامات بعد. اضغط أيقونة العلامة عند أي آية.',
+  'pageView': 'الصفحات',
+  'ayahView': 'قائمة الآيات',
+  'pageViewUnavailable': 'عرض الصفحات غير متاح لهذا النص.',
 };

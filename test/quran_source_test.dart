@@ -302,9 +302,10 @@ void quranVerificationRecord() {
     expect(first.first.surah, 1);
     final text = first.where((i) => !i.isSurahHeader).map((i) => i.text).join(' ');
     expect(text.contains('\u0628\u0650\u0633\u06e1\u0645\u0650'), isTrue);
-    // Seven ayahs on page 1, each closing with its number in ornate brackets.
-    expect(RegExp('\uFD3F').allMatches(text).length, 7);
-    expect(text.contains('\uFD3F\u0667\uFD3E'), isTrue);
+    // Seven ayahs on page 1, each closing with the end-of-ayah mark and its
+    // number (the font has U+06DD and the digits, not the ornate brackets).
+    expect(RegExp('\u06DD').allMatches(text).length, 7);
+    expect(text.contains('\u06DD\u0667'), isTrue);
 
     // Surah 2 starts on page 2, so that page opens with its header.
     expect(pages[1].items.first.isSurahHeader, isTrue);
@@ -314,7 +315,7 @@ void quranVerificationRecord() {
     final markers = pages
         .expand((p) => p.items)
         .where((i) => !i.isSurahHeader)
-        .expand((i) => RegExp('\uFD3F').allMatches(i.text))
+        .expand((i) => RegExp('\u06DD').allMatches(i.text))
         .length;
     expect(markers, 6236);
 

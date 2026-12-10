@@ -258,4 +258,7 @@ const Map<String, String> frStrings = {
   'bookmark': 'Ajouter un signet',
   'removeBookmark': 'Retirer le signet',
   'noBookmarks': 'Aucun signet pour l\'instant. Touchez l\'icône de signet sur un verset.',
+  'pageView': 'Pages',
+  'ayahView': 'Liste des versets',
+  'pageViewUnavailable': 'L\'affichage par pages n\'est pas disponible pour ce texte.',
 };

@@ -14,6 +14,7 @@ import '../../data/curriculum.dart';
 import '../../data/quran_repo.dart';
 import '../../data/riwayat.dart';
 import '../quiz/quiz_page.dart';
+import 'mushaf_pages.dart';
 import '../../data/surah_meta.dart';
 
 class SurahListPage extends ConsumerStatefulWidget {
@@ -198,11 +199,28 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
     final basmalah = other.isEmpty
         ? repo.bismillahDisplay
         : repo.surahAyahs(info.key, 1).first;
+    // The page layout ships only with the approved Hafs file.
+    final pagesView =
+        info.key == 'hafs' && repo.pageCount > 0 && app.readerView == 'pages';
     return Scaffold(
       appBar: AppBar(
         // LRI..PDI keeps "2. Al-Baqara" in reading order inside RTL screens.
         title: Text('\u2066${meta.number}. ${meta.nameLatin}\u2069'),
         actions: [
+          if (info.key == 'hafs' && repo.pageCount > 0)
+            IconButton(
+              tooltip: context.t(
+                app.readerView == 'pages' ? 'ayahView' : 'pageView',
+              ),
+              icon: Icon(
+                app.readerView == 'pages'
+                    ? Icons.view_list_outlined
+                    : Icons.menu_book_outlined,
+              ),
+              onPressed: () => ref
+                  .read(appProvider.notifier)
+                  .setReaderView(app.readerView == 'pages' ? 'ayahs' : 'pages'),
+            ),
           // A stop button appears only while something is playing, so it never
           // sits there doing nothing.
           ValueListenableBuilder<int?>(
@@ -232,7 +250,16 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
             ),
         ],
       ),
-      body: ValueListenableBuilder<int?>(
+      body: pagesView
+          ? MushafView(
+              // Keyed by surah: without it the page view keeps its state when
+              // the route moves from one surah to the next, and the reader
+              // would show the previous surah's page.
+              key: ValueKey('mushaf-${widget.number}'),
+              initialPage:
+                  repo.pageForAyah(widget.number, widget.initialAyah ?? 1) ?? 1,
+            )
+          : ValueListenableBuilder<int?>(
         valueListenable: AudioService.instance.playingGlobalAyah,
         builder: (context, playing, _) => ListView(
           padding: const EdgeInsets.all(12),

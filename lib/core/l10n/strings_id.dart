@@ -258,4 +258,7 @@ const Map<String, String> idStrings = {
   'bookmark': 'Tandai',
   'removeBookmark': 'Hapus markah',
   'noBookmarks': 'Belum ada markah. Ketuk ikon markah pada ayat mana pun.',
+  'pageView': 'Halaman',
+  'ayahView': 'Daftar ayat',
+  'pageViewUnavailable': 'Tampilan halaman tidak tersedia untuk teks ini.',
 };

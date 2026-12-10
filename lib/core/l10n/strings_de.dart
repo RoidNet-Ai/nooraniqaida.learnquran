@@ -258,4 +258,7 @@ const Map<String, String> deStrings = {
   'bookmark': 'Lesezeichen setzen',
   'removeBookmark': 'Lesezeichen entfernen',
   'noBookmarks': 'Noch keine Lesezeichen. Tippe bei einem Vers auf das Lesezeichen-Symbol.',
+  'pageView': 'Seiten',
+  'ayahView': 'Aya-Liste',
+  'pageViewUnavailable': 'Die Seitenansicht gibt es für diesen Text nicht.',
 };

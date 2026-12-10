@@ -78,3 +78,7 @@ K('bookmarks','Bookmarks','العلامات','Yer imleri','نشانات','Markah
 K('bookmark','Add bookmark','إضافة علامة','Yer imi ekle','نشان لگائیں','Tandai','Ajouter un signet','Lesezeichen setzen','Añadir marcador')
 K('removeBookmark','Remove bookmark','إزالة العلامة','Yer imini kaldır','نشان ہٹائیں','Hapus markah','Retirer le signet','Lesezeichen entfernen','Quitar marcador')
 K('noBookmarks','No bookmarks yet. Tap the bookmark icon on any ayah.','لا توجد علامات بعد. اضغط أيقونة العلامة عند أي آية.','Henüz yer imi yok. Bir âyetteki yer imi simgesine dokunun.','ابھی کوئی نشان نہیں۔ کسی آیت پر نشان کا آئیکن دبائیں۔','Belum ada markah. Ketuk ikon markah pada ayat mana pun.','Aucun signet pour l\'instant. Touchez l\'icône de signet sur un verset.','Noch keine Lesezeichen. Tippe bei einem Vers auf das Lesezeichen-Symbol.','Aún no hay marcadores. Toca el icono de marcador en cualquier aleya.')
+# page view
+K('pageView','Pages','الصفحات','Sayfalar','صفحات','Halaman','Pages','Seiten','Páginas')
+K('ayahView','Ayah list','قائمة الآيات','Âyet listesi','آیات کی فہرست','Daftar ayat','Liste des versets','Aya-Liste','Lista de aleyas')
+K('pageViewUnavailable','The page view is not available for this text.','عرض الصفحات غير متاح لهذا النص.','Sayfa görünümü bu metin için yok.','اس متن کے لیے صفحات کی نمائش دستیاب نہیں۔','Tampilan halaman tidak tersedia untuk teks ini.','L\'affichage par pages n\'est pas disponible pour ce texte.','Die Seitenansicht gibt es für diesen Text nicht.','La vista por páginas no está disponible para este texto.')

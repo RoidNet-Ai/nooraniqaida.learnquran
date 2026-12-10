@@ -258,4 +258,7 @@ const Map<String, String> esStrings = {
   'bookmark': 'Añadir marcador',
   'removeBookmark': 'Quitar marcador',
   'noBookmarks': 'Aún no hay marcadores. Toca el icono de marcador en cualquier aleya.',
+  'pageView': 'Páginas',
+  'ayahView': 'Lista de aleyas',
+  'pageViewUnavailable': 'La vista por páginas no está disponible para este texto.',
 };

@@ -40,6 +40,7 @@ class AppState {
     this.riwayah = 'hafs',
     this.playbackSpeed = 1.0,
     this.repeatAyah = 1,
+    this.readerView = 'ayahs',
     this.lastSurah = 0,
     this.lastAyah = 0,
     this.bookmarks = const {},
@@ -71,6 +72,10 @@ class AppState {
   /// How many times each ayah repeats before the reader moves on, one of
   /// [AppStore.repeats]. 1 means play once.
   final int repeatAyah;
+
+  /// How the reader shows a surah: 'ayahs' (a card per ayah) or 'pages' (the
+  /// mushaf page layout, when the approved file supplies it).
+  final String readerView;
 
   /// Where the reader last stopped: 1 to 114, or 0 when nothing is recorded.
   final int lastSurah;
@@ -108,6 +113,7 @@ class AppState {
     String? riwayah,
     double? playbackSpeed,
     int? repeatAyah,
+    String? readerView,
     int? lastSurah,
     int? lastAyah,
     Set<String>? bookmarks,
@@ -130,6 +136,7 @@ class AppState {
     riwayah: riwayah ?? this.riwayah,
     playbackSpeed: playbackSpeed ?? this.playbackSpeed,
     repeatAyah: repeatAyah ?? this.repeatAyah,
+    readerView: readerView ?? this.readerView,
     lastSurah: lastSurah ?? this.lastSurah,
     lastAyah: lastAyah ?? this.lastAyah,
     bookmarks: bookmarks ?? this.bookmarks,
@@ -200,6 +207,9 @@ class AppStore extends Notifier<AppState> {
     final cleanText = _snap(text, textScaleMin, textScaleStep, textScaleMax);
     final cleanArabic =
         _snap(arabic, arabicScaleMin, arabicScaleStep, arabicScaleMax);
+    final view = _prefs.getString('readerView') ?? 'ayahs';
+    final cleanView = view == 'pages' ? 'pages' : 'ayahs';
+    if (cleanView != view) _prefs.setString('readerView', cleanView);
     final storedSurah = _prefs.getInt('lastSurah') ?? 0;
     final storedAyah = _prefs.getInt('lastAyah') ?? 0;
     final cleanSurah = (storedSurah >= 1 && storedSurah <= 114) ? storedSurah : 0;
@@ -243,6 +253,7 @@ class AppStore extends Notifier<AppState> {
       riwayah: _validRiwayah(_prefs.getString('riwayah')),
       playbackSpeed: cleanSpeed,
       repeatAyah: cleanRepeat,
+      readerView: cleanView,
       lastSurah: cleanSurah,
       lastAyah: cleanAyah,
       bookmarks: marks,
@@ -312,6 +323,13 @@ class AppStore extends Notifier<AppState> {
     if (!repeats.contains(v)) return;
     _set(state.copyWith(repeatAyah: v));
     _prefs.setInt('repeatAyah', v);
+  }
+
+  /// Switches the reader between the ayah list and the mushaf pages.
+  void setReaderView(String v) {
+    if (v != 'ayahs' && v != 'pages') return;
+    _set(state.copyWith(readerView: v));
+    _prefs.setString('readerView', v);
   }
 
   /// Remembers where the reader stopped so the list can offer a way back.

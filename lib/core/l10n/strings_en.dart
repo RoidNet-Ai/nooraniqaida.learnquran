@@ -258,4 +258,7 @@ const Map<String, String> enStrings = {
   'bookmark': 'Add bookmark',
   'removeBookmark': 'Remove bookmark',
   'noBookmarks': 'No bookmarks yet. Tap the bookmark icon on any ayah.',
+  'pageView': 'Pages',
+  'ayahView': 'Ayah list',
+  'pageViewUnavailable': 'The page view is not available for this text.',
 };
