@@ -21,6 +21,26 @@ class VocabEntry {
   String meaning(String lang) => gloss[lang] ?? gloss['en'] ?? '';
 }
 
+/// One item on a printed mushaf page: a line of text, or the header of a
+/// surah that begins on this page (the UI draws the name and bismillah).
+class MushafPageItem {
+  const MushafPageItem.line(this.text) : surah = null;
+  const MushafPageItem.surah(this.surah) : text = '';
+
+  final String text;
+  final int? surah;
+
+  bool get isSurahHeader => surah != null;
+}
+
+/// One of the 604 pages of the Madinah mushaf, in its printed line breaks.
+class MushafPage {
+  const MushafPage(this.number, this.items);
+
+  final int number;
+  final List<MushafPageItem> items;
+}
+
 /// Quran text for the reader from the approved source file itself:
 /// assets/data/quran_ws_hafs.json, the byte-identical copy of quran.ws Quran
 /// Text `data/mushaf/hafs.json` (CC BY 4.0; the text is the King Fahd
@@ -38,6 +58,7 @@ class QuranRepo {
   late final Map<int, List<String>> _ayahs;
   Map<int, List<String>>? _complex;
   Map<int, List<String>>? _approved;
+  List<MushafPage>? _pages;
   final Map<String, Map<int, List<String>>> _byRiwayah = {};
   late final List<QuranWord> frequent;
   late final int totalTokens;
@@ -138,6 +159,120 @@ class QuranRepo {
     return out;
   }
 
+  /// The printed page layout of the approved file: 604 pages, each split into
+  /// the file's own 8,820 lines, with the ayah numbers printed after the last
+  /// word of each ayah. Returns null on anything unexpected, so the page view
+  /// simply stays off rather than showing a wrong layout.
+  static List<MushafPage>? _parsePages(String raw) {
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map<String, dynamic>) return null;
+    final words = decoded['words'];
+    final pageStarts = decoded['page_starts'];
+    final lineStarts = decoded['line_starts'];
+    final ayahStarts = decoded['ayah_starts'];
+    final surahStarts = decoded['surah_starts'];
+    final surahs = decoded['surahs'];
+    final types = decoded['mark_types'];
+    final rawMarks = decoded['marks'];
+    if (words is! List || pageStarts is! List || lineStarts is! List) return null;
+    if (ayahStarts is! List || surahStarts is! List || surahs is! List) {
+      return null;
+    }
+    if (types is! List || rawMarks is! List) return null;
+
+    final w = words.cast<String>();
+    final ps = pageStarts.cast<int>();
+    final ls = lineStarts.cast<int>();
+    final as = ayahStarts.cast<int>();
+    final ss = surahStarts.cast<int>();
+
+    final before = <int, String>{};
+    final after = <int, String>{};
+    for (final m in rawMarks.cast<List>()) {
+      final t = types[m[1] as int];
+      if (t is! Map) return null;
+      final sign = t['sign'] as String;
+      final pos = m[0] as int;
+      if (t['side'] == 'before') {
+        final prev = before[pos];
+        before[pos] = prev == null ? sign : '$prev $sign';
+      } else {
+        after[pos] = '${after[pos] ?? ''}$sign';
+      }
+    }
+
+    // Word index of the last word of each ayah -> that ayah's number in its
+    // surah, which is what the printed page shows after the word.
+    final endAyah = <int, int>{};
+    var ayah = 0;
+    for (final meta in surahs) {
+      if (meta is! Map) return null;
+      final n = meta['ayah_count'] as int;
+      for (var k = 0; k < n; k++) {
+        final next = ayah + 1 < as.length ? as[ayah + 1] : w.length;
+        endAyah[next - 1] = k + 1;
+        ayah++;
+      }
+    }
+    if (ayah != as.length) return null;
+
+    final surahAt = <int, int>{
+      for (var s = 0; s < ss.length; s++) ss[s]: s + 1,
+    };
+
+    const arabicDigits = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+    String digits(int n) => n
+        .toString()
+        .split('')
+        .map((d) => arabicDigits[int.parse(d)])
+        .join();
+
+    final pages = <MushafPage>[];
+    for (var p = 0; p < ps.length; p++) {
+      final from = ps[p];
+      final to = p + 1 < ps.length ? ps[p + 1] : w.length;
+      final items = <MushafPageItem>[];
+      final header = surahAt[from];
+      if (header != null) items.add(MushafPageItem.surah(header));
+
+      final starts = <int>[
+        for (var i = 0; i < ls.length; i++)
+          if (ls[i] >= from && ls[i] < to) i,
+      ];
+      for (var li = 0; li < starts.length; li++) {
+        final lineStart = ls[starts[li]];
+        final lineEnd = starts[li] + 1 < ls.length
+            ? (ls[starts[li] + 1] > to ? to : ls[starts[li] + 1])
+            : w.length;
+        var b = StringBuffer();
+        for (var i = lineStart; i < lineEnd; i++) {
+          // A surah that starts here takes a header: the page-top one is
+          // already in, any other closes the current line first.
+          if (surahAt.containsKey(i) && i != from) {
+            if (b.isNotEmpty) items.add(MushafPageItem.line(b.toString()));
+            b = StringBuffer();
+            items.add(MushafPageItem.surah(surahAt[i]!));
+          } else if (b.isNotEmpty) {
+            b.write(' ');
+          }
+          final pre = before[i];
+          if (pre != null) {
+            b.write(pre);
+            b.write(' ');
+          }
+          b.write(w[i]);
+          final post = after[i];
+          if (post != null) b.write(post);
+          final n = endAyah[i];
+          if (n != null) b.write('\uFD3F${digits(n)}\uFD3E');
+        }
+        if (b.isNotEmpty) items.add(MushafPageItem.line(b.toString()));
+      }
+      pages.add(MushafPage(p + 1, items));
+    }
+    return pages;
+  }
+
   static int globalAyah(int surah, int ayah) => _offset[surah - 1] + ayah;
 
   Future<void> load([AssetBundle? bundle]) async {
@@ -147,7 +282,8 @@ class QuranRepo {
     final map = _parse(raw);
     _ayahs = map;
     try {
-      final hafs = _parseMushaf(await b.loadString('assets/data/quran_ws_hafs.json'));
+      final hafsRaw = await b.loadString('assets/data/quran_ws_hafs.json');
+      final hafs = _parseMushaf(hafsRaw);
       // Hafs is the app's learning text, so it must match the official counts
       // the lessons and quizzes are built on.
       if (hafs != null &&
@@ -157,6 +293,7 @@ class QuranRepo {
           )) {
         _approved = hafs;
         _byRiwayah['hafs'] = hafs;
+        _pages = _parsePages(hafsRaw);
       } else {
         _approved = null;
       }
@@ -221,6 +358,10 @@ class QuranRepo {
   /// True when the reader has a King Fahd Complex text (approved source or
   /// the copy extracted from the Complex's document).
   bool get usesComplexText => _approved != null || _complex != null;
+
+  /// The 604 printed pages of the mushaf, or null when the approved file is
+  /// not the one in use (the page layout ships only with that file).
+  List<MushafPage>? get mushafPages => _pages;
 
   /// Ayah text for the reader: the approved quran.ws hafs.json text, unchanged
   /// (render with [AppText.quran]); the extracted King Fahd Complex text if

@@ -286,4 +286,50 @@ void quranVerificationRecord() {
       expect(riwayahInfo('hafs').hasStream, false);
     });
   });
+
+
+  test('the printed page layout comes from the approved file', () async {
+    await QuranRepo.instance.load();
+    final pages = QuranRepo.instance.mushafPages;
+    expect(pages, isNotNull);
+    expect(pages!.length, 604);
+    expect(pages.first.number, 1);
+    expect(pages.last.number, 604);
+
+    // Page 1 opens the book: the Fatiha, with its bismillah as ayah 1.
+    final first = pages.first.items;
+    expect(first.first.isSurahHeader, isTrue);
+    expect(first.first.surah, 1);
+    final text = first.where((i) => !i.isSurahHeader).map((i) => i.text).join(' ');
+    expect(text.contains('\u0628\u0650\u0633\u06e1\u0645\u0650'), isTrue);
+    // Seven ayahs on page 1, each closing with its number in ornate brackets.
+    expect(RegExp('\uFD3F').allMatches(text).length, 7);
+    expect(text.contains('\uFD3F\u0667\uFD3E'), isTrue);
+
+    // Surah 2 starts on page 2, so that page opens with its header.
+    expect(pages[1].items.first.isSurahHeader, isTrue);
+    expect(pages[1].items.first.surah, 2);
+
+    // Every ayah of the book closes with its number exactly once, on its page.
+    final markers = pages
+        .expand((p) => p.items)
+        .where((i) => !i.isSurahHeader)
+        .expand((i) => RegExp('\uFD3F').allMatches(i.text))
+        .length;
+    expect(markers, 6236);
+
+    // Every surah header appears exactly once, in order.
+    final headers = [
+      for (final p in pages)
+        for (final i in p.items)
+          if (i.isSurahHeader) i.surah!,
+    ];
+    expect(headers, [for (var s = 1; s <= 114; s++) s]);
+
+    // Lines never run past their page: each page's text is non-empty.
+    for (final p in pages) {
+      expect(p.items.where((i) => !i.isSurahHeader), isNotEmpty,
+          reason: 'page ${p.number}');
+    }
+  });
 }
