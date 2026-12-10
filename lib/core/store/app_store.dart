@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/strings.dart';
+
 final prefsProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError('override in main');
 });
@@ -112,6 +114,25 @@ class AppStore extends Notifier<AppState> {
     return _load();
   }
 
+  /// Values the settings controls can show. A stored value outside these
+  /// lists would leave a dropdown or a slider with nothing to show, so the
+  /// load clamps it and writes the default back.
+  static const themeCodes = {'system', 'light', 'dark'};
+  static const textScaleMin = 0.85;
+  static const textScaleStep = 0.05;
+  static const textScaleMax = 1.4;
+  static const arabicScaleMin = 0.8;
+  static const arabicScaleStep = 0.1;
+  static const arabicScaleMax = 1.6;
+
+  /// Snaps [v] to the nearest slider step and keeps it inside the range.
+  static double _snap(double v, double min, double step, double max) {
+    if (v.isNaN || v.isInfinite) return min;
+    final snapped = min + ((v - min) / step).round() * step;
+    // Keep two decimals: 0.8 + 4 * 0.1 is 1.2000000000000002 in binary.
+    return double.parse(snapped.clamp(min, max).toStringAsFixed(2));
+  }
+
   AppState _load() {
     Map<String, dynamic> json(String k) {
       try {
@@ -121,12 +142,31 @@ class AppStore extends Notifier<AppState> {
       }
     }
 
+    final lang = _prefs.getString('langCode') ?? 'system';
+    final theme = _prefs.getString('themeCode') ?? 'system';
+    final text = _prefs.getDouble('textScale') ?? 1.0;
+    final arabic = _prefs.getDouble('arabicScale') ?? 1.0;
+    final cleanLang =
+        (lang == 'system' || supportedLangCodes.contains(lang)) ? lang : 'system';
+    final cleanTheme = themeCodes.contains(theme) ? theme : 'system';
+    final cleanText = _snap(text, textScaleMin, textScaleStep, textScaleMax);
+    final cleanArabic =
+        _snap(arabic, arabicScaleMin, arabicScaleStep, arabicScaleMax);
+    if (cleanLang != lang ||
+        cleanTheme != theme ||
+        cleanText != text ||
+        cleanArabic != arabic) {
+      _prefs.setString('langCode', cleanLang);
+      _prefs.setString('themeCode', cleanTheme);
+      _prefs.setDouble('textScale', cleanText);
+      _prefs.setDouble('arabicScale', cleanArabic);
+    }
     return AppState(
       onboarded: _prefs.getBool('onboarded') ?? false,
-      langCode: _prefs.getString('langCode') ?? 'system',
-      themeCode: _prefs.getString('themeCode') ?? 'system',
-      textScale: _prefs.getDouble('textScale') ?? 1.0,
-      arabicScale: _prefs.getDouble('arabicScale') ?? 1.0,
+      langCode: cleanLang,
+      themeCode: cleanTheme,
+      textScale: cleanText,
+      arabicScale: cleanArabic,
       nastaliq: _prefs.getBool('nastaliq') ?? false,
       showLatin: _prefs.getBool('showLatin') ?? true,
       reciter: _validReciter(_prefs.getString('reciter')),
