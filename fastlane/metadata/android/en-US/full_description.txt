@@ -3,7 +3,7 @@ Learn to read Arabic and the Quran step by step.
 - Noorani Qaida in 17 structured lessons, from letters to joined words
 - Arabic letter forms and the most frequent Quranic words
 - Surah reader with per-ayah audio (streamed from Quran Foundation, with credit)
-- Quran text: King Fahd Complex Hafs edition
+- Quran text: King Fahd Complex Hafs edition, unmodified, via quran.ws Quran Text (CC BY 4.0)
 - English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish and Bengali interface
 - Works offline for lessons and text; audio streams when online.
 

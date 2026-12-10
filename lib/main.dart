@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
-import 'core/services/ad_service.dart';
 import 'core/services/purchase_service.dart';
 import 'core/store/app_store.dart';
 import 'data/quran_repo.dart';
@@ -25,7 +24,6 @@ Future<void> main() async {
   }
   await QuranRepo.instance.load();
   await PurchaseService.init(); // cached entitlement first, then RevenueCat
-  unawaited(AdService.init());
   ErrorWidget.builder = (details) => _BuildErrorCard(details);
   runApp(
     ProviderScope(

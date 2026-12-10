@@ -11,7 +11,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:noorani_qaida/app.dart';
-import 'package:noorani_qaida/core/services/ad_service.dart';
 import 'package:noorani_qaida/core/services/audio_service.dart';
 import 'package:noorani_qaida/core/services/purchase_service.dart';
 import 'package:noorani_qaida/core/store/app_store.dart';
@@ -71,7 +70,6 @@ Future<void> _save(WidgetTester tester, String name) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() {
-    AdService.disabled = true;
     PurchaseService.disabled = true;
     AudioService.disabled = true;
   });

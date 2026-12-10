@@ -3,7 +3,7 @@ Belajar membaca bahasa Arab dan Al-Quran langkah demi langkah.
 - Noorani Qaida dalam 17 pelajaran terstruktur, dari huruf hingga kata tersambung
 - Bentuk huruf Arab dan kata-kata Al-Quran yang paling sering muncul
 - Pembaca surah dengan audio per ayat (streaming dari Quran Foundation, dengan kredit)
-- Teks Al-Quran: edisi Hafs Kompleks Raja Fahd
+- Teks Al-Quran: edisi Hafs Kompleks Raja Fahd, tanpa perubahan, melalui quran.ws Quran Text (CC BY 4.0)
 - Antarmuka Inggris, Arab, Turki dan Indonesia
 - Pelajaran dan teks bekerja offline; audio streaming saat online.
 - Antarmuka Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol dan Bengali

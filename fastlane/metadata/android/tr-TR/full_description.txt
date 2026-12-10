@@ -3,7 +3,7 @@ Arapça ve Kuran okumayı adım adım öğrenin.
 - 17 düzenli derste Nurani Kaide: harflerden birleşik kelimelere
 - Arapça harf biçimleri ve en sık geçen Kuran kelimeleri
 - Ayet ayet sesli sure okuyucu (Quran Foundation'dan, kaynak gösterilerek)
-- Kuran metni: Kral Fahd Külliyesi Hafs nüshası
+- Kuran metni: Kral Fahd Külliyesi Hafs nüshası, değiştirilmemiş, quran.ws Quran Text (CC BY 4.0) üzerinden
 - İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca ve Bengalce arayüz
 - Dersler ve metinler çevrimdışı; ses çevrimiçi akışla.
 

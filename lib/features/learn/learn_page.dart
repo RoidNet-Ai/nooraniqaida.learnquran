@@ -10,7 +10,6 @@ import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets.dart';
-import '../../core/widgets_banner.dart';
 import '../../data/curriculum.dart';
 import '../quiz/quiz_page.dart';
 
@@ -60,7 +59,6 @@ class LearnPage extends ConsumerWidget {
     final next = _nextLesson(app, pro0);
     return Scaffold(
       appBar: AppBar(title: Text(context.t('learnTitle'))),
-      bottomNavigationBar: const BannerAdBox(),
       body: ValueListenableBuilder(
         valueListenable: PurchaseService.state,
         builder: (context, _, _) {

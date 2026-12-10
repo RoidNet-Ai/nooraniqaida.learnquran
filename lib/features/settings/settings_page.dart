@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +9,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
-import '../../core/services/ad_service.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/purchase_service.dart';
 import '../../core/store/app_store.dart';
@@ -167,16 +165,6 @@ class SettingsPage extends ConsumerWidget {
             title: Text(context.t('termsOfUse')),
             onTap: () => _open(AppConfig.termsOfUseUrl),
           ),
-          FutureBuilder<bool>(
-            future: AdService.privacyOptionsRequired(),
-            builder: (context, snap) => snap.data == true
-                ? ListTile(
-                    leading: const Icon(Icons.ads_click),
-                    title: Text(context.t('adPrivacy')),
-                    onTap: AdService.showPrivacyOptions,
-                  )
-                : const SizedBox.shrink(),
-          ),
           ListTile(
             leading: const Icon(Icons.restore),
             title: Text(context.t('restore')),
@@ -248,13 +236,9 @@ class _VersionTileState extends State<_VersionTile> {
   int _taps = 0;
 
   void _tap() {
-    // Debug only: the inspector needs an initialised SDK, and release builds here
-    // run with ads off, so the SDK is never initialised and this call would throw.
+    // Debug only counter, kept for the version tile's tap easter egg.
     if (!kDebugMode) return;
-    if (++_taps >= 7) {
-      _taps = 0;
-      MobileAds.instance.openAdInspector((_) {});
-    }
+    if (++_taps >= 7) _taps = 0;
   }
 
   @override

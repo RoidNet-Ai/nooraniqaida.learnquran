@@ -3,7 +3,7 @@ Apprenez à lire l'arabe et le Coran pas à pas.
 - Qaida Nourania en 17 leçons structurées, des lettres aux mots liés
 - Formes des lettres arabes et mots coraniques les plus fréquents
 - Lecteur de sourates avec audio verset par verset (diffusé depuis Quran Foundation, avec mention)
-- Texte du Coran : édition Hafs du Complexe du Roi Fahd
+- Texte du Coran : édition Hafs du Complexe du Roi Fahd, non modifiée, via quran.ws Quran Text (CC BY 4.0)
 - Interface en anglais, ourdou, arabe, turc, indonésien, français, allemand, espagnol et bengali
 - Leçons et texte hors ligne ; l'audio est diffusé en ligne.
 
