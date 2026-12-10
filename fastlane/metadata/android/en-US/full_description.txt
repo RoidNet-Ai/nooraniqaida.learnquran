@@ -4,7 +4,7 @@ Learn to read Arabic and the Quran step by step.
 - Arabic letter forms and the most frequent Quranic words
 - Surah reader with per-ayah audio (streamed from Quran Foundation, with credit)
 - Quran text: King Fahd Complex Hafs edition
-- English, Arabic, Urdu, Indonesian, Turkish, French, German and Spanish interface
+- English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish and Bengali interface
 - Works offline for lessons and text; audio streams when online.
 
 Free: Qaida lessons 1 to 8, 30 core word meanings and the first 10 frequent-word sets. Optional Pro unlocks lessons 9 to 17 and the remaining word lists, as a yearly subscription or a one-time lifetime purchase. The yearly subscription renews automatically unless cancelled at least 24 hours before renewal, and can be managed or cancelled in Google Play subscriptions.
