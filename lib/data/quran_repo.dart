@@ -21,8 +21,8 @@ class VocabEntry {
   String meaning(String lang) => gloss[lang] ?? gloss['en'] ?? '';
 }
 
-/// One item on a printed mushaf page: a line of text, or the header of a
-/// surah that begins on this page (the UI draws the name and bismillah).
+/// One item on a mushaf page: a line of text, or the header of a surah that
+/// begins on this page (the UI draws the name and bismillah).
 class MushafPageItem {
   const MushafPageItem.line(this.text) : surah = null;
   const MushafPageItem.surah(this.surah) : text = '';
@@ -33,7 +33,13 @@ class MushafPageItem {
   bool get isSurahHeader => surah != null;
 }
 
-/// One of the 604 pages of the Madinah mushaf, in its printed line breaks.
+/// One of the 604 pages of the Madinah mushaf.
+///
+/// The page breaks are the release's own explicit page breaks. The line breaks
+/// inside a page are not in the release: they are reconstructed from the
+/// document's line breaks, paragraph boundaries and surah headings, and
+/// validated against the King Fahd print for all 6,236 ayahs
+/// (layers.derived.line in the approved file, 6,236 of 6,236 agreeing).
 class MushafPage {
   const MushafPage(this.number, this.items);
 
@@ -159,9 +165,9 @@ class QuranRepo {
     return out;
   }
 
-  /// The printed page layout of the approved file: 604 pages, each split into
-  /// the file's own 8,820 lines, with the ayah numbers printed after the last
-  /// word of each ayah. Returns null on anything unexpected, so the page view
+  /// The page layout of the approved file: its 604 explicit pages, each split
+  /// into 8,820 lines that the release reconstructs and validates rather than
+  /// encodes (see [MushafPage]), with each ayah's number after its last word. Returns null on anything unexpected, so the page view
   /// simply stays off rather than showing a wrong layout.
   static List<MushafPage>? _parsePages(String raw) {
     final decoded = jsonDecode(raw);
@@ -202,7 +208,7 @@ class QuranRepo {
     }
 
     // Word index of the last word of each ayah -> that ayah's number in its
-    // surah, which is what the printed page shows after the word.
+    // surah, which is what the page shows after the word.
     final endAyah = <int, int>{};
     var ayah = 0;
     for (final meta in surahs) {
@@ -359,8 +365,13 @@ class QuranRepo {
   /// the copy extracted from the Complex's document).
   bool get usesComplexText => _approved != null || _complex != null;
 
-  /// The 604 printed pages of the mushaf, or null when the approved file is
-  /// not the one in use (the page layout ships only with that file).
+  /// The 604 pages of the mushaf, or null when the approved file is not the one
+  /// in use (the page layout ships only with that file).
+  ///
+  /// Wording rule for anything the user sees: the pages are the release's, but
+  /// the line breaks inside them are reconstructed and validated against the
+  /// King Fahd print. A caption may say that. It must never call this a printed
+  /// or exact print layout, because the release does not encode printed lines.
   List<MushafPage>? get mushafPages => _pages;
 
   /// Ayah text for the reader: the approved quran.ws hafs.json text, unchanged

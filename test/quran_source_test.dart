@@ -288,7 +288,7 @@ void quranVerificationRecord() {
   });
 
 
-  test('the printed page layout comes from the approved file', () async {
+  test('the page layout comes from the approved file', () async {
     await QuranRepo.instance.load();
     final pages = QuranRepo.instance.mushafPages;
     expect(pages, isNotNull);
