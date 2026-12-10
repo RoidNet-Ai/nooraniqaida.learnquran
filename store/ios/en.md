@@ -12,7 +12,7 @@ tajweed,letters,beginner,lessons,recitation,surah,words,kids,huruf,alif,ba,hijai
 ## Promotional text (118/170)
 Learn Quran reading from the first letter. 17 short lessons, the Arabic alphabet and a calm reader for all 114 surahs.
 
-## Description (939/4000)
+## Description (1288/4000)
 Noorani Qaida: learn Quran reading from the very first letter.
 
 Noorani Qaida is a calm, step by step way to learn Quran reading. No teacher and no Arabic are needed to begin. You learn the letters, then the sounds, then you read.
@@ -30,6 +30,9 @@ READ
 - All 114 surahs in the Uthmani script
 - A reciter for each ayah, streaming
 - Mark what you have read and set the text size
+
+FREE AND PRO
+Free: the full Quran reader, lessons 1 to 8, the first 30 core words and the first 10 sets of frequent words (500 forms). Pro unlocks the remaining lessons and supports ongoing development. You can choose monthly or yearly (both renew automatically until you cancel in your App Store account settings) or a one-time lifetime purchase.
 
 GOOD TO KNOW
 This app is a learning aid. A teacher is the sure way to learn exact pronunciation and tajweed. Quran text: King Fahd Complex (Hafs), Tanzil. Audio: Quran Foundation (streamed). No Quran translation is included.

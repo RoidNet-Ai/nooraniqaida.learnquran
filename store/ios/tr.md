@@ -12,7 +12,7 @@ tecvid,harekeler,sure,ayet,kelime,ders,çocuk,yetişkin,başlangıç,tenvin,okun
 ## Promotional text (108/170)
 İlk harften Kuran okumayı öğrenin. 17 kısa ders, Arap harfleri ve 114 sûrenin tamamı için sakin bir okuyucu.
 
-## Description (962/4000)
+## Description (1311/4000)
 Elif Ba: ilk harften Kuran okumayı öğrenin.
 
 Elif Ba, Kuran öğrenmek için sakin ve adım adım bir yoldur. Başlamak için öğretmen ya da Arapça bilgisi gerekmez. Önce harfleri, sonra sesleri öğrenir, sonra okursunuz.
@@ -30,6 +30,9 @@ OKUMA
 - 114 sûrenin tamamı Uthmani yazıyla
 - Her âyet için bir kâri, internet üzerinden dinlenir
 - Okuduklarınızı işaretleyin, yazı boyutunu ayarlayın
+
+ÜCRETSİZ VE PRO
+Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve ilk 10 sık kelime seti (500 biçim). Pro kalan dersleri açar ve geliştirmenin sürmesine destek olur. Aylık ya da yıllık abonelik (ikisi de App Store hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
 
 BİLMENİZ GEREKENLER
 Bu uygulama bir öğrenme yardımcısıdır. Tam telaffuz ve tecvit için en güvenilir yol bir hocadır. Kuran metni: Kral Fahd Kompleksi (Hafs), Tanzil. Ses: Quran Foundation (quran.foundation), internet üzerinden yayınlanır. Kuran meali dahil değildir.
