@@ -44,7 +44,7 @@ Free: the full Quran reader, lessons 1 to 8, the first 30 core words and the fir
 
 ℹ️ Good to Know
 
-This app is a learning aid. Latin letters for sounds are simplified; a teacher is still the sure way to learn tajweed. Quran text: King Fahd Complex (Hafs), Tanzil, unmodified. Audio: Quran Foundation (streamed). No Quran translation is included. App languages: English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish.
+This app is a learning aid. Latin letters for sounds are simplified; a teacher is still the sure way to learn tajweed. Quran text: King Fahd Complex (Hafs), Tanzil, unmodified. Audio: Quran Foundation (streamed). No Quran translation is included. App languages: English, Urdu, Arabic, Turkish, Indonesian, French, German, Spanish, Bengali.
 
 💡 Why Learners Like This Approach
 

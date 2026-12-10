@@ -44,7 +44,7 @@ Gratis: pembaca Al-Quran lengkap, pelajaran 1 sampai 8, 30 kata inti pertama, da
 
 ℹ️ Perlu Diketahui
 
-Aplikasi ini alat bantu belajar. Huruf Latin untuk bunyi dibuat sederhana, dan guru tetap jalan yang aman untuk pelafalan dan tajwid yang tepat. Teks Al-Quran: Kompleks Raja Fahd (Hafs), Tanzil, tanpa perubahan. Audio: Quran Foundation (streaming). Terjemahan Al-Quran tidak disertakan. Bahasa aplikasi: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol.
+Aplikasi ini alat bantu belajar. Huruf Latin untuk bunyi dibuat sederhana, dan guru tetap jalan yang aman untuk pelafalan dan tajwid yang tepat. Teks Al-Quran: Kompleks Raja Fahd (Hafs), Tanzil, tanpa perubahan. Audio: Quran Foundation (streaming). Terjemahan Al-Quran tidak disertakan. Bahasa aplikasi: Inggris, Urdu, Arab, Turki, Indonesia, Prancis, Jerman, Spanyol, Bengali.
 
 💡 Mengapa Pelajar Menyukai Cara Ini
 

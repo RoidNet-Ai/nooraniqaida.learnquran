@@ -44,7 +44,7 @@ Hazır hissettiğinizde Kuran okuyucusunu açın. 114 sûrenin tamamı Osmani ya
 
 ℹ️ Bilmeniz Gerekenler
 
-Bu uygulama bir öğrenme yardımcısıdır. Seslerin gösterimindeki Latin harfleri basitleştirilmiştir; tam telaffuz ve tecvid için öğretmen hâlâ en sağlam yoldur. Kuran metni: Kral Fahd Kompleksi (Hafs), Tanzil, değiştirilmeden. Ses: Quran Foundation (quran.foundation), internet üzerinden yayınlanır. Kuran meali dahil değildir. Uygulama dilleri: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca.
+Bu uygulama bir öğrenme yardımcısıdır. Seslerin gösterimindeki Latin harfleri basitleştirilmiştir; tam telaffuz ve tecvid için öğretmen hâlâ en sağlam yoldur. Kuran metni: Kral Fahd Kompleksi (Hafs), Tanzil, değiştirilmeden. Ses: Quran Foundation (quran.foundation), internet üzerinden yayınlanır. Kuran meali dahil değildir. Uygulama dilleri: İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca, Bengalce.
 
 💡 Öğrenenler Bu Yaklaşımı Neden Seviyor
 
