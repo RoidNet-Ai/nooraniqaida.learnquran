@@ -264,11 +264,13 @@ class _PaywallPageState extends State<PaywallPage> {
               ),
             ],
             const SizedBox(height: 8),
-            Text(
-              context.t('renewTerms'),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall,
-            ),
+            // A lifetime buyer must never be told the purchase renews.
+            if (_package?.packageType != PackageType.lifetime)
+              Text(
+                context.t('renewTerms'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall,
+              ),
             TextButton(
               onPressed: _busy ? null : _restore,
               child: Text(context.t('restore')),
