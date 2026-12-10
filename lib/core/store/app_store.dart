@@ -38,6 +38,8 @@ class AppState {
     this.showLatin = true,
     this.reciter = 'Alafasy',
     this.riwayah = 'hafs',
+    this.playbackSpeed = 1.0,
+    this.repeatAyah = 1,
     this.lessonBest = const {},
     this.srs = const {},
     this.xp = 0,
@@ -59,6 +61,13 @@ class AppState {
   /// Riwayah shown in the reader: 'hafs' (default) or another key from
   /// `lib/data/riwayat.dart`.
   final String riwayah;
+
+  /// Recitation speed in the reader, one of [AppStore.speeds].
+  final double playbackSpeed;
+
+  /// How many times each ayah repeats before the reader moves on, one of
+  /// [AppStore.repeats]. 1 means play once.
+  final int repeatAyah;
 
   /// Best quiz score (0 to 100) per key: 'L3', 'A', 'V', 'S2'.
   final Map<String, int> lessonBest;
@@ -85,6 +94,8 @@ class AppState {
     bool? showLatin,
     String? reciter,
     String? riwayah,
+    double? playbackSpeed,
+    int? repeatAyah,
     Map<String, int>? lessonBest,
     Map<String, List<int>>? srs,
     int? xp,
@@ -102,6 +113,8 @@ class AppState {
     showLatin: showLatin ?? this.showLatin,
     reciter: reciter ?? this.reciter,
     riwayah: riwayah ?? this.riwayah,
+    playbackSpeed: playbackSpeed ?? this.playbackSpeed,
+    repeatAyah: repeatAyah ?? this.repeatAyah,
     lessonBest: lessonBest ?? this.lessonBest,
     srs: srs ?? this.srs,
     xp: xp ?? this.xp,
@@ -137,6 +150,11 @@ class AppStore extends Notifier<AppState> {
   static const arabicScaleStep = 0.1;
   static const arabicScaleMax = 1.6;
 
+  /// Speeds and repeat counts the reader controls offer. A value outside these
+  /// lists would leave a chip with nothing selected, so the load resets it.
+  static const List<double> speeds = [0.5, 0.75, 1.0, 1.25, 1.5];
+  static const List<int> repeats = [1, 2, 3, 5];
+
   /// Snaps [v] to the nearest slider step and keeps it inside the range.
   static double _snap(double v, double min, double step, double max) {
     if (v.isNaN || v.isInfinite) return min;
@@ -164,14 +182,22 @@ class AppStore extends Notifier<AppState> {
     final cleanText = _snap(text, textScaleMin, textScaleStep, textScaleMax);
     final cleanArabic =
         _snap(arabic, arabicScaleMin, arabicScaleStep, arabicScaleMax);
+    final speed = _prefs.getDouble('playbackSpeed') ?? 1.0;
+    final repeat = _prefs.getInt('repeatAyah') ?? 1;
+    final cleanSpeed = speeds.contains(speed) ? speed : 1.0;
+    final cleanRepeat = repeats.contains(repeat) ? repeat : 1;
     if (cleanLang != lang ||
         cleanTheme != theme ||
         cleanText != text ||
-        cleanArabic != arabic) {
+        cleanArabic != arabic ||
+        cleanSpeed != speed ||
+        cleanRepeat != repeat) {
       _prefs.setString('langCode', cleanLang);
       _prefs.setString('themeCode', cleanTheme);
       _prefs.setDouble('textScale', cleanText);
       _prefs.setDouble('arabicScale', cleanArabic);
+      _prefs.setDouble('playbackSpeed', cleanSpeed);
+      _prefs.setInt('repeatAyah', cleanRepeat);
     }
     return AppState(
       onboarded: _prefs.getBool('onboarded') ?? false,
@@ -183,6 +209,8 @@ class AppStore extends Notifier<AppState> {
       showLatin: _prefs.getBool('showLatin') ?? true,
       reciter: _validReciter(_prefs.getString('reciter')),
       riwayah: _validRiwayah(_prefs.getString('riwayah')),
+      playbackSpeed: cleanSpeed,
+      repeatAyah: cleanRepeat,
       lessonBest: json('lessonBest').map((k, v) => MapEntry(k, v as int)),
       srs: json('srs').map((k, v) => MapEntry(k, (v as List).cast<int>())),
       xp: _prefs.getInt('xp') ?? 0,
@@ -235,6 +263,20 @@ class AppStore extends Notifier<AppState> {
   void setReciter(String v) {
     _set(state.copyWith(reciter: v));
     _prefs.setString('reciter', v);
+  }
+
+  /// Recitation speed for the reader. Only the offered speeds are accepted.
+  void setPlaybackSpeed(double v) {
+    if (!speeds.contains(v)) return;
+    _set(state.copyWith(playbackSpeed: v));
+    _prefs.setDouble('playbackSpeed', v);
+  }
+
+  /// How many times each ayah repeats. Only the offered counts are accepted.
+  void setRepeatAyah(int v) {
+    if (!repeats.contains(v)) return;
+    _set(state.copyWith(repeatAyah: v));
+    _prefs.setInt('repeatAyah', v);
   }
 
   /// Switches the reader text. The text is loaded before the setting changes,

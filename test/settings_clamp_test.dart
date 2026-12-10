@@ -42,4 +42,18 @@ void main() {
     expect(state.textScale, 1.1);
     expect(state.arabicScale, 1.2);
   });
+
+  test('a stored speed or repeat count outside the controls is reset',
+      () async {
+    final state = await load({'playbackSpeed': 3.0, 'repeatAyah': 7});
+    expect(state.playbackSpeed, 1.0);
+    expect(state.repeatAyah, 1);
+  });
+
+  test('a stored speed and repeat count the controls offer are kept',
+      () async {
+    final state = await load({'playbackSpeed': 1.25, 'repeatAyah': 3});
+    expect(state.playbackSpeed, 1.25);
+    expect(state.repeatAyah, 3);
+  });
 }

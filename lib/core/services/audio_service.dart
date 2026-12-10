@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
@@ -34,6 +36,10 @@ class AudioService {
   AudioPlayer? _player;
   FlutterTts? _tts;
   bool? _ttsArabic;
+
+  /// Bumped by every new run and by [stop]; an older run sees the change and
+  /// ends instead of playing over the new one.
+  int _run = 0;
   final ValueNotifier<int?> playingGlobalAyah = ValueNotifier(null);
 
   static String ayahUrl(String reciter, int surah, int ayah) {
@@ -72,43 +78,103 @@ class AudioService {
     int surah,
     int ayah, {
     double speed = 1.0,
-  }) async {
-    if (disabled) return false;
-    final g = QuranRepo.globalAyah(surah, ayah);
+    int repeat = 1,
+  }) => playSequence(
+    reciter: reciter,
+    surah: surah,
+    from: ayah,
+    to: ayah,
+    speed: speed,
+    repeat: repeat,
+  );
+
+  /// Plays ayahs [from] to [to] in order, repeating each one [repeat] times at
+  /// [speed]. Returns as soon as the first ayah has started, or false when it
+  /// could not start; the rest of the run continues on its own.
+  ///
+  /// A newer run, [stop] or leaving the reader cancels an older one through
+  /// [_run], so only the newest recitation is ever heard.
+  Future<bool> playSequence({
+    required String reciter,
+    required int surah,
+    required int from,
+    required int to,
+    double speed = 1.0,
+    int repeat = 1,
+  }) {
+    if (disabled) return Future.value(false);
+    final run = ++_run;
+    final started = Completer<bool>();
+    final p = _player ??= AudioPlayer();
+    _playRange(p, run, reciter, surah, from, to, speed, repeat, started);
+    return started.future;
+  }
+
+  Future<void> _playRange(
+    AudioPlayer p,
+    int run,
+    String reciter,
+    int surah,
+    int from,
+    int to,
+    double speed,
+    int repeat,
+    Completer<bool> started,
+  ) async {
     try {
-      final p = _player ??= AudioPlayer();
       await p.stop();
-      playingGlobalAyah.value = g;
-      await p.setUrl(ayahUrl(reciter, surah, ayah));
-      await p.setSpeed(speed);
-      await p.play();
-      if (playingGlobalAyah.value == g) playingGlobalAyah.value = null;
-      return true;
+      for (var n = from; n <= to && run == _run; n++) {
+        playingGlobalAyah.value = QuranRepo.globalAyah(surah, n);
+        await p.setUrl(ayahUrl(reciter, surah, n));
+        await p.setSpeed(speed);
+        if (!started.isCompleted) started.complete(true);
+        for (var r = 0; r < repeat && run == _run; r++) {
+          await p.seek(Duration.zero);
+          // play() completes when the ayah ends or when it is stopped.
+          await p.play();
+        }
+      }
     } catch (e) {
       debugPrint('Audio: $e');
-      playingGlobalAyah.value = null;
-      return false;
+    } finally {
+      if (!started.isCompleted) started.complete(false);
+      if (run == _run) playingGlobalAyah.value = null;
+    }
+  }
+
+  /// Applies a new speed to whatever is playing right now.
+  Future<void> setSpeed(double v) async {
+    try {
+      await _player?.setSpeed(v);
+    } catch (e) {
+      debugPrint('Audio: $e');
     }
   }
 
   /// Plays one whole surah from mp3quran (surah-level, used by the riwayat
   /// whose audio is only published as one file per surah). Returns false when
   /// it could not be played.
-  Future<bool> playSurahUrl(String url) async {
+  Future<bool> playSurahUrl(String url, {double speed = 1.0}) async {
     if (disabled) return false;
+    final run = ++_run;
     try {
       final p = _player ??= AudioPlayer();
       await p.stop();
       await p.setUrl(url);
+      await p.setSpeed(speed);
       await p.play();
       return true;
     } catch (e) {
       debugPrint('Audio: $e');
       return false;
+    } finally {
+      if (run == _run) playingGlobalAyah.value = null;
     }
   }
 
+  /// Stops the recitation and cancels any run that is still queued.
   Future<void> stop() async {
+    _run++;
     playingGlobalAyah.value = null;
     await _player?.stop();
   }
