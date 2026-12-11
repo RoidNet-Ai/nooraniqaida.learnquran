@@ -176,22 +176,22 @@ List<RuleCard> ruleCards(int n) {
     case 14:
       return [
         RuleCard(
-          'ruleIdhhar',
+          'ruleIdhharCard',
           'ruleIdhharBody',
           noonRuleLetters[NoonRule.idhhar]!,
         ),
         RuleCard(
-          'ruleIdgham',
+          'ruleIdghamCard',
           'ruleIdghamBody',
           noonRuleLetters[NoonRule.idgham]!,
         ),
         RuleCard(
-          'ruleIqlab',
+          'ruleIqlabCard',
           'ruleIqlabBody',
           noonRuleLetters[NoonRule.iqlab]!,
         ),
         RuleCard(
-          'ruleIkhfa',
+          'ruleIkhfaCard',
           'ruleIkhfaBody',
           noonRuleLetters[NoonRule.ikhfa]!,
         ),
