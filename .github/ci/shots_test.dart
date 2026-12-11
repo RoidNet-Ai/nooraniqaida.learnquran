@@ -117,6 +117,36 @@ String pageSig(WidgetTester t) {
 }
 
 
+/// The screen a frame belongs to, as a name two frames can be compared by.
+///
+/// The route the frame was taken on, without its hash, plus the title the screen shows
+/// at the top of the page. The route alone collapses every tab of a shell into one
+/// screen; the first text in the tree collapses nothing at all, because on a question
+/// page it is the question. The topmost text is the title, so that is what this takes.
+String screenMarker(WidgetTester t) {
+  final top = stackTop(t)?.top ?? '';
+  final route = top.replaceFirst(RegExp(r'#[^#]*$'), '');
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final cutoff = size.height * 0.22;
+  final looksNumeric = RegExp(r'^[0-9:.,/ %+-]+$');
+  String title = '';
+  var bestY = double.infinity;
+  for (final e in find.byType(Text).evaluate().take(40)) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+    if (s.length < 4 || looksNumeric.hasMatch(s)) continue;
+    final ro = e.renderObject;
+    if (ro is! RenderBox || !ro.hasSize) continue;
+    final y = ro.localToGlobal(Offset.zero).dy;
+    if (y > cutoff || y >= bestY) continue;
+    bestY = y;
+    title = s.length > 48 ? s.substring(0, 48) : s;
+  }
+  if (title.isEmpty) return route;
+  return route.isEmpty ? title : '$route :: $title';
+}
+
+
 Offset? midRow(WidgetTester t) {
   final size = t.view.physicalSize / t.view.devicePixelRatio;
   Offset? best;
@@ -243,10 +273,15 @@ String? arrivalReason(StackTop? before, StackTop? after) {
   return null;
 }
 
-void _gap(String dirPath, String id, String why) {
+/// Record a screen the walk cannot photograph, with the reason it cannot.
+///
+/// The reason is one the guard knows: a gap that says no-arrival and a gap that says
+/// one-surface send the next reader to different places, and an invented reason is
+/// refused rather than silently accepted.
+void _gap(String dirPath, String id, String why, {String reason = 'no-arrival'}) {
   debugPrint('GAP $id: $why; no frame is named $id');
   File('$dirPath/manifest.txt')
-      .writeAsStringSync('- $id#0 not-applicable:no-arrival\n', mode: FileMode.append);
+      .writeAsStringSync('- $id#0 not-applicable:$reason\n', mode: FileMode.append);
 }
 
 /// Bring the home screen back to the top of its own content.
@@ -366,7 +401,9 @@ void main() {
         final p = '$dirPath/${(++n).toString().padLeft(2, '0')}.png';
         File(p).writeAsBytesSync(bytes);
         // The guard reads this: which screen each file is.
-        manifestLines.add('$p $label#$n');
+        // Which screen this frame is, in the form two frames can be compared by.
+        final mk = screenMarker(t);
+        manifestLines.add('$p $label#$n${mk.isEmpty ? '' : ' marker=$mk'}');
         File('$dirPath/manifest.txt')
             .writeAsStringSync('${manifestLines.join('\n')}\n');
         debugPrint('SHOT $n $label');
@@ -383,11 +420,24 @@ void main() {
     // it only when the pixels really are the same. Deciding on the text alone
     // skipped real screens and missed repeats at the same time.
     final seen = <String>{};
+    final usedMarkers = <String, String>{};
     Future<bool> shotScreen(String label) async {
       if (!seen.add(pageSig(t))) {
         debugPrint('NOTE $label: same text signature as an earlier screen');
       }
-      return shot(label);
+      // A screen this walk already photographed, reached again under another id: the
+      // app draws both ids on one surface, so record that instead of photographing it
+      // twice. The guard refuses two ids on one marker anyway.
+      final mk = screenMarker(t);
+      final owner = usedMarkers[mk];
+      if (mk.isNotEmpty && owner != null && owner != label) {
+        _gap(dirPath, label, 'the app draws $label on the same screen as $owner',
+            reason: 'one-surface');
+        return true;
+      }
+      final ok = await shot(label);
+      if (ok && mk.isNotEmpty) usedMarkers[mk] = label;
+      return ok;
     }
     final sp = await SharedPreferences.getInstance();
     // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
@@ -474,17 +524,17 @@ void main() {
       }
     }
     debugPrint('SCROLL extent=$extent before=$before');
-    if (extent == 0) {
-      // The content genuinely fits on this device. That is the only honest
-      // reason to have no scroll screen, and it is recorded rather than left
-      // to look like a walker that stopped walking.
-      debugPrint('NA scroll: no scroll extent on this device');
-      manifestLines.add('- scroll#0 not-applicable:no-scroll-extent');
-      File('$dirPath/manifest.txt')
-          .writeAsStringSync('${manifestLines.join('\n')}\n');
-    } else if (extent < 0) {
+    // The scroll step stays as a check and stops shipping a frame: the scrolled state
+    // is the screen main already is, and two frames of one screen is padding however
+    // their hashes differ. What the step proves is that content below the fold really
+    // renders, so the assertion is on the offset and not on the pixels - pixels differ
+    // for a cursor or a clock, and a drag that moved nothing can still change them.
+    if (extent < 0) {
       throw StateError('the capture could not read the scroll position on this device, so it '
           'cannot say whether this screen scrolls');
+    }
+    if (extent == 0) {
+      debugPrint('SCROLL fits: no content below the fold on this device');
     } else if (n < 9) {
       await t.drag(sc.first, const Offset(0, -420));
       await pumpFor(t, 1500);
@@ -492,15 +542,12 @@ void main() {
       try {
         after = t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
       } catch (_) {}
-      debugPrint('SCROLL extent=$extent before=$before after=$after');
-      if (after == before) {
-        throw StateError('the scroll drag did not move the scrollable: extent=$extent '
-            'before=$before after=$after; the walker never scrolled, so this is a walker '
-            'defect and not a screen this device cannot produce');
-      }
-      if (!await shotScreen('scroll')) {
-        throw StateError('the scrollable moved from $before to $after but the frame is '
-            'identical to one already taken; a pinned header or a stuck scrollable');
+      final moved = after - before;
+      debugPrint('SCROLL extent=$extent before=$before after=$after moved=$moved');
+      if (moved < 24) {
+        throw StateError('the scroll drag moved the scrollable by $moved px, which is noise: '
+            'extent=$extent before=$before after=$after. This step exists to prove content '
+            'below the fold renders, and this capture cannot say that');
       }
     }
     if (n < 9) {
