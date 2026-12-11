@@ -66,13 +66,14 @@ const List<RiwayahInfo> riwayat = [
     reciter: 'Mahmoud Khalil Al-Husary',
     fontFamily: 'KFGQPCWarsh',
   ),
+  // mp3quran moshaf 211: "Rewayat Aldori A'n Abi Amr - Murattal".
   RiwayahInfo(
     key: 'duri',
     nameEn: 'ad-Duri',
     nameAr: 'الدوري',
     ayahCount: 6217,
-    streamBase: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r4/',
-    reciter: 'Mahmoud Khalil Al-Husary',
+    streamBase: 'https://cdn.mp3quran.net/audio/fateh-zubair/r1/',
+    reciter: 'Alfateh Alzubair',
     fontFamily: 'KFGQPCDouri',
   ),
   RiwayahInfo(
@@ -84,13 +85,14 @@ const List<RiwayahInfo> riwayat = [
     reciter: 'Mahmoud Khalil Al-Husary',
     fontFamily: 'KFGQPCQaloun',
   ),
+  // mp3quran moshaf 65: "Rewayat Assosi A'n Abi Amr - Murattal".
   RiwayahInfo(
     key: 'susi',
     nameEn: 'al-Susi',
     nameAr: 'السوسي',
     ayahCount: 6218,
-    streamBase: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r9/',
-    reciter: 'Ahmad Deeban',
+    streamBase: 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/',
+    reciter: 'Abdulrasheed Soufi',
     fontFamily: 'KFGQPCSousi',
   ),
 ];

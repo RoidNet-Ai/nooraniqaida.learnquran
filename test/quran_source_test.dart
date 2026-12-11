@@ -279,9 +279,20 @@ void quranVerificationRecord() {
         riwayahInfo('warsh').surahUrl(2),
         'https://cdn.mp3quran.net/audio/mahmoud-husary/r3/002.mp3',
       );
+      // The settled reciters: ad-Duri from Alfateh Alzubair (mp3quran moshaf
+      // 211) and al-Susi from Abdulrasheed Soufi (moshaf 65). Husary's r4 and
+      // Ahmad Deban's r9 are both that riwayah too, but not the ones we ship.
       expect(
         riwayahInfo('duri').surahUrl(114),
-        'https://cdn.mp3quran.net/audio/mahmoud-husary/r4/114.mp3',
+        'https://cdn.mp3quran.net/audio/fateh-zubair/r1/114.mp3',
+      );
+      expect(
+        riwayahInfo('susi').surahUrl(2),
+        'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/002.mp3',
+      );
+      expect(
+        riwayahInfo('qalun').surahUrl(2),
+        'https://cdn.mp3quran.net/audio/mahmoud-husary/r5/002.mp3',
       );
       expect(riwayahInfo('hafs').hasStream, false);
     });
