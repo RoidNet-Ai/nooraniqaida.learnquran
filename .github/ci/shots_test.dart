@@ -249,6 +249,17 @@ void _gap(String dirPath, String id, String why) {
 /// invisible from there, and a step that looked anyway would name a gap the app does
 /// not have. The pre-state is enforced rather than assumed: shell first, then offset
 /// zero, and the step throws if it cannot get there.
+/// What is on screen, for a failure message. A pre-state that cannot be reached has
+/// to say what it found instead, or the next run spends its minutes guessing.
+String visibleTexts(WidgetTester t) {
+  final out = <String>[];
+  for (final e in t.allElements) {
+    final w = e.widget;
+    if (w is Text && w.data != null && w.data!.trim().isNotEmpty) out.add(w.data!.trim());
+  }
+  return out.take(24).join(' | ');
+}
+
 Future<void> homeToTop(WidgetTester t, Offset homeTab) async {
   for (var i = 0; i < 4; i++) {
     final nav = navTargets(t);
@@ -260,10 +271,21 @@ Future<void> homeToTop(WidgetTester t, Offset homeTab) async {
     }
     break;
   }
-  final nav = navTargets(t);
+  var nav = navTargets(t);
+  if (nav.isEmpty) {
+    // The pop loop asks the platform to go back, and a page that ignores that leaves
+    // the walk stranded on a route with no shell bar: run 48730062594 died here after
+    // the cta frame and lost the rest of the set. Popping the navigator to its first
+    // route is the direct form of the same request.
+    try {
+      t.state<NavigatorState>(find.byType(Navigator).first).popUntil((r) => r.isFirst);
+      await pumpFor(t, 1500);
+    } catch (_) {}
+    nav = navTargets(t);
+  }
   if (nav.isEmpty) {
     throw StateError('the shell bar is not on screen, so the walk cannot return to the '
-        'home screen at offset zero');
+        'home screen at offset zero; visible: ${visibleTexts(t)}');
   }
   await t.tapAt(homeTab);
   await pumpFor(t, 1200);
