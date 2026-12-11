@@ -20,7 +20,7 @@ on:
 jobs:
   shots:
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -106,6 +106,12 @@ jobs:
           # anything, but they are not the same red: one is repaired by looking at
           # the frames, the other by seeding a baseline. The verifier's own RESULT
           # line reaches the job summary through report().
+          # A capture that never finished has nothing to compare: reporting a set the
+          # job timeout cut in half as "mislabelled" blames the walker for the clock.
+          if [ "$CAPTURE_OUTCOME" != "success" ]; then
+            echo "::error title=Unmeasured, not verified::the capture step ended $CAPTURE_OUTCOME, so no complete set exists to verify. Nothing was compared; re-dispatch rather than reading this as a bad set."
+            exit 2
+          fi
           set +e
           bash tool/verify_shots.sh /tmp/shots "$LANG_CODE" tool/shot_baseline_en.txt "$PKG"
           rc=$?
