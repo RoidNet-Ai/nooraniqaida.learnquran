@@ -216,7 +216,7 @@ def main():
         for loc in getall(f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseLocalizations"):
             a = loc['attributes']; print(' ', pid, 'LOC', a.get('locale'), a.get('name'), '|', a.get('description'))
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule",
-                    include='baseTerritory,manualPrices')
+                    include='baseTerritory,manualPrices,manualPrices.inAppPurchasePricePoint')
         print(' ', pid, 'PRICESCHEDULE', s, json.dumps(d)[:600] if s < 300 else '')
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
                     include='availableTerritories', **{'limit[availableTerritories]': 50})
