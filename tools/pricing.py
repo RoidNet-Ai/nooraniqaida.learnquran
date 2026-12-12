@@ -420,9 +420,52 @@ def main():
     play.show()
     asc.show(subs, iaps)
     show_rc()
-    if MODE != "apply":
+    if MODE not in ("apply", "restore-regions"):
         return 0
     print("--- APPLY ---")
+    if MODE == "restore-regions":
+        # One apply run re-scaled already-scaled regional prices; scale
+        # non-US regions back by old_base/target. US/otherUSD unchanged.
+        ok = True
+        for key, pid in PLAY_SUBS.items():
+            target, old_base = TARGETS[key]
+            sub = play.get_sub(pid)
+            for bp in sub.get("basePlans", []):
+                for rc in bp.get("regionalConfigs", []):
+                    if rc["regionCode"] != "US":
+                        rc["price"] = money(price_val(rc["price"])
+                                            * old_base / target,
+                                            rc["price"]["currencyCode"])
+            r = play.s.patch(
+                f"{play.B}/subscriptions/{pid}"
+                "?updateMask=basePlans&regionsVersion.version=2026/01",
+                json=sub)
+            print("PLAY restore sub", pid, r.status_code,
+                  "" if r.ok else r.text[:300])
+            ok = ok and r.ok
+        for key, pid in PLAY_OTPS.items():
+            target, old_base = TARGETS[key]
+            otp = play.get_otp(pid)
+            for po in otp.get("purchaseOptions", []):
+                for rc in po.get("regionalPricingAndAvailabilityConfigs", []):
+                    if rc["regionCode"] != "US":
+                        rc["price"] = money(price_val(rc["price"])
+                                            * old_base / target,
+                                            rc["price"]["currencyCode"])
+            rv = otp.get("regionsVersion", {}).get("version", "2026/01")
+            r = play.s.post(f"{play.B}/oneTimeProducts:batchUpdate", json={
+                "requests": [{"oneTimeProduct": otp,
+                              "updateMask": "purchaseOptions",
+                              "regionsVersion": {"version": rv},
+                              "allowMissing": False,
+                              "latencyTolerance":
+                              "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT"}]})
+            print("PLAY restore otp", pid, r.status_code,
+                  "" if r.ok else r.text[:300])
+            ok = ok and r.ok
+        print("--- AFTER ---")
+        play.show()
+        return 0 if ok else 1
     ok_play = play.apply()
     ok_asc = asc.apply(subs, iaps)
     print("--- AFTER ---")

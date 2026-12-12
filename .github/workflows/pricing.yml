@@ -5,7 +5,7 @@ on:
       mode:
         description: inspect or apply
         type: choice
-        options: [inspect, apply]
+        options: [inspect, apply, restore-regions]
         default: inspect
 permissions:
   contents: read
