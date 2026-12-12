@@ -736,6 +736,7 @@ String _soundOf(String ch) =>
 /// recitation marks dropped, so the teaching voice reads it plainly.
 /// The written tile keeps the verified text untouched.
 String _speechForm(String text) => text
+    .replaceAll('ىٰ', 'ى')
     .replaceAll('ٰ', 'ا')
     .replaceAll('آ', 'آ')
     .replaceAll(RegExp(r'[\u06D6-\u06ED]'), '');
