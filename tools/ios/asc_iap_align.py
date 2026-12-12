@@ -15,9 +15,9 @@ YRDISC_ID = BUNDLE + '.pro_yrdisc'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
 LIFEDISC_ID = BUNDLE + '.pro_lifetime_discount'
 # Play base USD prices (docs/price-table.md); Apple price point nearest to these.
-# Play US prices actually charged (docs/price-table.md US rows; base USD elsewhere is
-# 34.99/23.33/69.99/46.66). Existing Apple yearly USA=4.99 mirrors Play US exactly.
-TARGET_USD = {YEARLY_ID: 4.99, YRDISC_ID: 3.33, LIFETIME_ID: 9.99, LIFEDISC_ID: 6.99}
+# Competitor-based targets, docs/pricing-study.md (2026-12-12). Play regional
+# prices scaled from the old base; Apple USA price point + equalizations.
+TARGET_USD = {YEARLY_ID: 19.99, YRDISC_ID: 13.99, LIFETIME_ID: 39.99, LIFEDISC_ID: 27.99}
 NAMES = {
     YEARLY_ID: 'Pro Yearly', YRDISC_ID: 'Pro Yearly Discount',
     LIFETIME_ID: 'Pro Lifetime', LIFEDISC_ID: 'Pro Lifetime Discount',
