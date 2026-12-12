@@ -181,10 +181,26 @@ def sync_metadata(client, app, ver, dry_run):
                     parent_kind = ('appStoreVersions' if kind.startswith('appStoreVersion')
                                    else 'appInfos')
                     parent_id = ver if parent_kind == 'appStoreVersions' else info
-                    body = client.call('POST', '/v1/%s' % kind, {
-                        'data': {'type': kind, 'attributes': {'locale': asc_locale},
-                                 'relationships': {parent_kind[:-1]: {
-                                     'data': {'type': parent_kind, 'id': parent_id}}}}})
+                    attrs = {'locale': asc_locale}
+                    if kind == 'appInfoLocalizations':
+                        # Creating an app-info localization requires a name.
+                        name_path = os.path.join(folder, 'name.txt')
+                        attrs['name'] = read_text(name_path) if os.path.exists(name_path) else 'Noorani Qaida'
+                    try:
+                        body = client.call('POST', '/v1/%s' % kind, {
+                            'data': {'type': kind, 'attributes': attrs,
+                                     'relationships': {parent_kind[:-1]: {
+                                         'data': {'type': parent_kind, 'id': parent_id}}}}})
+                    except RuntimeError as e:
+                        if kind != 'appInfoLocalizations' or '-> 409' not in str(e):
+                            raise
+                        # Name taken: retry with a brand suffix (30-char limit).
+                        attrs['name'] = (attrs['name'][:22].rstrip() + ' RoidNet')[:30]
+                        body = client.call('POST', '/v1/%s' % kind, {
+                            'data': {'type': kind, 'attributes': attrs,
+                                     'relationships': {parent_kind[:-1]: {
+                                         'data': {'type': parent_kind, 'id': parent_id}}}}})
+                        say('metadata', '%s: name taken, created as %r' % (locale, attrs['name']))
                     loc = body['data']
                     locs[asc_locale] = loc
                     say('metadata', '%s: created %s localization' % (locale, kind))
