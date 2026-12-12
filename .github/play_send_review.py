@@ -20,7 +20,11 @@ if any(det.get(k)!=v for k,v in want.items()):
     det.update(want)
     u=s.put(B+f'/edits/{eid}/details',json=det); print('PUT_DETAILS',u.status_code,u.text[:1000])
 l=s.get(B+f'/edits/{eid}/listings'); print('LISTINGS',l.status_code,[x.get('language') for x in l.json().get('listings',[])] if l.status_code==200 else l.text[:500])
-csv=open('store/data_safety.csv').read()
+import csv as _csv,io as _io
+_rows=list(_csv.reader(open('store/data_safety.csv')))
+_sel={'PSL_USER_ACCOUNT','PSL_PURCHASE_HISTORY','PSL_DEVICE_ID'}
+_rows=[r for r in _rows if not r[0].startswith('PSL_DATA_USAGE_RESPONSES:') or r[0].split(':')[1] in _sel]
+_buf=_io.StringIO(); _csv.writer(_buf).writerows(_rows); csv=_buf.getvalue()
 ds=s.post(B+'/dataSafety',json={'safetyLabels':csv}); print('DATA_SAFETY_UPLOAD',ds.status_code,ds.text[:1000])
 v=s.post(B+f'/edits/{eid}:validate'); print('VALIDATE',v.status_code,v.text[:1000])
 # Commit with changesNotSentForReview=false explicitly sends pending changes for review.
