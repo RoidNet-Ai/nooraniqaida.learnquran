@@ -13,6 +13,13 @@ def tracks(eid):
 e=s.post(B+'/edits',json={}); print('EDIT',e.status_code,e.text[:500])
 eid=e.json()['id']
 tracks(eid)
+d=s.get(B+f'/edits/{eid}/details'); print('DETAILS',d.status_code,d.text[:1500])
+det=d.json() if d.status_code==200 else {}
+want={'contactEmail':'info@roidnet.com','contactPhone':'+905510185488','contactWebsite':'https://roidnet.com','defaultLanguage':det.get('defaultLanguage') or 'en-US'}
+if any(det.get(k)!=v for k,v in want.items()):
+    det.update(want)
+    u=s.put(B+f'/edits/{eid}/details',json=det); print('PUT_DETAILS',u.status_code,u.text[:1000])
+l=s.get(B+f'/edits/{eid}/listings'); print('LISTINGS',l.status_code,[x.get('language') for x in l.json().get('listings',[])] if l.status_code==200 else l.text[:500])
 # Commit with changesNotSentForReview=false explicitly sends pending changes for review.
 r=s.post(B+f'/edits/{eid}:commit',params={'changesNotSentForReview':'false'})
 print('COMMIT_SEND_FOR_REVIEW',r.status_code,r.text[:2000])
