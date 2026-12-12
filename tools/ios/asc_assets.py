@@ -299,7 +299,7 @@ def upload_image(client, lib_id, path, reference):
     return image["id"]
 
 
-def header_mode(client):
+def header_mode(client, kinds=("header", "search")):
     app = inspect_app(client)
     if not app:
         return 1
@@ -319,7 +319,9 @@ def header_mode(client):
             continue
         for kind, placement, size in (
                 ("header", "PRODUCT_PAGE_HEADER_ASSET", (3840, 1646)),
-                ("search", "SEARCH_RESULTS_ASSET", (3840, 2560))):
+                ("search", "APP_STORE_SEARCH_RESULTS_ASSET", (3840, 2560))):
+            if kind not in kinds:
+                continue
             path = f"store/ios/{kind}/{locale}.png"
             make_creative(locale, size[0], size[1], path)
             image_id = upload_image(
@@ -349,6 +351,8 @@ def main():
     client = Client()
     if mode == "header":
         return header_mode(client)
+    if mode == "search":
+        return header_mode(client, kinds=("search",))
     inspect_app(client)
     play_images()
     return 0
