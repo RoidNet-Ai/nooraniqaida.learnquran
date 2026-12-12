@@ -93,6 +93,28 @@ def main():
                     **{"filter[platform]": "IOS", "limit": 10}):
         print("reviewSubmission", rs["id"], rs["attributes"])
     if target:
+        # Screenshot inventory per locale/display size with delivery states.
+        for loc in c.all(
+                f"/v1/appStoreVersions/{target['id']}"
+                "/appStoreVersionLocalizations", limit=50):
+            locale = loc["attributes"].get("locale")
+            sets = c.all(
+                f"/v1/appStoreVersionLocalizations/{loc['id']}"
+                "/appScreenshotSets", limit=50)
+            if not sets:
+                print("SHOTS", locale, "NO SETS")
+            for st in sets:
+                shots = c.all(
+                    f"/v1/appScreenshotSets/{st['id']}/appScreenshots",
+                    limit=50)
+                states = []
+                for sh in shots:
+                    delivery = (sh["attributes"].get("assetDeliveryState")
+                                or {})
+                    states.append(delivery.get("state"))
+                print("SHOTS", locale,
+                      st["attributes"].get("screenshotDisplayType"),
+                      "count", len(shots), "states", states)
         s, d = c.call("GET",
                       f"/v1/appStoreVersions/{target['id']}/build")
         b = (d.get("data") or {}).get("attributes") or {}
