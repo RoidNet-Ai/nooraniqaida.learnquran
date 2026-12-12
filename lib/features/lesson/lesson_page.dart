@@ -154,6 +154,62 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                   itemBuilder: (_, i) => _RuleCardView(card: cards[i]),
                 ),
               )
+            else if (items.isNotEmpty && n >= 30 && n <= 33)
+              // Whole-ayah lessons: full-width rows, ayahs do not fit tiles.
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverList.separated(
+                  itemCount: items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (_, i) {
+                    final it = items[i];
+                    return Card(
+                      color: _playing == i
+                          ? scheme.primaryContainer
+                          : null,
+                      child: InkWell(
+                        onTap: () => _tapItem(items, i),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Directionality(
+                                textDirection: TextDirection.rtl,
+                                child: Text(
+                                  it.arabic,
+                                  style: AppText.arabic(
+                                    28 * app.arabicScale,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Icon(
+                                    _playing == i
+                                        ? Icons.volume_up
+                                        : Icons.volume_up_outlined,
+                                    size: 18,
+                                    color: scheme.primary,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(it.label),
+                                  if (app.showLatin) ...[
+                                    const SizedBox(width: 12),
+                                    Expanded(child: Text(it.lat)),
+                                  ],
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              )
             else if (items.isNotEmpty)
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
