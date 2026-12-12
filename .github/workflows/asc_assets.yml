@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'inspect or header'
+        description: 'inspect, header or search'
         type: choice
-        options: [inspect, header]
+        options: [inspect, header, search]
         default: inspect
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
           PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
         run: python3 tools/ios/asc_assets.py ${{ inputs.mode }}
       - name: Keep generated creatives
-        if: ${{ inputs.mode == 'header' }}
+        if: ${{ inputs.mode != 'inspect' }}
         uses: actions/upload-artifact@v4
         with:
           name: ios-header-search
