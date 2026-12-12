@@ -83,6 +83,7 @@ const Map<String, String> deStrings = {
   'medinan': 'Medinensisch',
   'playAyah': 'Diesen Vers abspielen',
   'audioFail': 'Audio konnte nicht abgespielt werden. Prüfe deine Internetverbindung.',
+  'audioFailOffline': 'Audio konnte nicht abgespielt werden. Bitte versuche es erneut.',
   'markRead': 'Als gelesen markieren',
   'readProgress': '{a} von {n} Versen gelesen',
   'ayahNo': 'Vers {n}',

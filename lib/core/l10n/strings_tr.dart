@@ -83,6 +83,7 @@ const Map<String, String> trStrings = {
   'medinan': 'Medenî',
   'playAyah': 'Bu âyeti çal',
   'audioFail': 'Ses çalınamadı. İnternet bağlantınızı kontrol edin.',
+  'audioFailOffline': 'Ses çalınamadı. Lütfen tekrar deneyin.',
   'markRead': 'Okundu işaretle',
   'readProgress': '{n} âyetten {a} okundu',
   'ayahNo': 'Âyet {n}',

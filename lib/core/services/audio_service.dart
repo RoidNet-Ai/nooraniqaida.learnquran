@@ -22,6 +22,14 @@ const List<Reciter> reciters = [
   Reciter('AbdulBaset/Murattal', 'Abdul Basit (Murattal)'),
 ];
 
+/// How a playback request ended.
+///
+/// `interrupted` is benign: a newer tap, Listen-to-all sequencing or an
+/// explicit stop superseded this run, so the sound the user asked for last
+/// is the one playing. Only `failed` means playback genuinely could not
+/// start and is worth an error message.
+enum AudioOutcome { played, interrupted, failed }
+
 /// Audio in three places:
 /// - Ayah recitation streams from the Quran Foundation audio host (it is not
 ///   bundled in the app).
@@ -34,6 +42,17 @@ class AudioService {
 
   /// Set by tests: no plugin calls.
   static bool disabled = false;
+
+  /// Classifies how a run ended. A superseded run or just_audio's
+  /// [PlayerInterruptedException] (a load cut short by stop() or by the
+  /// next source) is an interruption, never a failure worth reporting.
+  static AudioOutcome outcomeFor({required bool superseded, Object? error}) {
+    if (superseded || error is PlayerInterruptedException) {
+      return AudioOutcome.interrupted;
+    }
+    if (error != null) return AudioOutcome.failed;
+    return AudioOutcome.played;
+  }
 
   AudioPlayer? _player;
   FlutterTts? _tts;
@@ -66,14 +85,13 @@ class AudioService {
     return _ttsArabic!;
   }
 
-  /// Plays the bundled clip for one lesson item's spoken form. Returns
-  /// false when the clip could not be played.
-  Future<bool> playLessonItem(String spoken) =>
+  /// Plays the bundled clip for one lesson item's spoken form.
+  Future<AudioOutcome> playLessonItem(String spoken) =>
       _playLessonAssets([lessonAudioAsset(spoken)]);
 
   /// Plays lesson clips in order (play-all), reporting each index as it
   /// starts. A newer run or [stop] cancels the rest.
-  Future<bool> playLessonSequence(
+  Future<AudioOutcome> playLessonSequence(
     List<String> spokenForms, {
     void Function(int index)? onItem,
   }) => _playLessonAssets(
@@ -81,11 +99,11 @@ class AudioService {
     onItem: onItem,
   );
 
-  Future<bool> _playLessonAssets(
+  Future<AudioOutcome> _playLessonAssets(
     List<String> assets, {
     void Function(int index)? onItem,
   }) async {
-    if (disabled || assets.isEmpty) return false;
+    if (disabled || assets.isEmpty) return AudioOutcome.failed;
     final run = ++_run;
     try {
       await _tts?.stop();
@@ -98,10 +116,12 @@ class AudioService {
         await p.setSpeed(1.0);
         await p.play();
       }
-      return run == _run;
+      // A superseded run ends here because the newer tap or stop cut its
+      // clip short; that is an interruption, not a playback failure.
+      return outcomeFor(superseded: run != _run);
     } catch (e) {
       debugPrint('Lesson audio: $e');
-      return false;
+      return outcomeFor(superseded: run != _run, error: e);
     } finally {
       if (run == _run) playingLessonAsset.value = null;
     }
@@ -109,7 +129,9 @@ class AudioService {
 
   /// Bundled clip when one exists, device voice otherwise (quiz prompts).
   Future<void> playSpokenOrTts(String spoken) async {
-    if (await playLessonItem(spoken)) return;
+    // Fall back to the device voice only when the bundled clip genuinely
+    // failed; an interrupted run means a newer sound took over.
+    if (await playLessonItem(spoken) != AudioOutcome.failed) return;
     await speakLetter(spoken);
   }
 
@@ -124,8 +146,8 @@ class AudioService {
     }
   }
 
-  /// Plays one ayah. Returns false when it could not be played.
-  Future<bool> playAyah(
+  /// Plays one ayah.
+  Future<AudioOutcome> playAyah(
     String reciter,
     int surah,
     int ayah, {
@@ -141,12 +163,12 @@ class AudioService {
   );
 
   /// Plays ayahs [from] to [to] in order, repeating each one [repeat] times at
-  /// [speed]. Returns as soon as the first ayah has started, or false when it
-  /// could not start; the rest of the run continues on its own.
+  /// [speed]. Returns as soon as the first ayah has started; the rest of the
+  /// run continues on its own.
   ///
   /// A newer run, [stop] or leaving the reader cancels an older one through
   /// [_run], so only the newest recitation is ever heard.
-  Future<bool> playSequence({
+  Future<AudioOutcome> playSequence({
     required String reciter,
     required int surah,
     required int from,
@@ -154,9 +176,9 @@ class AudioService {
     double speed = 1.0,
     int repeat = 1,
   }) {
-    if (disabled) return Future.value(false);
+    if (disabled) return Future.value(AudioOutcome.failed);
     final run = ++_run;
-    final started = Completer<bool>();
+    final started = Completer<AudioOutcome>();
     final p = _player ??= AudioPlayer();
     _playRange(p, run, reciter, surah, from, to, speed, repeat, started);
     return started.future;
@@ -171,7 +193,7 @@ class AudioService {
     int to,
     double speed,
     int repeat,
-    Completer<bool> started,
+    Completer<AudioOutcome> started,
   ) async {
     try {
       await p.stop();
@@ -179,7 +201,7 @@ class AudioService {
         playingGlobalAyah.value = QuranRepo.globalAyah(surah, n);
         await p.setUrl(ayahUrl(reciter, surah, n));
         await p.setSpeed(speed);
-        if (!started.isCompleted) started.complete(true);
+        if (!started.isCompleted) started.complete(AudioOutcome.played);
         for (var r = 0; r < repeat && run == _run; r++) {
           await p.seek(Duration.zero);
           // play() completes when the ayah ends or when it is stopped.
@@ -188,8 +210,13 @@ class AudioService {
       }
     } catch (e) {
       debugPrint('Audio: $e');
+      if (!started.isCompleted) {
+        started.complete(outcomeFor(superseded: run != _run, error: e));
+      }
     } finally {
-      if (!started.isCompleted) started.complete(false);
+      if (!started.isCompleted) {
+        started.complete(outcomeFor(superseded: run != _run));
+      }
       if (run == _run) playingGlobalAyah.value = null;
     }
   }
@@ -204,10 +231,9 @@ class AudioService {
   }
 
   /// Plays one whole surah from mp3quran (surah-level, used by the riwayat
-  /// whose audio is only published as one file per surah). Returns false when
-  /// it could not be played.
-  Future<bool> playSurahUrl(String url, {double speed = 1.0}) async {
-    if (disabled) return false;
+  /// whose audio is only published as one file per surah).
+  Future<AudioOutcome> playSurahUrl(String url, {double speed = 1.0}) async {
+    if (disabled) return AudioOutcome.failed;
     final run = ++_run;
     try {
       final p = _player ??= AudioPlayer();
@@ -215,10 +241,10 @@ class AudioService {
       await p.setUrl(url);
       await p.setSpeed(speed);
       await p.play();
-      return true;
+      return outcomeFor(superseded: run != _run);
     } catch (e) {
       debugPrint('Audio: $e');
-      return false;
+      return outcomeFor(superseded: run != _run, error: e);
     } finally {
       if (run == _run) playingGlobalAyah.value = null;
     }

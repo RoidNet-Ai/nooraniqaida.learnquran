@@ -27,6 +27,11 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   int? _playing;
   bool _playingAll = false;
 
+  /// Bumped by every new audio request (and by stopping play-all), so a
+  /// superseded request resolving late cannot clear the current tile's
+  /// highlight or report an error for a clip the user already replaced.
+  int _audioRequest = 0;
+
   @override
   void dispose() {
     AudioService.instance.stop();
@@ -34,18 +39,22 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   }
 
   Future<void> _tapItem(List<DrillItem> items, int i) async {
+    final request = ++_audioRequest;
     setState(() {
       _playing = i;
       _playingAll = false;
     });
-    final ok = await AudioService.instance.playLessonItem(items[i].spoken);
-    if (!mounted) return;
+    final outcome = await AudioService.instance.playLessonItem(
+      items[i].spoken,
+    );
+    if (!mounted || request != _audioRequest) return;
     if (_playing == i) setState(() => _playing = null);
-    if (!ok) _audioFailed();
+    if (outcome == AudioOutcome.failed) _audioFailed();
   }
 
   Future<void> _playAll(List<DrillItem> items) async {
     if (_playingAll) {
+      _audioRequest++;
       await AudioService.instance.stop();
       if (mounted) {
         setState(() {
@@ -55,25 +64,28 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       }
       return;
     }
+    final request = ++_audioRequest;
     setState(() => _playingAll = true);
-    final ok = await AudioService.instance.playLessonSequence(
+    final outcome = await AudioService.instance.playLessonSequence(
       [for (final i in items) i.spoken],
       onItem: (i) {
-        if (mounted) setState(() => _playing = i);
+        if (mounted && request == _audioRequest) {
+          setState(() => _playing = i);
+        }
       },
     );
-    if (!mounted) return;
+    if (!mounted || request != _audioRequest) return;
     setState(() {
       _playingAll = false;
       _playing = null;
     });
-    if (!ok) _audioFailed();
+    if (outcome == AudioOutcome.failed) _audioFailed();
   }
 
   void _audioFailed() {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(context.t('audioFail'))));
+    ).showSnackBar(SnackBar(content: Text(context.t('audioFailOffline'))));
   }
 
   @override

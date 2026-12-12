@@ -83,6 +83,7 @@ const Map<String, String> esStrings = {
   'medinan': 'Medinense',
   'playAyah': 'Reproducir esta aleya',
   'audioFail': 'No se pudo reproducir el audio. Revisa tu conexión a internet.',
+  'audioFailOffline': 'No se pudo reproducir el audio. Inténtalo de nuevo.',
   'markRead': 'Marcar como leída',
   'readProgress': '{a} de {n} aleyas leídas',
   'ayahNo': 'Aleya {n}',

@@ -83,6 +83,7 @@ const Map<String, String> arStrings = {
   'medinan': 'مدنية',
   'playAyah': 'شغّل هذه الآية',
   'audioFail': 'تعذّر تشغيل الصوت. تحقق من اتصال الإنترنت.',
+  'audioFailOffline': 'تعذّر تشغيل الصوت. حاول مرة أخرى.',
   'markRead': 'علّم كمقروءة',
   'readProgress': 'قُرئت {a} من {n} آية',
   'ayahNo': 'الآية {n}',
