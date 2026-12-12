@@ -92,6 +92,10 @@ List<DrillItem> _syllables(String vowel) => [
     ),
 ];
 
+/// Joins a base letter, a vowel mark and a tail without interpolation
+/// braces the analyzer rejects next to Arabic text.
+String _join3(String base, String mark, String tail) => '$base$mark$tail';
+
 List<DrillItem> lessonItems(int n) {
   switch (n) {
     case 1:
@@ -130,19 +134,22 @@ List<DrillItem> lessonItems(int n) {
             DrillItem(
               // Fathatan is written with a silent alif: بًا, as in the mushaf.
               e.key == fathatan
-                  ? '${l.id == 'alif' ? 'أ' : l.ch}${fathatan}ا'
+                  ? _join3(l.id == 'alif' ? 'أ' : l.ch, fathatan, 'ا')
                   : l.id == 'alif'
                   ? 'أ${e.key}'
                   : '${l.ch}${e.key}',
               '${l.carrierSound}${e.value}',
-              speech:
-                  (l.id == 'alif' ? 'أ' : l.ch) + twVowel[e.key]! + 'ن' + sukun,
+              speech: _join3(
+                l.id == 'alif' ? 'أ' : l.ch,
+                twVowel[e.key]!,
+                'ن$sukun',
+              ),
             ),
       ];
     case 8:
       return [
         for (final l in letters.where((l) => l.id != 'alif'))
-          DrillItem('${l.ch}$dagger', '${l.sound}ā', speech: l.ch + fatha + 'ا'),
+          DrillItem('${l.ch}$dagger', '${l.sound}ā', speech: _join3(l.ch, fatha, 'ا')),
       ];
     case 9:
       return [
