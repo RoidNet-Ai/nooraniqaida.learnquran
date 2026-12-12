@@ -115,6 +115,11 @@ def main():
                 print("SHOTS", locale,
                       st["attributes"].get("screenshotDisplayType"),
                       "count", len(shots), "states", states)
+            previews = c.all(
+                f"/v1/appStoreVersionLocalizations/{loc['id']}"
+                "/appPreviewSets", limit=50)
+            print("PREVIEWS", locale, "sets", len(previews),
+                  [p["attributes"].get("previewType") for p in previews])
         s, d = c.call("GET",
                       f"/v1/appStoreVersions/{target['id']}/build")
         b = (d.get("data") or {}).get("attributes") or {}

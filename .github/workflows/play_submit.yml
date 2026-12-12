@@ -31,6 +31,13 @@ jobs:
         with:
           ruby-version: '3.2'
       - run: gem install fastlane --no-document
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare 10 localized Play screenshots per locale/size
+        run: |
+          pip install --quiet pillow
+          python3 tools/make_store_images.py play
       - name: Upload to Play production (metadata, images, screenshots, changelogs)
         env:
           PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
