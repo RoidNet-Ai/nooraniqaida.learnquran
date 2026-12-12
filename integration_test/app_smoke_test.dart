@@ -17,6 +17,7 @@ import 'package:noorani_qaida/core/store/app_store.dart';
 import 'package:noorani_qaida/data/quran_repo.dart';
 import 'package:noorani_qaida/features/lesson/lesson_page.dart';
 import 'package:noorani_qaida/features/paywall/paywall_page.dart';
+import 'package:noorani_qaida/features/splash/splash_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -36,8 +37,27 @@ void main() {
   }
 
   void go(WidgetTester tester, String path) {
-    final ctx = tester.element(find.byType(RepaintBoundary).first);
+    final ctx = tester.element(find.byType(Scaffold).first);
     GoRouter.of(ctx).go(path);
+  }
+
+  Future<void> waitFor(
+    WidgetTester tester,
+    Finder finder, {
+    String what = '',
+  }) async {
+    for (var i = 0; i < 40; i++) {
+      await tester.pump();
+      if (finder.evaluate().isNotEmpty) return;
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    final texts = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data)
+        .whereType<String>()
+        .take(20)
+        .join(' | ');
+    fail('Timed out waiting for $what. Visible texts: $texts');
   }
 
   void expectNoAudioError() {
@@ -46,25 +66,27 @@ void main() {
   }
 
   testWidgets('audio toast regression + free/paid gating', (tester) async {
-    SharedPreferences.setMockInitialValues({
-      'onboarded': true,
-      'langCode': 'en',
-      'themeCode': 'light',
-    });
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('onboarded', true);
+    await prefs.setString('langCode', 'en');
+    await prefs.setString('themeCode', 'light');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [prefsProvider.overrideWithValue(prefs)],
         child: const NooraniApp(),
       ),
     );
-    await settle(tester, 2500); // splash
+    // Wait for the splash to hand over to the learn tab, so its delayed
+    // navigation cannot override the routes below.
+    for (var i = 0; i < 40 && find.byType(SplashPage).evaluate().isNotEmpty; i++) {
+      await settle(tester, 250);
+    }
+    expect(find.byType(SplashPage), findsNothing);
 
     // Subscriber: open Mixing the three vowels (lesson 6).
     PurchaseService.state.value = const ProState(pro: true);
     go(tester, '/lesson/6');
-    await settle(tester, 1000);
-    expect(find.byType(LessonPage), findsOneWidget);
+    await waitFor(tester, find.byType(LessonPage), what: 'lesson 6 page');
     expect(find.text('Mixing the three vowels'), findsOneWidget);
 
     // Tap tiles in quick succession: each tap supersedes the previous
@@ -86,13 +108,11 @@ void main() {
     // Non-subscriber: paid lesson route goes to the paywall...
     PurchaseService.state.value = const ProState();
     go(tester, '/lesson/6');
-    await settle(tester, 1000);
-    expect(find.byType(PaywallPage), findsOneWidget);
+    await waitFor(tester, find.byType(PaywallPage), what: 'paywall');
 
     // ...while a free lesson opens and its audio plays without a toast.
     go(tester, '/lesson/5');
-    await settle(tester, 1000);
-    expect(find.byType(LessonPage), findsOneWidget);
+    await waitFor(tester, find.byType(LessonPage), what: 'lesson 5 page');
     await tester.tap(find.text('bu').first);
     await settle(tester, 400);
     await tester.tap(find.text('tu').first);
