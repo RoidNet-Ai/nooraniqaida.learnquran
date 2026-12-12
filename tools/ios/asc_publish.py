@@ -154,9 +154,14 @@ def sync_metadata(client, app, ver, dry_run):
         return
     v_locs = {x['attributes']['locale']: x for x in client.all(
         '/v1/appStoreVersions/%s/appStoreVersionLocalizations' % ver)}
-    info = client.all('/v1/apps/%s/appInfos' % app)[0]['id']
-    i_locs = {x['attributes']['locale']: x for x in client.all(
-        '/v1/appInfos/%s/appInfoLocalizations' % info)}
+    infos = client.all('/v1/apps/%s/appInfos' % app)
+    info = infos[0]['id']
+    # An app can carry several appInfos (editable + live); a localization may
+    # live on any of them, so merge them all before deciding to create.
+    i_locs = {}
+    for inf in infos:
+        for x in client.all('/v1/appInfos/%s/appInfoLocalizations' % inf['id']):
+            i_locs.setdefault(x['attributes']['locale'], x)
 
     changed = 0
     for locale in sorted(os.listdir(META_DIR)):
