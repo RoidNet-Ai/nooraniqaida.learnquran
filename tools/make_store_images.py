@@ -167,12 +167,12 @@ def render(loc, idx, W, H):
     return out
 
 
-def emit(loc, dst_dir, W, H):
+def emit(loc, dst_dir, W, H, count=10):
     os.makedirs(dst_dir, exist_ok=True)
-    for i in range(10):
+    for i in range(count):
         render(loc, i, W, H).save(os.path.join(dst_dir, f"{i + 1:02d}.png"),
                                   optimize=True)
-    print(dst_dir, "10 screenshots", f"{W}x{H}")
+    print(dst_dir, count, "screenshots", f"{W}x{H}")
 
 
 def main():
@@ -184,9 +184,11 @@ def main():
             emit(loc, f"{base}/APP_IPAD_PRO_3GEN_129", 2064, 2752)
         if which in ("play", "all"):
             base = f"fastlane/metadata/android/{PLAY_LOCALES[loc]}/images"
-            emit(loc, f"{base}/phoneScreenshots", 1080, 2160)
-            emit(loc, f"{base}/sevenInchScreenshots", 1200, 1920)
-            emit(loc, f"{base}/tenInchScreenshots", 1600, 2560)
+            # Play caps screenshots at 8 per language/device type
+            # ("more than 8 screenshots for language en-US"); Apple allows 10.
+            emit(loc, f"{base}/phoneScreenshots", 1080, 2160, count=8)
+            emit(loc, f"{base}/sevenInchScreenshots", 1200, 1920, count=8)
+            emit(loc, f"{base}/tenInchScreenshots", 1600, 2560, count=8)
 
 
 if __name__ == "__main__":
