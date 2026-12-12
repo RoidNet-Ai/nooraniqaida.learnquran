@@ -31,8 +31,8 @@ TARGETS = {  # product key -> (target USD, old Play base USD for scaling)
     "lifedisc": (27.99, 46.66),
 }
 PLAY_SUBS = {"yearly": "nq.pro_yearly", "yrdisc": "nq.pro_yrdisc"}
-PLAY_OTPS = {"lifetime": PKG + ".pro_lifetime",
-             "lifedisc": PKG + ".pro_lifetime_discount"}
+PLAY_OTPS = {"lifetime": "nq.pro_lifetime",
+             "lifedisc": "nq.pro_lifetime_discount"}
 ASC_SUBS = {"yearly": PKG + ".pro_yearly", "yrdisc": PKG + ".pro_yrdisc"}
 ASC_IAPS = {"lifetime": PKG + ".pro_lifetime",
             "lifedisc": PKG + ".pro_lifetime_discount"}
@@ -93,9 +93,10 @@ class Play:
                 regs = {rc["regionCode"]: rc["price"]
                         for rc in bp.get("regionalConfigs", [])}
                 us = regs.get("US")
+                sample = {r: price_val(regs[r]) for r in ("DE","TR","EG","SA","GB") if r in regs}
                 print(f"PLAY {key} {pid} basePlan={bp.get('basePlanId')} "
                       f"state={bp.get('state')} regions={len(regs)} "
-                      f"US={price_val(us) if us else None} "
+                      f"US={price_val(us) if us else None} sample={sample} "
                       f"otherUSD={price_val(bp['otherRegionsConfig']['usdPrice'])}")
         for key, pid in PLAY_OTPS.items():
             otp = self.get_otp(pid)
@@ -105,9 +106,10 @@ class Play:
                 regs = {rc["regionCode"]: rc["price"] for rc in
                         po.get("regionalPricingAndAvailabilityConfigs", [])}
                 us = regs.get("US")
+                sample = {r: price_val(regs[r]) for r in ("DE","TR","EG","SA","GB") if r in regs}
                 print(f"PLAY {key} {pid} option={po.get('purchaseOptionId')} "
                       f"state={po.get('state')} regions={len(regs)} "
-                      f"US={price_val(us) if us else None} "
+                      f"US={price_val(us) if us else None} sample={sample} "
                       f"newUSD={price_val(po['newRegionsConfig']['usdPrice'])}")
 
     def apply(self):
@@ -247,6 +249,15 @@ class Asc:
         for inc in d.get("included", []):
             if inc["type"] == "inAppPurchasePricePoints":
                 return inc["attributes"].get("customerPrice")
+        sched = d["data"]["id"]
+        s2, d2 = self.call(
+            "GET", f"/v1/inAppPurchasePriceSchedules/{sched}/manualPrices",
+            include="inAppPurchasePricePoint", limit=50)
+        for inc in d2.get("included", []):
+            if inc["type"] == "inAppPurchasePricePoints":
+                return inc["attributes"].get("customerPrice")
+        print("ASC iap price schedule", sched, "manualPrices", s2,
+              "rows", len(d2.get("data", [])))
         return None
 
     def show(self, subs, iaps):
