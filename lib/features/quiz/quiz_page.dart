@@ -1,11 +1,15 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/services/audio_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets.dart';
+import '../../data/curriculum.dart';
 import '../../data/quiz.dart';
 
 class QuizArgs {
@@ -29,7 +33,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   int? _picked;
   bool _finished = false;
 
-  List<Question> get _qs => widget.args.questions;
+  late List<Question> _qs = widget.args.questions;
 
   void _pick(int choice) {
     if (_picked != null) return;
@@ -130,12 +134,34 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                   ),
                 ),
               ),
-              if (_picked != null && _picked != q.answer)
+              if (_picked != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    context.t('tryAgainLater'),
-                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        _picked == q.answer
+                            ? Icons.check_circle
+                            : Icons.cancel,
+                        color: _picked == q.answer
+                            ? Colors.green
+                            : scheme.error,
+                      ),
+                      const SizedBox(width: 8),
+                      if (_picked != q.answer)
+                        Text(
+                          context.t('tryAgainLater'),
+                          style: TextStyle(color: scheme.onSurfaceVariant),
+                        ),
+                      if (q.promptKind == Kind.arabic)
+                        TextButton.icon(
+                          onPressed: () => AudioService.instance
+                              .playSpokenOrTts(promptSpoken(q.prompt)),
+                          icon: const Icon(Icons.volume_up_outlined),
+                          label: Text(context.t('listen')),
+                        ),
+                    ],
                   ),
                 ),
             ],
@@ -178,6 +204,26 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               ),
               TextButton(
                 onPressed: () => setState(() {
+                  // Fresh order and choice positions on retry, so the
+                  // answers cannot be memorised by position.
+                  final rnd = Random();
+                  _qs = [
+                    for (final q in widget.args.questions)
+                      () {
+                        final choices = [...q.choices]..shuffle(rnd);
+                        return Question(
+                          id: q.id,
+                          promptKey: q.promptKey,
+                          prompt: q.prompt,
+                          promptKind: q.promptKind,
+                          choices: choices,
+                          answer: choices.indexWhere(
+                            (c) => c.text == q.choices[q.answer].text,
+                          ),
+                          promptArgs: q.promptArgs,
+                        );
+                      }(),
+                  ]..shuffle(rnd);
                   _i = 0;
                   _correct = 0;
                   _picked = null;

@@ -36,6 +36,9 @@ class Letter {
   String get medial => joinsLeft ? '$zwj$ch$zwj' : '$zwj$ch';
   String get finalForm => '$zwj$ch';
 
+  /// Letter name with full vowel marks, for lesson audio.
+  String get nameArVocalised => _vocalisedNames[id] ?? nameAr;
+
   /// The letter as a syllable carrier (alif is written as hamza on alif).
   String carrier(String vowelMark) {
     if (id == 'alif') return vowelMark == kasra ? 'إ$vowelMark' : 'أ$vowelMark';
@@ -273,3 +276,13 @@ List<Unit>? segmentWord(String word) {
 }
 
 String joinLat(List<Unit> u) => u.map((e) => e.lat).join('-');
+
+const Map<String, String> _vocalisedNames = {
+  'alif': 'أَلِف', 'baa': 'بَاء', 'taa': 'تَاء', 'thaa': 'ثَاء',
+  'jeem': 'جِيم', 'haa': 'حَاء', 'khaa': 'خَاء', 'daal': 'دَال',
+  'dhaal': 'ذَال', 'raa': 'رَاء', 'zaay': 'زَاي', 'seen': 'سِين',
+  'sheen': 'شِين', 'saad': 'صَاد', 'daad': 'ضَاد', 'taa2': 'طَاء',
+  'zaa2': 'ظَاء', 'ayn': 'عَيْن', 'ghayn': 'غَيْن', 'faa': 'فَاء',
+  'qaaf': 'قَاف', 'kaaf': 'كَاف', 'laam': 'لَام', 'meem': 'مِيم',
+  'noon': 'نُون', 'haa2': 'هَاء', 'waw': 'وَاو', 'yaa': 'يَاء',
+};

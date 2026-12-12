@@ -120,17 +120,9 @@ class _LetterSheet extends StatelessWidget {
                 OutlinedButton.icon(
                   icon: const Icon(Icons.volume_up),
                   label: Text(context.t('tapToHear')),
-                  onPressed: () async {
-                    final ok = await AudioService.instance.letterAudioAvailable;
-                    if (!context.mounted) return;
-                    if (!ok) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(context.t('noArabicVoice'))),
-                      );
-                      return;
-                    }
-                    await AudioService.instance.speakLetter(letter.nameAr);
-                  },
+                  onPressed: () => AudioService.instance.playSpokenOrTts(
+                    letter.nameArVocalised,
+                  ),
                 ),
                 FilledButton.icon(
                   icon: const Icon(Icons.quiz),

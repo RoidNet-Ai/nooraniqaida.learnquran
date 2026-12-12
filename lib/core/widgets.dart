@@ -172,6 +172,7 @@ class ReadTile extends StatelessWidget {
     this.label = '',
     this.size = 30,
     this.onTap,
+    this.playing = false,
   });
 
   final String arabic;
@@ -180,10 +181,17 @@ class ReadTile extends StatelessWidget {
   final double size;
   final VoidCallback? onTap;
 
+  /// True while this tile's audio is playing: highlighted with a speaker.
+  final bool playing;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Card(
+    return Semantics(
+      button: onTap != null,
+      label: [arabic, if (lat.isNotEmpty) lat].join(' '),
+      child: Card(
+      color: playing ? scheme.primaryContainer : null,
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
@@ -214,9 +222,18 @@ class ReadTile extends StatelessWidget {
                   style: AppText.latin(11, color: scheme.onSurfaceVariant),
                   textAlign: TextAlign.center,
                 ),
+              if (onTap != null)
+                Icon(
+                  playing ? Icons.volume_up : Icons.volume_up_outlined,
+                  size: 16,
+                  color: playing
+                      ? scheme.primary
+                      : scheme.onSurfaceVariant.withValues(alpha: 0.6),
+                ),
             ],
           ),
         ),
+      ),
       ),
     );
   }
