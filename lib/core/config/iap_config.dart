@@ -24,7 +24,7 @@ class IAPConfig {
   // Free tier: 35% of each section, floored, capped at 100 open items per
   // section (Muhammad's rule for his lesson/question apps). This app has
   // no ads, so there is no rewarded-ad unlock either.
-  static const int freeLessons = 5; // of 17 Qaida lessons (floor 35%)
+  static const int freeLessons = 11; // of 34 Qaida lessons (floor 35%)
   static const int freeVocab = 32; // of 94 core word meanings
   static const int wordSetCount = 30; // 1,500 frequent forms, 50 per set
   static const int freeWordSets = 10; // of 30 frequent-word sets

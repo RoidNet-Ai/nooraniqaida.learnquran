@@ -14,7 +14,7 @@ void main() {
 
   group('freeCount: 35% floored, capped at 100', () {
     test('section sizes in this app', () {
-      expect(IAPConfig.freeCount(17), 5); // Qaida lessons
+      expect(IAPConfig.freeCount(34), 11); // Qaida lessons
       expect(IAPConfig.freeCount(94), 32); // core word meanings
       expect(IAPConfig.freeCount(30), 10); // frequent-word sets
       expect(IAPConfig.freeCount(7), 2); // MSA starter topics
@@ -40,9 +40,9 @@ void main() {
   });
 
   group('section boundaries without Pro', () {
-    test('lessons 1-5 open, 6-17 locked', () {
+    test('lessons 1-11 open, 12-34 locked', () {
       for (var n = 1; n <= lessonCount; n++) {
-        expect(IAPConfig.lessonOpen(n, pro: false), n <= 5, reason: 'L$n');
+        expect(IAPConfig.lessonOpen(n, pro: false), n <= 11, reason: 'L$n');
       }
     });
 
@@ -59,7 +59,7 @@ void main() {
     });
 
     test('Pro opens everything', () {
-      expect(IAPConfig.lessonOpen(17, pro: true), isTrue);
+      expect(IAPConfig.lessonOpen(34, pro: true), isTrue);
       expect(IAPConfig.wordSetOpen(29, pro: true), isTrue);
       expect(IAPConfig.msaTopicOpen(6, pro: true), isTrue);
     });
@@ -79,11 +79,11 @@ void main() {
       expect(PurchaseService.available, isFalse);
       expect(PurchaseService.proUnlocked, isFalse);
       expect(
-        IAPConfig.lessonOpen(5, pro: PurchaseService.proUnlocked),
+        IAPConfig.lessonOpen(11, pro: PurchaseService.proUnlocked),
         isTrue,
       );
       expect(
-        IAPConfig.lessonOpen(6, pro: PurchaseService.proUnlocked),
+        IAPConfig.lessonOpen(12, pro: PurchaseService.proUnlocked),
         isFalse,
       );
     });
@@ -93,7 +93,7 @@ void main() {
       PurchaseService.state.value = const ProState(pro: true);
       expect(PurchaseService.proUnlocked, isTrue);
       expect(
-        IAPConfig.lessonOpen(17, pro: PurchaseService.proUnlocked),
+        IAPConfig.lessonOpen(34, pro: PurchaseService.proUnlocked),
         isTrue,
       );
     });

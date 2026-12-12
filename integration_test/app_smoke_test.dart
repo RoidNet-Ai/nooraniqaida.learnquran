@@ -105,9 +105,19 @@ void main() {
     await settle(tester, 1500);
     expectNoAudioError();
 
+    // Subscriber: a new expansion lesson (30, Reading Al-Fatiha) opens
+    // and its ayah audio plays without an error toast.
+    go(tester, '/lesson/30');
+    await waitFor(tester, find.byType(LessonPage), what: 'lesson 30 page');
+    expect(find.text('Reading Al-Fatiha'), findsOneWidget);
+    await tester.tap(find.byType(InkWell).first);
+    await settle(tester, 2500);
+    expectNoAudioError();
+
     // Non-subscriber: paid lesson route goes to the paywall...
+    // (free tier is lessons 1-11 of 34, so lesson 12 is paid)
     PurchaseService.state.value = const ProState();
-    go(tester, '/lesson/6');
+    go(tester, '/lesson/12');
     await waitFor(tester, find.byType(PaywallPage), what: 'paywall');
 
     // ...while a free lesson opens and its audio plays without a toast.

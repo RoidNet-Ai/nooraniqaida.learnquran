@@ -28,7 +28,7 @@ void main() {
 
     for (var n = 1; n <= lessonCount; n++) {
       final items = lessonItems(n);
-      if (n <= 13 || n == 17) {
+      if (n <= 13 || n >= 17) {
         expect(items, isNotEmpty, reason: 'lesson $n items');
       }
       for (final i in items) {
@@ -41,7 +41,7 @@ void main() {
         }
       }
     }
-    expect(checked, greaterThan(600));
+    expect(checked, greaterThan(1000));
   });
 
   test('rule quizzes cover every rule without repeats', () {

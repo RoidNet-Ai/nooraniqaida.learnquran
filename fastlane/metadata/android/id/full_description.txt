@@ -1,6 +1,6 @@
 Belajar membaca bahasa Arab dan Al-Quran langkah demi langkah.
 
-- Noorani Qaida dalam 17 pelajaran terstruktur, dari huruf hingga kata tersambung
+- Noorani Qaida dalam 34 pelajaran terstruktur, dari huruf hingga kata tersambung
 - Bentuk huruf Arab dan kata-kata Al-Quran yang paling sering muncul
 - Pembaca surah dengan audio per ayat (streaming dari Quran Foundation, dengan kredit)
 - Teks Al-Quran: edisi Hafs Kompleks Raja Fahd, tanpa perubahan, melalui quran.ws Quran Text (CC BY 4.0)
@@ -8,7 +8,7 @@ Belajar membaca bahasa Arab dan Al-Quran langkah demi langkah.
 - Pelajaran dan teks bekerja offline; audio streaming saat online.
 
 GRATIS DAN PRO
-Gratis: pelajaran Qaida 1 sampai 5, 32 arti kata inti, dan 10 set kata yang sering muncul pertama. Pro opsional membuka pelajaran 6 sampai 17 dan daftar kata sisanya, sebagai langganan tahunan atau pembelian seumur hidup sekali bayar. Langganan tahunan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum perpanjangan, dan bisa dikelola atau dibatalkan di langganan Google Play.
+Gratis: pelajaran Qaida 1 sampai 11, 32 arti kata inti, dan 10 set kata yang sering muncul pertama. Pro opsional membuka pelajaran 12 sampai 34 dan daftar kata sisanya, sebagai langganan tahunan atau pembelian seumur hidup sekali bayar. Langganan tahunan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum perpanjangan, dan bisa dikelola atau dibatalkan di langganan Google Play.
 
 Alat bantu belajar. Audio bacaan milik qari dan Quran Foundation; aplikasi mencantumkan keduanya.
 
