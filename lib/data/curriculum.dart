@@ -130,7 +130,7 @@ List<DrillItem> lessonItems(int n) {
             DrillItem(
               // Fathatan is written with a silent alif: بًا, as in the mushaf.
               e.key == fathatan
-                  ? '${l.id == 'alif' ? 'أ' : l.ch}$fathatanا'
+                  ? '${l.id == 'alif' ? 'أ' : l.ch}${fathatan}ا'
                   : l.id == 'alif'
                   ? 'أ${e.key}'
                   : '${l.ch}${e.key}',

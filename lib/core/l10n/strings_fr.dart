@@ -257,7 +257,7 @@ const Map<String, String> frStrings = {
   'repeat': 'Répéter',
   'repeatOnce': 'Une fois',
   'playAll': 'Tout écouter',
-  'tapHint': 'Touchez une carte pour l'entendre',
+  'tapHint': 'Touchez une carte pour l\'entendre',
   'listen': 'Écouter',
   'stopAudio': 'Arrêter',
   'continueReading': 'Continuer la lecture',
