@@ -107,14 +107,40 @@ def app_id(client, bundle_id):
     return apps[0]['id']
 
 
-def version_id(client, app, short_version):
+EDITABLE_STATES = {'PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED',
+                   'METADATA_REJECTED', 'INVALID_BINARY'}
+
+
+def version_id(client, app, short_version, dry_run=False):
     versions = client.all('/v1/apps/%s/appStoreVersions' % app,
                           **{'filter[platform]': 'IOS', 'limit': 50})
     for v in versions:
+        say('version', 'existing %s (%s)' % (v['attributes']['versionString'],
+                                            v['attributes'].get('appStoreState')))
         if v['attributes']['versionString'] == short_version:
             return v['id'], v['attributes'].get('appStoreState')
-    raise SystemExit('App Store Connect has no iOS version %s; create it (or rename '
-                     'the open one) before publishing' % short_version)
+    # No version with this string yet: rename an editable open version, else
+    # create a new one. Dry-run only reports.
+    for v in versions:
+        if v['attributes'].get('appStoreState') in EDITABLE_STATES:
+            if dry_run:
+                say('would', 'rename open version %s to %s'
+                    % (v['attributes']['versionString'], short_version))
+                return v['id'], v['attributes'].get('appStoreState')
+            client.call('PATCH', '/v1/appStoreVersions/%s' % v['id'],
+                        {'data': {'type': 'appStoreVersions', 'id': v['id'],
+                                  'attributes': {'versionString': short_version}}})
+            say('version', 'renamed open version to %s' % short_version)
+            return v['id'], v['attributes'].get('appStoreState')
+    if dry_run:
+        say('would', 'create iOS version %s' % short_version)
+        return None, 'MISSING'
+    body = client.call('POST', '/v1/appStoreVersions', {
+        'data': {'type': 'appStoreVersions',
+                 'attributes': {'platform': 'IOS', 'versionString': short_version},
+                 'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})
+    say('version', 'created iOS version %s' % short_version)
+    return body['data']['id'], body['data']['attributes'].get('appStoreState')
 
 
 def sync_metadata(client, app, ver, dry_run):
@@ -142,9 +168,20 @@ def sync_metadata(client, app, ver, dry_run):
                 want = read_text(path)
                 loc = locs.get(locale)
                 if not loc:
-                    say('metadata', '%s %s: no %s localization in App Store Connect, '
-                                    'skipped' % (locale, name, kind))
-                    continue
+                    if dry_run:
+                        say('would', '%s: create %s localization' % (locale, kind))
+                        changed += 1
+                        continue
+                    parent_kind = ('appStoreVersions' if kind.startswith('appStoreVersion')
+                                   else 'appInfos')
+                    parent_id = ver if parent_kind == 'appStoreVersions' else info
+                    body = client.call('POST', '/v1/%s' % kind, {
+                        'data': {'type': kind, 'attributes': {'locale': locale},
+                                 'relationships': {parent_kind[:-1]: {
+                                     'data': {'type': parent_kind, 'id': parent_id}}}}})
+                    loc = body['data']
+                    locs[locale] = loc
+                    say('metadata', '%s: created %s localization' % (locale, kind))
                 if (loc['attributes'].get(attr) or '') == want:
                     continue
                 changed += 1
@@ -332,8 +369,12 @@ def main():
 
     client = Client(key, key_id, issuer)
     app = app_id(client, bundle)
-    ver, state = version_id(client, app, short)
-    say('app', '%s -> app %s, version %s (%s)' % (bundle, app, short, state))
+    say('app', '%s -> app %s' % (bundle, app))
+    ver, state = version_id(client, app, short, a.dry_run)
+    say('app', 'version %s (%s)' % (short, state))
+    if ver is None:
+        say('dry-run', 'version does not exist yet; nothing else to compare')
+        return 0
 
     if not a.skip_metadata:
         sync_metadata(client, app, ver, a.dry_run)
