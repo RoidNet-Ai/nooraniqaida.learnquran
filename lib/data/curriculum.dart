@@ -30,10 +30,10 @@ String lessonAudioAsset(String spoken) {
     var hash = 0xcbf29ce484222325;
     for (final r in runes) {
       hash ^= r;
-      hash = (hash * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF;
+      hash = (hash * 0x100000001b3) & 0x7FFFFFFFFFFFFFFF;
     }
     return 'assets/audio/lessons/long-'
-        '${hash.toUnsigned(64).toRadixString(16).padLeft(16, '0')}.mp3';
+        '${hash.toRadixString(16).padLeft(16, '0')}.mp3';
   }
   return 'assets/audio/lessons/'
       '${runes.map((r) => r.toRadixString(16).padLeft(4, '0')).join('-')}.mp3';
