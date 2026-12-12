@@ -197,6 +197,13 @@ def sync_metadata(client, app, ver, dry_run):
                                      'relationships': {parent_kind[:-1]: {
                                          'data': {'type': parent_kind, 'id': parent_id}}}}})
                     except RuntimeError as e:
+                        if 'already exists' in str(e):
+                            # Exists on an appInfo the API did not return;
+                            # skip this locale's app-info fields.
+                            say('skipped', '%s %s localization already exists' % (locale, kind))
+                            loc = {'id': None, 'attributes': {}}
+                            locs[asc_locale] = loc
+                            continue
                         if kind != 'appInfoLocalizations' or '-> 409' not in str(e):
                             raise
                         # Name taken: retry with a brand suffix (30-char limit).
@@ -209,6 +216,8 @@ def sync_metadata(client, app, ver, dry_run):
                     loc = body['data']
                     locs[asc_locale] = loc
                     say('metadata', '%s: created %s localization' % (locale, kind))
+                if not loc.get('id'):
+                    continue
                 if (loc['attributes'].get(attr) or '') == want:
                     continue
                 changed += 1
