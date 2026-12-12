@@ -1,0 +1,39 @@
+name: ASC assets (screenshots / header / search)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'inspect or header'
+        type: choice
+        options: [inspect, header]
+        default: inspect
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUNDLE_ID: com.roidnet.nooraniqaida.learnquran
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests google-auth pillow
+      - name: Run ASC assets ${{ inputs.mode }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: python3 tools/ios/asc_assets.py ${{ inputs.mode }}
+      - name: Keep generated creatives
+        if: ${{ inputs.mode == 'header' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-header-search
+          path: |
+            store/ios/header/
+            store/ios/search/
+          if-no-files-found: ignore
