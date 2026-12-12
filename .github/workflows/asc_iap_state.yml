@@ -1,6 +1,12 @@
-name: ASC IAP state (read-only)
+name: ASC IAP state/align
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: inspect or apply
+        type: choice
+        options: [inspect, apply]
+        default: inspect
 permissions:
   contents: read
 jobs:
@@ -20,4 +26,4 @@ jobs:
       - name: Read ASC IAP state
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 tools/ios/asc_iap_state.py
+        run: python3 tools/ios/asc_iap_align.py ${{ inputs.mode }}
