@@ -9,7 +9,7 @@ def tracks(eid):
     t=s.get(B+f'/edits/{eid}/tracks'); print('TRACKS',t.status_code)
     for tr in t.json().get('tracks',[]):
         if tr['track']=='production':
-            print('TRACK production',[(r.get('status'),r.get('versionCodes'),r.get('name')) for r in tr.get('releases',[])])
+            print('TRACK production',[(r.get('status'),r.get('versionCodes'),r.get('name')) for r in tr.get('releases',[])]); print('RELEASE_JSON',json.dumps(tr.get('releases',[]))[:3000])
 e=s.post(B+'/edits',json={}); print('EDIT',e.status_code,e.text[:500])
 eid=e.json()['id']
 tracks(eid)
