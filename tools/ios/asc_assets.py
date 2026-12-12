@@ -313,6 +313,10 @@ def header_mode(client, kinds=("header", "search")):
     locs = {loc["attributes"].get("locale"): loc for loc in client.all(
         f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations",
         params={"limit": 50})}
+    existing = {im["attributes"].get("referenceName"): im["id"]
+                for im in client.all(
+                    f"/v1/appAssetLibraries/{lib_id}/images",
+                    params={"limit": 200})}
     for locale in LOCALES:
         if locale not in locs:
             print("PLACE", locale, "no localization, skipped")
@@ -324,8 +328,12 @@ def header_mode(client, kinds=("header", "search")):
                 continue
             path = f"store/ios/{kind}/{locale}.png"
             make_creative(locale, size[0], size[1], path)
-            image_id = upload_image(
-                client, lib_id, path, f"nooraniqaida {kind} {locale}")
+            reference = f"nooraniqaida {kind} {locale}"
+            image_id = existing.get(reference)
+            if image_id:
+                print("UPLOAD reuse", reference, image_id)
+            else:
+                image_id = upload_image(client, lib_id, path, reference)
             if not image_id:
                 continue
             status, body = client.call("POST", "/v1/appAssetLibraryPlacements", {
