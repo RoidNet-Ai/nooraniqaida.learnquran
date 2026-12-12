@@ -13,12 +13,6 @@ def tracks(eid):
 e=s.post(B+'/edits',json={}); print('EDIT',e.status_code,e.text[:500])
 eid=e.json()['id']
 tracks(eid)
-# Ensure production release targets all countries (first-release dashboard step).
-t=s.get(B+f'/edits/{eid}/tracks/production'); print('GET_TRACK',t.status_code)
-prod=t.json(); prod['releases'][0]['countryTargeting']={'includeRestOfWorld':True}
-u=s.put(B+f'/edits/{eid}/tracks/production',json=prod); print('PUT_TRACK_COUNTRIES',u.status_code,u.text[:1000])
-if u.status_code>=400:
-    s.delete(B+f'/edits/{eid}'); sys.exit(1)
 # Commit with changesNotSentForReview=false explicitly sends pending changes for review.
 r=s.post(B+f'/edits/{eid}:commit',params={'changesNotSentForReview':'false'})
 print('COMMIT_SEND_FOR_REVIEW',r.status_code,r.text[:2000])
