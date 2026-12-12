@@ -10,14 +10,20 @@ declares `com.google.android.gms.permission.AD_ID` or the AdMob application id.
 
 ## Google Play data safety
 
-- Does your app collect or share any of the required user data types? **No.**
-  (Nothing is collected. There is no analytics, no crash reporter, no ad SDK and
-  no account. Settings and progress live in the device's own storage.)
+- Does your app collect or share any of the required user data types? **Yes,
+  narrowly** (decision 2026-12-12): Device or other IDs (the IP address the
+  audio hosts receive, and the anonymous RevenueCat app-user/device
+  identifiers), User IDs and Purchase history (RevenueCat IAP validation).
+  All for app functionality only. There is no analytics, no crash reporter,
+  no ad SDK and no account. Settings and progress live in the device's own
+  storage.
 - Is all user data encrypted in transit? **Not applicable**, because no user
   data is collected or transmitted. Purchases are handled by Google Play Billing
   under Google's own terms; the app never sees card data.
 - Do you share any user data with third parties? **No user data is shared.**
-- Data types to tick: **none**.
+- Data types to tick: **Device or other IDs** (collected and shared, app
+  functionality, not ephemeral), **User IDs** and **Purchase history**
+  (collected via RevenueCat, app functionality).
 - Purchases: the app offers in-app purchases through Google Play. Play handles
   the transaction, and the app stores only a local flag for what was bought. On
   Play this is not reported as collected data because it never leaves the
@@ -72,6 +78,6 @@ Arabic:
 
 ## Also to correct on the dashboard
 
-The Play data-safety file in the dashboard (`store/data_safety.csv`) is the blank
-question bank, every option present and none chosen. It should be replaced by the
-answers above, not submitted as it stands.
+`store/data_safety.csv` now carries the answers above (2026-12-12) and can be
+imported in Play Console. It previously held a shared profile declaring
+analytics/advertising data this app does not have.
