@@ -301,8 +301,11 @@ class Asc:
                 print("ASC", key, "already", usa)
                 continue
             pts = self.all(f"/v1/subscriptions/{sub['id']}/pricePoints",
-                           **{"filter[territory]": "USA"})
+                           **{"filter[territory]": "USA", "limit": 200})
+            print(f"ASC {key} USA pricePoints={len(pts)} sample="
+                  f"{[x['attributes'] for x in pts[:2]]}")
             pp, price = self.nearest(pts, target)
+            print(f"ASC {key} chosen point id={pp['id'][:40]} attrs={pp['attributes']}")
             eq = self.all(f"/v1/subscriptionPricePoints/{pp['id']}/equalizations")
             print(f"ASC {key} USA {usa} -> {price} equalizations={len(eq)} "
                   f"startDate={tomorrow} preserveCurrentPrice=true")
@@ -339,7 +342,7 @@ class Asc:
                 if s < 300:
                     created += 1
                 else:
-                    failed.append((ter, s, json.dumps(d)[:200]))
+                    failed.append((ter, s, json.dumps(d)[:800]))
             print(f"ASC {key} prices created {created}/{len(targets)}",
                   "failed sample", failed[:3])
             ok = ok and created > 0
