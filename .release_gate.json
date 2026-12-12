@@ -2,15 +2,23 @@
   "not_applicable": [
     {
       "rule": "G9",
-      "why": "release builds ship with ads off: AdConfig.enabled is false in release until real unit ids exist, so MobileAds never initialises and the test app id in the manifest is never read. The rule applies again the day a real id is added."
+      "why": "this app has no advertising at all (owner decision, permanent): no ad SDK in pubspec, no AdMob app id in the manifest, nothing to initialise."
     },
     {
       "rule": "G2",
-      "why": "no rewarded format exists in this app and none is planned while release ships ads off; the paywall is the only unlock."
+      "why": "no rewarded format exists in this app and none is planned; the paywall is the only unlock."
     },
     {
       "rule": "G6",
-      "why": "ads are off in release builds, so there is no app-open or interstitial to preload or cap."
+      "why": "no advertising exists in this app, so there is no app-open or interstitial to preload or cap."
+    },
+    {
+      "rule": "G4",
+      "why": "this app has no advertising and therefore no banner widget (owner decision, permanent); there is no banner height to reserve."
+    },
+    {
+      "rule": "G13",
+      "why": "this app ships no question bank; its content is the Qaida lessons and the Quran text, which tool/quran_gate.py hash-pins and the owner signed off on 2026-12-12."
     }
   ]
 }

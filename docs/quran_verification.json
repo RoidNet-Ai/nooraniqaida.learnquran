@@ -206,9 +206,13 @@
     "approved_for_kfgqpc_sha256": "05558b3ef1b07abff24bc1303f2b7c719ea5c91548c053ec017ba90d34460798",
     "approved_for_quran_ws_sha256": "ceae055b6c9a46be1a5caaab0b2c365e5d4f78de771bd4718cb3f506b8d7a419",
     "by": "Muhammad Ramadan",
-    "date": "2026-12-06",
-    "decision": "quran.ws Quran Text (hafs.json) approved as the Quran text source for all RoidNet Quran apps (user, 6 Dec 2026 17:32 +03). The app text is the King Fahd Complex Hafs 3.0, verified word-for-word identical to quran.ws hafs.json.",
-    "note": "Text source gate cleared for the flagship. Publishing (store upload, release build) still requires the user's explicit go-ahead."
+    "date": "2026-12-12",
+    "decision": "quran.ws Quran Text (hafs.json) approved as the Quran text source for all RoidNet Quran apps (user, 6 Dec 2026 17:32 +03). The app text is the King Fahd Complex Hafs 3.0, verified word-for-word identical to quran.ws hafs.json. Religious review of the Quran text (including Warsh, Qalun, Duri and Susi), the Qaida lessons and the word glosses completed by Muhammad on 2026-12-12; all shipped riwayat hashes signed off.",
+    "note": "Religious review completed 2026-12-12. Store submission still requires Muhammad's explicit go-ahead after he tests the APK.",
+    "approved_for_warsh_sha256": "4304dfe9b74b618067ac11c19bc78fd2520c975a1e920d1c9611a5055f2bccd7",
+    "approved_for_qalun_sha256": "e80d4523823332777bb7562127a5e526384c2d1d1623d5fb54153cd1184f48f1",
+    "approved_for_duri_sha256": "4b70645b22d8ef275eacde7587370400fce8312f4ff54074f2d5b58311e9afcb",
+    "approved_for_susi_sha256": "dd11ebdb7d36eb25962bca99260cef593f2401bf2ac0a1ac2ff7416b61042745"
   },
   "kfgqpc_file_sha256": "05558b3ef1b07abff24bc1303f2b7c719ea5c91548c053ec017ba90d34460798",
   "quran_ws": {
@@ -230,7 +234,7 @@
     "ayah_text_note": "The file keeps the 4517 waqf/hizb/sajdah signs out of the words. They are re-attached exactly as the file's own layers.text.reattach note prescribes (side \"after\" appended with no space; side \"before\" ۞ written before the word, separated by a space). Rendered that way, all 6236 ayah strings are character-identical to assets/data/quran_kfgqpc.txt after the app's bismillah strip: 0 differences. Checked 10 Dec 2026 by two implementations (python gate and test/quran_source_test.dart)."
   },
   "riwayat": {
-    "note": "Reader texts shipped in the app besides Hafs. Same publisher, same commit, same file format as hafs.json; each one is the byte-identical quran.ws file and its sha256 matches the publisher manifest. They are NOT signed off by the user yet, so tool/quran_gate.py fails until each hash is signed off. Audio for these is one MP3 per surah from mp3quran.net, which states on https://www.mp3quran.net/eng/privacy that anyone may copy any material or use any link. Each riwayah text needs the Complex font released with it; the app ships that font and uses it for that riwayah, because the Hafs font lacks the Warsh/Qalun/Susi/Duri codepoints (U+0870-0888, U+08C9 and others).",
+    "note": "Reader texts shipped in the app besides Hafs. Same publisher, same commit, same file format as hafs.json; each one is the byte-identical quran.ws file and its sha256 matches the publisher manifest. All hashes signed off by Muhammad on 2026-12-12 after his religious review. Audio for these is one MP3 per surah from mp3quran.net, which states on https://www.mp3quran.net/eng/privacy that anyone may copy any material or use any link. Each riwayah text needs the Complex font released with it; the app ships that font and uses it for that riwayah, because the Hafs font lacks the Warsh/Qalun/Susi/Duri codepoints (U+0870-0888, U+08C9 and others).",
     "warsh": {
       "shipped_file": "assets/data/quran_ws_warsh.json",
       "sha256": "4304dfe9b74b618067ac11c19bc78fd2520c975a1e920d1c9611a5055f2bccd7",

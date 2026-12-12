@@ -132,13 +132,13 @@ jobs:
 
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        run: flutter build appbundle --release --no-pub --dart-define-from-file=revenuecat.dart_defines.json
+        run: flutter build appbundle --release --dart-define-from-file=revenuecat.dart_defines.json
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define-from-file=revenuecat.dart_defines.json
+        run: flutter build apk --release --target-platform android-arm64 --dart-define-from-file=revenuecat.dart_defines.json
 
 
       # --- Create GitHub Release ---
