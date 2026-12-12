@@ -1,0 +1,44 @@
+name: Play submit (production)
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Build number of the GitHub release AAB (tag v<name>-<code>)'
+        required: true
+      release_status:
+        description: completed or draft
+        type: choice
+        options: [completed, draft]
+        default: completed
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download AAB from GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release list --repo ${{ github.repository }} --limit 50 --json tagName --jq '.[].tagName' | grep -E "\-${{ inputs.version_code }}$" | head -1)
+          test -n "$TAG" || { echo "no release tag for build ${{ inputs.version_code }}"; exit 1; }
+          echo "Using release tag $TAG"
+          gh release download "$TAG" --repo ${{ github.repository }} --pattern "*.aab" --dir aab
+          ls -la aab/
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - run: gem install fastlane --no-document
+      - name: Upload to Play production (metadata, images, screenshots, changelogs)
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          fastlane supply \
+            --aab "$(ls aab/*.aab | head -1)" \
+            --package_name com.roidnet.nooraniqaida.learnquran \
+            --track production \
+            --release_status ${{ inputs.release_status }} \
+            --json_key play-sa.json
