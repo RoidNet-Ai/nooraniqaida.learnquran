@@ -136,13 +136,13 @@ List<DrillItem> lessonItems(int n) {
                   : '${l.ch}${e.key}',
               '${l.carrierSound}${e.value}',
               speech:
-                  '${l.id == 'alif' ? 'أ' : l.ch}${twVowel[e.key]}ن$sukun',
+                  (l.id == 'alif' ? 'أ' : l.ch) + twVowel[e.key]! + 'ن' + sukun,
             ),
       ];
     case 8:
       return [
         for (final l in letters.where((l) => l.id != 'alif'))
-          DrillItem('${l.ch}$dagger', '${l.sound}ā', speech: '${l.ch}${fatha}ا'),
+          DrillItem('${l.ch}$dagger', '${l.sound}ā', speech: l.ch + fatha + 'ا'),
       ];
     case 9:
       return [
