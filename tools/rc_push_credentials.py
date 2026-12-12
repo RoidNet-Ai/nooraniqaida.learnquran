@@ -125,6 +125,9 @@ def main():
             "app_store_connect_api_key_id": ASC_KEY_ID,
             "app_store_connect_api_key_issuer": ASC_ISSUER_ID,
         })
+    if before_ios["vendor_number"] is not True:
+        # Vendor number provided by Muhammad (identifier, not a secret).
+        app_store["app_store_connect_vendor_number"] = "91129713"
     if before_ios["subscription_key"] is not True:
         app_store.update({
             "subscription_private_key": pem("ASC_SUBSCRIPTION_KEY_P8"),
