@@ -121,6 +121,12 @@ class Play:
             if not sub:
                 ok = False
                 continue
+            us = next((rc["price"] for bp in sub.get("basePlans", [])
+                       for rc in bp.get("regionalConfigs", [])
+                       if rc["regionCode"] == "US"), None)
+            if us and abs(price_val(us) - target) < 0.005:
+                print("PLAY", key, "already", target)
+                continue
             for bp in sub.get("basePlans", []):
                 for rc in bp.get("regionalConfigs", []):
                     rc["price"] = scale_price(rc["price"], factor, target,
@@ -142,6 +148,13 @@ class Play:
             otp = self.get_otp(pid)
             if not otp:
                 ok = False
+                continue
+            us = next((rc["price"] for po in otp.get("purchaseOptions", [])
+                       for rc in po.get(
+                           "regionalPricingAndAvailabilityConfigs", [])
+                       if rc["regionCode"] == "US"), None)
+            if us and abs(price_val(us) - target) < 0.005:
+                print("PLAY", key, "already", target)
                 continue
             for po in otp.get("purchaseOptions", []):
                 for rc in po.get("regionalPricingAndAvailabilityConfigs", []):
@@ -288,8 +301,9 @@ class Asc:
 
     def apply(self, subs, iaps):
         ok = True
+        # ASC requires a future startDate at least 2 days out.
         tomorrow = (datetime.date.today()
-                    + datetime.timedelta(days=1)).isoformat()
+                    + datetime.timedelta(days=3)).isoformat()
         for key, pid in ASC_SUBS.items():
             target = TARGETS[key][0]
             sub = subs.get(pid)
