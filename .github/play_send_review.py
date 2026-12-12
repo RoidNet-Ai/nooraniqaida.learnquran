@@ -20,6 +20,7 @@ if any(det.get(k)!=v for k,v in want.items()):
     det.update(want)
     u=s.put(B+f'/edits/{eid}/details',json=det); print('PUT_DETAILS',u.status_code,u.text[:1000])
 l=s.get(B+f'/edits/{eid}/listings'); print('LISTINGS',l.status_code,[x.get('language') for x in l.json().get('listings',[])] if l.status_code==200 else l.text[:500])
+v=s.post(B+f'/edits/{eid}:validate'); print('VALIDATE',v.status_code,v.text[:1000])
 # Commit with changesNotSentForReview=false explicitly sends pending changes for review.
 r=s.post(B+f'/edits/{eid}:commit',params={'changesNotSentForReview':'false'})
 print('COMMIT_SEND_FOR_REVIEW',r.status_code,r.text[:2000])
