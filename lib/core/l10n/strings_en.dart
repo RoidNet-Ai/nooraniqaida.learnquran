@@ -83,6 +83,7 @@ const Map<String, String> enStrings = {
   'medinan': 'Medinan',
   'playAyah': 'Play this ayah',
   'audioFail': 'Could not play audio. Check your internet connection.',
+  'audioFailOffline': 'Could not play audio. Please try again.',
   'markRead': 'Mark as read',
   'readProgress': '{a} of {n} ayahs read',
   'ayahNo': 'Ayah {n}',

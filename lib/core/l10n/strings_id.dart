@@ -83,6 +83,7 @@ const Map<String, String> idStrings = {
   'medinan': 'Madaniyah',
   'playAyah': 'Putar ayat ini',
   'audioFail': 'Audio tidak dapat diputar. Periksa koneksi internet.',
+  'audioFailOffline': 'Audio tidak dapat diputar. Silakan coba lagi.',
   'markRead': 'Tandai sudah dibaca',
   'readProgress': '{a} dari {n} ayat dibaca',
   'ayahNo': 'Ayat {n}',

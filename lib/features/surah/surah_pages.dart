@@ -156,7 +156,7 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
       return;
     }
     ref.read(appProvider.notifier).markLastRead(widget.number, ayah);
-    final ok = await service.playSequence(
+    final outcome = await service.playSequence(
       reciter: app.reciter,
       surah: widget.number,
       from: ayah,
@@ -164,18 +164,18 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
       speed: app.playbackSpeed,
       repeat: app.repeatAyah,
     );
-    if (!ok && mounted) {
+    if (outcome == AudioOutcome.failed && mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.t('audioFail'))));
     }
   }
 
   Future<void> _playSurah(RiwayahInfo info) async {
-    final ok = await AudioService.instance.playSurahUrl(
+    final outcome = await AudioService.instance.playSurahUrl(
       info.surahUrl(widget.number),
       speed: ref.read(appProvider).playbackSpeed,
     );
-    if (!ok && mounted) {
+    if (outcome == AudioOutcome.failed && mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.t('audioFail'))));
     }

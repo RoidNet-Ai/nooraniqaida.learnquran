@@ -83,6 +83,7 @@ const Map<String, String> frStrings = {
   'medinan': 'Médinoise',
   'playAyah': 'Écouter ce verset',
   'audioFail': 'Lecture impossible. Vérifiez votre connexion internet.',
+  'audioFailOffline': 'Lecture impossible. Veuillez réessayer.',
   'markRead': 'Marquer comme lu',
   'readProgress': '{a} versets lus sur {n}',
   'ayahNo': 'Verset {n}',

@@ -83,6 +83,7 @@ const Map<String, String> urStrings = {
   'medinan': 'مدنی',
   'playAyah': 'یہ آیت سنیں',
   'audioFail': 'آڈیو نہیں چل سکی۔ انٹرنیٹ کنکشن چیک کریں۔',
+  'audioFailOffline': 'آڈیو نہیں چل سکی۔ دوبارہ کوشش کریں۔',
   'markRead': 'پڑھی ہوئی نشان لگائیں',
   'readProgress': '{n} میں سے {a} آیات پڑھیں',
   'ayahNo': 'آیت {n}',

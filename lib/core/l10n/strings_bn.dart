@@ -83,6 +83,7 @@ const Map<String, String> bnStrings = {
   'medinan': 'মাদানী',
   'playAyah': 'এই আয়াত শুনুন',
   'audioFail': 'অডিও চালানো যায়নি। ইন্টারনেট সংযোগ দেখুন।',
+  'audioFailOffline': 'অডিও চালানো যায়নি। আবার চেষ্টা করুন।',
   'markRead': 'পড়া হয়েছে চিহ্নিত করুন',
   'readProgress': '{n}টির মধ্যে {a}টি আয়াত পড়া হয়েছে',
   'ayahNo': 'আয়াত {n}',

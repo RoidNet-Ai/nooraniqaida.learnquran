@@ -1,7 +1,7 @@
 name: noorani_qaida
 description: "Learn to read the Quran from zero: Noorani Qaida lessons, the Arabic alphabet, Quranic words and surah reading practice in 8 languages."
 publish_to: 'none'
-version: 1.0.4+11
+version: 1.0.5+12
 
 environment:
   sdk: ^3.14.0
