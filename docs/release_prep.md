@@ -24,11 +24,14 @@ Competitors are free with ads; QuranStart (1M+, 4.6) wins partly on no ads;
 Lafz reviews complain about heavy ads and ask for paid removal; the
 subscription path is unproven in this niche and the content is finite.
 Decision:
-- Free: full 114-surah Quran reader with ads, all 28 alphabet letters,
-  Qaida lessons 1-8 of 17, 30 core word meanings, the first 10 of 30 frequent-word sets.
-- Pro (RevenueCat entitlement `pro`, already coded): lessons 9-17, all 94 core
-  words, all 1,500 frequent word forms, and removes ads. Neutral wording, no
-  "ad-free" claims (guard test exists).
+- Free (35% per section, floored, capped at 100 per section; this app has
+  no ads at all, so no rewarded unlock): full 114-surah Quran reader and
+  alphabet chart as free reference material, Qaida lessons 1-5 of 17,
+  32 of 94 core word meanings, the first 10 of 30 frequent-word sets, and
+  the first 2 of 7 MSA starter topics.
+- Pro (RevenueCat entitlement `pro`, already coded): lessons 6-17, all 94
+  core words, all 1,500 frequent word forms, all MSA topics. No ads in
+  either tier.
 - Products: yearly auto-renewing + lifetime one-time. No monthly: the content
   is finite (17 lessons + word lists), and the unproven-subscription evidence
   does not justify three tiers. Proposed prices: yearly $4.99, lifetime $9.99

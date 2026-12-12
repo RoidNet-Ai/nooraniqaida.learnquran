@@ -1,7 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/services/purchase_service.dart';
 import '../../core/widgets.dart';
 import '../../data/msa_data.dart';
 
@@ -13,24 +15,42 @@ class MsaPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(context.t('msaTitle'))),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            context.t('msaNote'),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 8),
-          for (var i = 0; i < msaTopics.length; i++)
-            Card(
-              child: ListTile(
-                title: Text(context.t(msaTopics[i].titleKey)),
-                subtitle: Text('${msaTopics[i].words.length}'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/words/msa/$i'),
+      body: ValueListenableBuilder(
+        valueListenable: PurchaseService.state,
+        builder: (context, _, _) {
+          final pro = PurchaseService.proUnlocked;
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(
+                context.t('msaNote'),
+                style: Theme.of(context).textTheme.bodySmall,
               ),
-            ),
-        ],
+              const SizedBox(height: 8),
+              for (var i = 0; i < msaTopics.length; i++)
+                Card(
+                  child: ListTile(
+                    title: Text(context.t(msaTopics[i].titleKey)),
+                    subtitle: Text(
+                      IAPConfig.msaTopicOpen(i, pro: pro)
+                          ? '${msaTopics[i].words.length}'
+                          : context.t('lockedPro'),
+                    ),
+                    trailing: Icon(
+                      IAPConfig.msaTopicOpen(i, pro: pro)
+                          ? Icons.chevron_right
+                          : Icons.lock_outline,
+                    ),
+                    onTap: () => context.push(
+                      IAPConfig.msaTopicOpen(i, pro: pro)
+                          ? '/words/msa/$i'
+                          : '/paywall',
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

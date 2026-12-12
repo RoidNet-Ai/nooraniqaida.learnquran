@@ -5,9 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/config/iap_config.dart';
 import 'core/l10n/strings.dart';
+import 'core/services/purchase_service.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
+import 'data/curriculum.dart';
+import 'data/msa_data.dart';
 import 'features/alphabet/alphabet_page.dart';
 import 'features/learn/learn_page.dart';
 import 'features/lesson/lesson_page.dart';
@@ -20,8 +24,41 @@ import 'features/surah/bookmarks_page.dart';
 import 'features/surah/surah_pages.dart';
 import 'features/words/words_page.dart';
 
+/// Deep links and restored routes get the same gating as in-app taps:
+/// paid lessons, word sets, MSA topics and lesson quizzes go to the
+/// paywall for non-subscribers, and out-of-range indexes go back to the
+/// section list instead of throwing while the page builds.
+String? _gateRedirect(BuildContext context, GoRouterState state) {
+  final seg = state.uri.pathSegments;
+  final pro = PurchaseService.proUnlocked;
+  if (seg.length == 2 && seg[0] == 'lesson') {
+    final n = int.tryParse(seg[1]);
+    if (n == null || n < 1 || n > lessonCount) return '/learn';
+    if (!IAPConfig.lessonOpen(n, pro: pro)) return '/paywall';
+  }
+  if (seg.length == 3 && seg[0] == 'words' && seg[1] == 'set') {
+    final i = int.tryParse(seg[2]);
+    if (i == null || i < 0 || i >= IAPConfig.wordSetCount) return '/words';
+    if (!IAPConfig.wordSetOpen(i, pro: pro)) return '/paywall';
+  }
+  if (seg.length == 3 && seg[0] == 'words' && seg[1] == 'msa') {
+    final i = int.tryParse(seg[2]);
+    if (i == null || i < 0 || i >= msaTopics.length) return '/words/msa';
+    if (!IAPConfig.msaTopicOpen(i, pro: pro)) return '/paywall';
+  }
+  if (seg.length == 1 && seg[0] == 'quiz' && state.extra is QuizArgs) {
+    final key = (state.extra! as QuizArgs).key;
+    if (key.startsWith('L')) {
+      final n = int.tryParse(key.substring(1));
+      if (n != null && !IAPConfig.lessonOpen(n, pro: pro)) return '/paywall';
+    }
+  }
+  return null;
+}
+
 final _router = GoRouter(
   initialLocation: '/splash',
+  redirect: _gateRedirect,
   routes: [
     GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
     GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),

@@ -32,7 +32,7 @@ OKUMA
 - Okuduklarınızı işaretleyin, yazı boyutunu ayarlayın
 
 ÜCRETSİZ VE PRO
-Ücretsiz: tam Kuran okuyucusu, 1 ila 8. dersler, ilk 30 temel kelime ve ilk 10 sık kelime seti (500 biçim). Pro kalan dersleri açar ve geliştirmenin sürmesine destek olur. Aylık ya da yıllık abonelik (ikisi de App Store hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
+Ücretsiz: tam Kuran okuyucusu, 1 ila 5. dersler, ilk 32 temel kelime ve ilk 10 sık kelime seti (500 biçim). Pro kalan dersleri açar ve geliştirmenin sürmesine destek olur. Aylık ya da yıllık abonelik (ikisi de App Store hesap ayarlarından iptal edene kadar otomatik yenilenir) veya tek seferlik ömür boyu satın alma seçebilirsiniz.
 
 BİLMENİZ GEREKENLER
 Bu uygulama bir öğrenme yardımcısıdır. Tam telaffuz ve tecvit için en güvenilir yol bir hocadır. Kuran metni: Kral Fahd Kompleksi (Hafs), Tanzil. Ses: Quran Foundation (quran.foundation), internet üzerinden yayınlanır. Kuran meali dahil değildir.

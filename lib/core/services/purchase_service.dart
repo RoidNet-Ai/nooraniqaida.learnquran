@@ -38,9 +38,10 @@ class PurchaseService {
   /// True when a SDK key is present and purchases can work.
   static bool get available => !disabled && AppConfig.iapEnabled && _configured;
 
-  /// Pro features are open when Pro is owned, and also when purchases cannot
-  /// work at all (no SDK key), so nobody is locked out of something unbuyable.
-  static bool get proUnlocked => captureUnlocked || state.value.pro || !available;
+  /// Pro content opens only for an owned (or cached) entitlement. When
+  /// RevenueCat cannot initialise the free tier stays open, but paid
+  /// content stays locked for non-subscribers.
+  static bool get proUnlocked => captureUnlocked || state.value.pro;
 
   static Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();

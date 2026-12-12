@@ -32,7 +32,7 @@ READ
 - Mark what you have read and set the text size
 
 FREE AND PRO
-Free: the full Quran reader, lessons 1 to 8, the first 30 core words and the first 10 sets of frequent words (500 forms). Pro unlocks the remaining lessons and supports ongoing development. You can choose monthly or yearly (both renew automatically until you cancel in your App Store account settings) or a one-time lifetime purchase.
+Free: the full Quran reader, lessons 1 to 5, the first 32 core words and the first 10 sets of frequent words (500 forms). Pro unlocks the remaining lessons and supports ongoing development. You can choose monthly or yearly (both renew automatically until you cancel in your App Store account settings) or a one-time lifetime purchase.
 
 GOOD TO KNOW
 This app is a learning aid. A teacher is the sure way to learn exact pronunciation and tajweed. Quran text: King Fahd Complex (Hafs), Tanzil. Audio: Quran Foundation (streamed). No Quran translation is included.
