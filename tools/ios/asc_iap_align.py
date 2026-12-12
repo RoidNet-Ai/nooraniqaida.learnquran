@@ -15,7 +15,9 @@ YRDISC_ID = BUNDLE + '.pro_yrdisc'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
 LIFEDISC_ID = BUNDLE + '.pro_lifetime_discount'
 # Play base USD prices (docs/price-table.md); Apple price point nearest to these.
-TARGET_USD = {YEARLY_ID: 34.99, YRDISC_ID: 23.33, LIFETIME_ID: 69.99, LIFEDISC_ID: 46.66}
+# Play US prices actually charged (docs/price-table.md US rows; base USD elsewhere is
+# 34.99/23.33/69.99/46.66). Existing Apple yearly USA=4.99 mirrors Play US exactly.
+TARGET_USD = {YEARLY_ID: 4.99, YRDISC_ID: 3.33, LIFETIME_ID: 9.99, LIFEDISC_ID: 6.99}
 NAMES = {
     YEARLY_ID: 'Pro Yearly', YRDISC_ID: 'Pro Yearly Discount',
     LIFETIME_ID: 'Pro Lifetime', LIFEDISC_ID: 'Pro Lifetime Discount',
@@ -96,6 +98,32 @@ def nearest_price_point(points, target):
             best = (pp, price)
     return best
 
+
+def upload_review_screenshot(sub_id, pid):
+    import hashlib
+    path = 'store/frames/apple/en/01.png'
+    if not os.path.exists(path):
+        print(' ', pid, 'review screenshot file missing', path); return
+    data = open(path, 'rb').read()
+    s, d = call('POST', '/v1/subscriptionAppStoreReviewScreenshots', {'data': {
+        'type': 'subscriptionAppStoreReviewScreenshots',
+        'attributes': {'fileName': '01.png', 'fileSize': len(data)},
+        'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sub_id}}}}})
+    if s >= 300:
+        print(' ', pid, 'review screenshot reserve failed', s); return
+    shot = d['data']
+    for op in shot['attributes'].get('uploadOperations', []):
+        off, ln = op['offset'], op['length']
+        headers = {h['name']: h['value'] for h in op.get('requestHeaders', [])}
+        r = requests.request(op['method'], op['url'], headers=headers,
+                             data=data[off:off + ln], timeout=120)
+        print(' ', pid, 'screenshot chunk', off, ln, '->', r.status_code)
+    s, d = call('PATCH', f"/v1/subscriptionAppStoreReviewScreenshots/{shot['id']}", {'data': {
+        'type': 'subscriptionAppStoreReviewScreenshots', 'id': shot['id'],
+        'attributes': {'uploaded': True,
+                       'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
+    print(' ', pid, 'review screenshot commit ->', s)
+
 def main():
     apps = getall('/v1/apps', **{'filter[bundleId]': BUNDLE})
     if not apps:
@@ -127,19 +155,23 @@ def main():
             a = loc['attributes']; print(' ', pid, 'LOC', a.get('locale'), a.get('name'), '|', a.get('description'))
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/prices", include='subscriptionPricePoint,territory', limit=200)
         inc = {i['id']: i for i in d.get('included', [])}
+        usa_price = None
         for pr in d.get('data', []):
             rel = pr.get('relationships', {})
             pp = inc.get(rel.get('subscriptionPricePoint', {}).get('data', {}).get('id'), {})
             ter = rel.get('territory', {}).get('data', {}).get('id')
-            print(' ', pid, 'PRICE', ter, pp.get('attributes', {}).get('customerPrice'),
-                  'start=', pr['attributes'].get('startDate'), 'preserved=', pr['attributes'].get('preserveCurrentPrice'))
+            if ter == 'USA':
+                usa_price = pp.get('attributes', {}).get('customerPrice')
+        print(' ', pid, 'PRICES territories=', len(d.get('data', [])), 'USA=', usa_price)
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability",
-                    include='availableTerritories')
+                    include='availableTerritories', **{'limit[availableTerritories]': 200})
         if s < 300 and d.get('data'):
             print(' ', pid, 'AVAIL newTerritories=', d['data']['attributes'].get('availableInNewTerritories'),
                   'territories=', len(d.get('included', [])))
         else:
             print(' ', pid, 'AVAIL none')
+        s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
+        print(' ', pid, 'REVIEWSCREENSHOT', s, (d.get('data') or {}).get('id'))
         pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
         best = nearest_price_point(pts, TARGET_USD[pid])
         print(' ', pid, 'USA pricePoints=', len(pts), 'nearest to', TARGET_USD[pid], '=',
@@ -155,7 +187,7 @@ def main():
                     include='baseTerritory,manualPrices')
         print(' ', pid, 'PRICESCHEDULE', s, json.dumps(d)[:600] if s < 300 else '')
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
-                    include='availableTerritories')
+                    include='availableTerritories', **{'limit[availableTerritories]': 200})
         if s < 300 and d.get('data'):
             print(' ', pid, 'AVAIL newTerritories=', d['data']['attributes'].get('availableInNewTerritories'),
                   'territories=', len(d.get('included', [])))
@@ -213,24 +245,42 @@ def main():
                 'attributes': {'name': name[:30], 'description': desc, 'locale': locale},
                 'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}}}}})
             print(' ', pid, 'addloc', locale, s)
-        # Price: only if no USA price exists.
+        # Price: if USA price missing, set USA nearest point then equalize all territories.
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/prices",
                     include='subscriptionPricePoint,territory', limit=200)
-        usa = [p for p in d.get('data', [])
-               if p.get('relationships', {}).get('territory', {}).get('data', {}).get('id') == 'USA']
-        if not usa:
+        have_ter = {p.get('relationships', {}).get('territory', {}).get('data', {}).get('id')
+                    for p in d.get('data', [])}
+        if 'USA' not in have_ter:
             pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
             if best:
                 pp, price = best
-                s, d = call('POST', '/v1/subscriptionPrices', {'data': {
-                    'type': 'subscriptionPrices',
-                    'attributes': {'preserveCurrentPrice': False},
-                    'relationships': {
-                        'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
-                        'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': pp['id']}},
-                        'territory': {'data': {'type': 'territories', 'id': 'USA'}}}}})
-                print(' ', pid, 'set USA price', price, '->', s)
+                eq = getall(f"/v1/subscriptionPricePoints/{pp['id']}/equalizations")
+                print(' ', pid, 'USA price', price, 'equalizations=', len(eq))
+                def ter_of(e):
+                    return (e['attributes'].get('territory') or
+                            e.get('relationships', {}).get('territory', {}).get('data', {}).get('id'))
+                if eq:
+                    print(' ', pid, 'equalization sample attrs=', eq[0]['attributes'],
+                          'rels=', list(eq[0].get('relationships', {}).keys()))
+                targets = [(pp, 'USA')] + [(e, ter_of(e)) for e in eq if ter_of(e)]
+                ok = 0
+                for epp, ter in targets:
+                    if ter in have_ter:
+                        continue
+                    s2, _ = call('POST', '/v1/subscriptionPrices', {'data': {
+                        'type': 'subscriptionPrices',
+                        'attributes': {'preserveCurrentPrice': False},
+                        'relationships': {
+                            'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
+                            'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': epp['id']}},
+                            'territory': {'data': {'type': 'territories', 'id': ter}}}}})
+                    ok += 1 if s2 < 300 else 0
+                print(' ', pid, 'prices created', ok, '/', len(targets))
+        # App Review screenshot (required to leave MISSING_METADATA).
+        s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
+        if s >= 300 or not d.get('data'):
+            upload_review_screenshot(sub['id'], pid)
         # Availability: all territories.
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability")
         if s >= 300 or not d.get('data'):
