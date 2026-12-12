@@ -43,6 +43,13 @@ void main() {
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 120));
       }
+      // Settings is a lazy ListView: scroll the theme control into view.
+      await tester.scrollUntilVisible(
+        find.byType(SegmentedButton<String>),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pump();
       expect(find.byType(SegmentedButton<String>), findsOneWidget);
       // No overflow/render exception at 320px wide and 1.4x text.
       expect(tester.takeException(), isNull);
