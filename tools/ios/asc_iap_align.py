@@ -124,6 +124,31 @@ def upload_review_screenshot(sub_id, pid):
                        'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
     print(' ', pid, 'review screenshot commit ->', s)
 
+
+def upload_iap_review_screenshot(iap_id, pid):
+    import hashlib
+    path = 'store/frames/apple/en/01.png'
+    if not os.path.exists(path):
+        print(' ', pid, 'iap review screenshot file missing'); return
+    data = open(path, 'rb').read()
+    s, d = call('POST', '/v1/inAppPurchaseAppStoreReviewScreenshots', {'data': {
+        'type': 'inAppPurchaseAppStoreReviewScreenshots',
+        'attributes': {'fileName': '01.png', 'fileSize': len(data)},
+        'relationships': {'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': iap_id}}}}})
+    if s >= 300:
+        print(' ', pid, 'iap review screenshot reserve failed', s); return
+    shot = d['data']
+    for op in shot['attributes'].get('uploadOperations', []):
+        off, ln = op['offset'], op['length']
+        headers = {h['name']: h['value'] for h in op.get('requestHeaders', [])}
+        r = requests.request(op['method'], op['url'], headers=headers,
+                             data=data[off:off + ln], timeout=120)
+        print(' ', pid, 'iap screenshot chunk', off, ln, '->', r.status_code)
+    s, d = call('PATCH', f"/v1/inAppPurchaseAppStoreReviewScreenshots/{shot['id']}", {'data': {
+        'type': 'inAppPurchaseAppStoreReviewScreenshots', 'id': shot['id'],
+        'attributes': {'uploaded': True, 'sourceFileChecksum': hashlib.md5(data).hexdigest()}}})
+    print(' ', pid, 'iap review screenshot commit ->', s)
+
 def main():
     apps = getall('/v1/apps', **{'filter[bundleId]': BUNDLE})
     if not apps:
@@ -164,7 +189,7 @@ def main():
                 usa_price = pp.get('attributes', {}).get('customerPrice')
         print(' ', pid, 'PRICES territories=', len(d.get('data', [])), 'USA=', usa_price)
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability",
-                    include='availableTerritories', **{'limit[availableTerritories]': 200})
+                    include='availableTerritories', **{'limit[availableTerritories]': 50})
         if s < 300 and d.get('data'):
             print(' ', pid, 'AVAIL newTerritories=', d['data']['attributes'].get('availableInNewTerritories'),
                   'territories=', len(d.get('included', [])))
@@ -187,7 +212,7 @@ def main():
                     include='baseTerritory,manualPrices')
         print(' ', pid, 'PRICESCHEDULE', s, json.dumps(d)[:600] if s < 300 else '')
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
-                    include='availableTerritories', **{'limit[availableTerritories]': 200})
+                    include='availableTerritories', **{'limit[availableTerritories]': 50})
         if s < 300 and d.get('data'):
             print(' ', pid, 'AVAIL newTerritories=', d['data']['attributes'].get('availableInNewTerritories'),
                   'territories=', len(d.get('included', [])))
@@ -245,6 +270,17 @@ def main():
                 'attributes': {'name': name[:30], 'description': desc, 'locale': locale},
                 'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}}}}})
             print(' ', pid, 'addloc', locale, s)
+        # Availability: all territories.
+        s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability")
+        if s >= 300 or not d.get('data'):
+            s, d = call('POST', '/v1/subscriptionAvailabilities', {'data': {
+                'type': 'subscriptionAvailabilities',
+                'attributes': {'availableInNewTerritories': True},
+                'relationships': {
+                    'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
+                    'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
+            print(' ', pid, 'set availability', len(territories), '->', s)
+
         # Price: if USA price missing, set USA nearest point then equalize all territories.
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/prices",
                     include='subscriptionPricePoint,territory', limit=200)
@@ -258,8 +294,16 @@ def main():
                 eq = getall(f"/v1/subscriptionPricePoints/{pp['id']}/equalizations")
                 print(' ', pid, 'USA price', price, 'equalizations=', len(eq))
                 def ter_of(e):
-                    return (e['attributes'].get('territory') or
-                            e.get('relationships', {}).get('territory', {}).get('data', {}).get('id'))
+                    t = (e['attributes'].get('territory') or
+                         e.get('relationships', {}).get('territory', {}).get('data', {}).get('id'))
+                    if not t:
+                        import base64
+                        try:
+                            pad = '=' * (-len(e['id']) % 4)
+                            t = json.loads(base64.urlsafe_b64decode(e['id'] + pad)).get('t')
+                        except Exception:
+                            t = None
+                    return t
                 if eq:
                     print(' ', pid, 'equalization sample attrs=', eq[0]['attributes'],
                           'rels=', list(eq[0].get('relationships', {}).keys()))
@@ -281,17 +325,6 @@ def main():
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
         if s >= 300 or not d.get('data'):
             upload_review_screenshot(sub['id'], pid)
-        # Availability: all territories.
-        s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability")
-        if s >= 300 or not d.get('data'):
-            s, d = call('POST', '/v1/subscriptionAvailabilities', {'data': {
-                'type': 'subscriptionAvailabilities',
-                'attributes': {'availableInNewTerritories': True},
-                'relationships': {
-                    'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
-                    'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
-            print(' ', pid, 'set availability', len(territories), '->', s)
-
     def ensure_iap(pid, idx):
         if pid not in iaps:
             print(pid, 'still missing, skip'); return
@@ -333,7 +366,22 @@ def main():
                     'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iap['id']}},
                     'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
             print(' ', pid, 'set availability', len(territories), '->', s)
+        s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/appStoreReviewScreenshot")
+        print(' ', pid, 'REVIEWSCREENSHOT', s, (d.get('data') or {}).get('id'))
+        if s >= 300 or not d.get('data'):
+            upload_iap_review_screenshot(iap['id'], pid)
 
+    # Group localizations for all locales (name Pro).
+    have_gloc = {l['attributes']['locale'] for l in
+                 getall(f"/v1/subscriptionGroups/{group['id']}/subscriptionGroupLocalizations")}
+    for locale in LOC:
+        if locale in have_gloc:
+            continue
+        s, d = call('POST', '/v1/subscriptionGroupLocalizations', {'data': {
+            'type': 'subscriptionGroupLocalizations',
+            'attributes': {'name': 'Pro', 'locale': locale},
+            'relationships': {'subscriptionGroup': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
+        print(' grouploc', locale, s)
     ensure_sub(YEARLY_ID, 0)
     ensure_sub(YRDISC_ID, 2)
     ensure_iap(LIFETIME_ID, 4)
