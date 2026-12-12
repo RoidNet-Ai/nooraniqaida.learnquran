@@ -196,7 +196,14 @@ def main():
         else:
             print(' ', pid, 'AVAIL none')
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
-        print(' ', pid, 'REVIEWSCREENSHOT', s, (d.get('data') or {}).get('id'))
+        print(' ', pid, 'REVIEWSCREENSHOT', s, (d.get('data') or {}).get('id'),
+              (d.get('data') or {}).get('attributes'))
+        s2, d2 = call('GET', f"/v1/subscriptions/{sub['id']}")
+        print(' ', pid, 'ATTRS', d2.get('data', {}).get('attributes'))
+        s3, d3 = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability")
+        if d3.get('data'):
+            av = getall(f"/v1/subscriptionAvailabilities/{d3['data']['id']}/availableTerritories")
+            print(' ', pid, 'AVAILTERR count=', len(av))
         pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
         best = nearest_price_point(pts, TARGET_USD[pid])
         print(' ', pid, 'USA pricePoints=', len(pts), 'nearest to', TARGET_USD[pid], '=',
