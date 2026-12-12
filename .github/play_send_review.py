@@ -15,7 +15,7 @@ eid=e.json()['id']
 tracks(eid)
 # Ensure production release targets all countries (first-release dashboard step).
 t=s.get(B+f'/edits/{eid}/tracks/production'); print('GET_TRACK',t.status_code)
-prod=t.json(); prod['countryTargeting']={'includeRestOfWorld':True}
+prod=t.json(); prod['releases'][0]['countryTargeting']={'includeRestOfWorld':True}
 u=s.put(B+f'/edits/{eid}/tracks/production',json=prod); print('PUT_TRACK_COUNTRIES',u.status_code,u.text[:1000])
 if u.status_code>=400:
     s.delete(B+f'/edits/{eid}'); sys.exit(1)
