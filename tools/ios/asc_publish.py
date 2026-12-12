@@ -197,6 +197,11 @@ def sync_metadata(client, app, ver, dry_run):
                     if attr == 'whatsNew' and '-> 409' in str(e):
                         say('skipped', '%s %s (not editable on first version)' % (locale, name))
                         continue
+                    if attr == 'name' and '-> 409' in str(e):
+                        # Name taken by another app; keep the store name and
+                        # continue. Renaming is an owner decision.
+                        say('skipped', '%s %s (name already in use in App Store)' % (locale, name))
+                        continue
                     raise
                 say('updated', '%s %s' % (locale, name))
     if not changed:
