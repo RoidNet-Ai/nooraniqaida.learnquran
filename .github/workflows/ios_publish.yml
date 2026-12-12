@@ -79,8 +79,8 @@ jobs:
 
       # The key is a repo secret and is only ever read into the environment of this
       # step. Nothing writes it to a file in the workspace.
-      - name: Prepare iOS screenshots from in-repo framed assets
-        run: python3 tools/ios/make_screenshots.py
+      - name: Prepare 10 localized iPhone+iPad screenshots per locale
+        run: python3 tools/make_store_images.py apple
 
       - name: Publish to App Store Connect
         env:
