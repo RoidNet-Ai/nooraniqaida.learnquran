@@ -118,5 +118,22 @@ void main() {
     await tester.tap(find.text('tu').first);
     await settle(tester, 2500);
     expectNoAudioError();
+
+    // Settings: segmented theme control renders without broken labels.
+    go(tester, '/settings');
+    await waitFor(
+      tester,
+      find.byType(SegmentedButton<String>),
+      what: 'settings segmented control',
+    );
+    expect(find.text('System'), findsOneWidget);
+    try {
+      final binding = IntegrationTestWidgetsFlutterBinding.instance;
+      await binding.convertFlutterSurfaceToImage();
+      await tester.pump();
+      await binding.takeScreenshot('settings');
+    } catch (_) {
+      // Screenshot capture is evidence only; never fail the smoke test.
+    }
   });
 }

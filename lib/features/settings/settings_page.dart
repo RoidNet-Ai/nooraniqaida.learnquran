@@ -77,10 +77,19 @@ class SettingsPage extends ConsumerWidget {
             items: [
               DropdownMenuItem(
                 value: 'system',
-                child: Text(context.t('systemDefault')),
+                child: Text(
+                  context.t('systemDefault'),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               for (final c in supportedLangCodes)
-                DropdownMenuItem(value: c, child: Text(langNativeNames[c]!)),
+                DropdownMenuItem(
+                  value: c,
+                  child: Text(
+                    langNativeNames[c]!,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
             ],
             onChanged: (v) => store.setLang(v!),
           ),
@@ -92,16 +101,26 @@ class SettingsPage extends ConsumerWidget {
             ),
           header(context.t('theme')),
           SegmentedButton<String>(
+            // No check icon and scale-down labels: at narrow widths and
+            // large text scales the segment words must never break.
+            showSelectedIcon: false,
             segments: [
-              ButtonSegment(
-                value: 'system',
-                label: Text(context.t('themeSystem')),
-              ),
-              ButtonSegment(
-                value: 'light',
-                label: Text(context.t('themeLight')),
-              ),
-              ButtonSegment(value: 'dark', label: Text(context.t('themeDark'))),
+              for (final (value, key) in [
+                ('system', 'themeSystem'),
+                ('light', 'themeLight'),
+                ('dark', 'themeDark'),
+              ])
+                ButtonSegment(
+                  value: value,
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      context.t(key),
+                      maxLines: 1,
+                      softWrap: false,
+                    ),
+                  ),
+                ),
             ],
             selected: {app.themeCode},
             onSelectionChanged: (s) => store.setTheme(s.first),
@@ -135,7 +154,10 @@ class SettingsPage extends ConsumerWidget {
               for (final r in riwayat)
                 DropdownMenuItem(
                   value: r.key,
-                  child: Text('${r.nameEn} · ${r.nameAr}'),
+                  child: Text(
+                    '${r.nameEn} · ${r.nameAr}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (v) => store.setRiwayah(v!),
