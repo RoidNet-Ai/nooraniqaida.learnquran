@@ -11,6 +11,14 @@
     {
       "rule": "G6",
       "why": "no advertising exists in this app, so there is no app-open or interstitial to preload or cap."
+    },
+    {
+      "rule": "G4",
+      "why": "this app has no advertising and therefore no banner widget (owner decision, permanent); there is no banner height to reserve."
+    },
+    {
+      "rule": "G13",
+      "why": "this app ships no question bank; its content is the Qaida lessons and the Quran text, which tool/quran_gate.py hash-pins and the owner signed off on 2026-12-12."
     }
   ]
 }
