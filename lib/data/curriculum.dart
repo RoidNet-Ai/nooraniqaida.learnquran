@@ -743,7 +743,8 @@ String _speechForm(String text) => text
 /// Drill items for a curated word list; the reading comes from the same
 /// segmenter the rest of the app uses, so it is never guessed.
 List<DrillItem> _wordItems(List<String> words) => [
-  for (final w in words) DrillItem(w, joinLat(segmentWord(w)!)),
+  for (final w in words)
+    DrillItem(w, joinLat(segmentWord(w)!), speech: _speechForm(w)),
 ];
 
 const _lookAlikes = [
