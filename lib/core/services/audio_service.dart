@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../data/curriculum.dart';
 import '../../data/quran_repo.dart';
 import '../config/app_config.dart';
 
@@ -21,11 +22,12 @@ const List<Reciter> reciters = [
   Reciter('AbdulBaset/Murattal', 'Abdul Basit (Murattal)'),
 ];
 
-/// Audio in two places only:
-/// - Ayah recitation streams from the Quran Foundation audio host (it is not bundled
-///   in the app).
-/// - Letter names use the device's Arabic text-to-speech voice when one
-///   exists. This is an approximation; recorded clips can replace it later.
+/// Audio in three places:
+/// - Ayah recitation streams from the Quran Foundation audio host (it is not
+///   bundled in the app).
+/// - Qaida lesson items play bundled clips (assets/audio/lessons), so every
+///   lesson has sound offline on every device. See docs/lesson_audio.md.
+/// - The device Arabic text-to-speech voice is only a fallback.
 class AudioService {
   AudioService._();
   static final AudioService instance = AudioService._();
@@ -41,6 +43,9 @@ class AudioService {
   /// ends instead of playing over the new one.
   int _run = 0;
   final ValueNotifier<int?> playingGlobalAyah = ValueNotifier(null);
+
+  /// Asset path of the lesson clip playing now, or null.
+  final ValueNotifier<String?> playingLessonAsset = ValueNotifier(null);
 
   static String ayahUrl(String reciter, int surah, int ayah) {
     final s = surah.toString().padLeft(3, '0');
@@ -59,6 +64,53 @@ class AudioService {
       _ttsArabic = false;
     }
     return _ttsArabic!;
+  }
+
+  /// Plays the bundled clip for one lesson item's spoken form. Returns
+  /// false when the clip could not be played.
+  Future<bool> playLessonItem(String spoken) =>
+      _playLessonAssets([lessonAudioAsset(spoken)]);
+
+  /// Plays lesson clips in order (play-all), reporting each index as it
+  /// starts. A newer run or [stop] cancels the rest.
+  Future<bool> playLessonSequence(
+    List<String> spokenForms, {
+    void Function(int index)? onItem,
+  }) => _playLessonAssets(
+    [for (final f in spokenForms) lessonAudioAsset(f)],
+    onItem: onItem,
+  );
+
+  Future<bool> _playLessonAssets(
+    List<String> assets, {
+    void Function(int index)? onItem,
+  }) async {
+    if (disabled || assets.isEmpty) return false;
+    final run = ++_run;
+    try {
+      await _tts?.stop();
+      final p = _player ??= AudioPlayer();
+      await p.stop();
+      for (var i = 0; i < assets.length && run == _run; i++) {
+        playingLessonAsset.value = assets[i];
+        onItem?.call(i);
+        await p.setAsset(assets[i]);
+        await p.setSpeed(1.0);
+        await p.play();
+      }
+      return run == _run;
+    } catch (e) {
+      debugPrint('Lesson audio: $e');
+      return false;
+    } finally {
+      if (run == _run) playingLessonAsset.value = null;
+    }
+  }
+
+  /// Bundled clip when one exists, device voice otherwise (quiz prompts).
+  Future<void> playSpokenOrTts(String spoken) async {
+    if (await playLessonItem(spoken)) return;
+    await speakLetter(spoken);
   }
 
   Future<void> speakLetter(String arabicName) async {
@@ -176,6 +228,8 @@ class AudioService {
   Future<void> stop() async {
     _run++;
     playingGlobalAyah.value = null;
+    playingLessonAsset.value = null;
+    await _tts?.stop();
     await _player?.stop();
   }
 }

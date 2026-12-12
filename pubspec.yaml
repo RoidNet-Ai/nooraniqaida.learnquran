@@ -1,7 +1,7 @@
 name: noorani_qaida
 description: "Learn to read the Quran from zero: Noorani Qaida lessons, the Arabic alphabet, Quranic words and surah reading practice in 8 languages."
 publish_to: 'none'
-version: 1.0.3+10
+version: 1.0.4+11
 
 environment:
   sdk: ^3.14.0
@@ -57,6 +57,7 @@ flutter:
     - assets/data/quran_ws_susi.json
     - assets/data/words.json
     - assets/data/vocab.json
+    - assets/audio/lessons/
   fonts:
     - family: Almarai
       fonts:

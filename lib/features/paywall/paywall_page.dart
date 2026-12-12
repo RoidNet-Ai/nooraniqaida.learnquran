@@ -315,12 +315,6 @@ class _CompareTable extends StatelessWidget {
         context.t('pwLFree', {'n': '${IAPConfig.freeLessons}'}),
         context.t('pwLPro')
       ),
-      (
-        Icons.block_rounded,
-        context.t('pwRowAds'),
-        context.t('pwAFree'),
-        context.t('pwAPro')
-      ),
     ];
     return Column(
       children: [

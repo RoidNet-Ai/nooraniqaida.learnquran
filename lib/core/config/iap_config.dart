@@ -10,7 +10,7 @@ class IAPConfig {
   static const String rcAndroidKey = String.fromEnvironment('RC_ANDROID_KEY');
   static const String rcIosKey = String.fromEnvironment('RC_IOS_KEY');
 
-  /// RevenueCat entitlement that unlocks all lessons and removes ads.
+  /// RevenueCat entitlement that unlocks all lessons.
   static const String entitlementPro = 'pro';
 
   /// Store product ids are not hardcoded; packages come from the RevenueCat
@@ -24,5 +24,5 @@ class IAPConfig {
   static const int freeLessons = 8; // Qaida lessons 1 to 8
   static const int freeVocab = 30; // core word meanings
   static const int freeWordSets = 10; // of the frequent-word sets
-  // The whole Quran reader is free (with ads), so no surah is locked.
+  // The whole Quran reader is free, so no surah is locked.
 }

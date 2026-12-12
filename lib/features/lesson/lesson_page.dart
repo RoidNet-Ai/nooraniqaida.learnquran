@@ -9,21 +9,81 @@ import '../../core/services/audio_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets.dart';
-import '../../data/arabic.dart';
 import '../../data/curriculum.dart';
 import '../quiz/quiz_page.dart';
 
-class LessonPage extends ConsumerWidget {
+class LessonPage extends ConsumerStatefulWidget {
   const LessonPage({super.key, required this.n});
   final int n;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LessonPage> createState() => _LessonPageState();
+}
+
+class _LessonPageState extends ConsumerState<LessonPage> {
+  int get n => widget.n;
+
+  /// Index of the tile playing now (drill grid), or null.
+  int? _playing;
+  bool _playingAll = false;
+
+  @override
+  void dispose() {
+    AudioService.instance.stop();
+    super.dispose();
+  }
+
+  Future<void> _tapItem(List<DrillItem> items, int i) async {
+    setState(() {
+      _playing = i;
+      _playingAll = false;
+    });
+    final ok = await AudioService.instance.playLessonItem(items[i].spoken);
+    if (!mounted) return;
+    if (_playing == i) setState(() => _playing = null);
+    if (!ok) _audioFailed();
+  }
+
+  Future<void> _playAll(List<DrillItem> items) async {
+    if (_playingAll) {
+      await AudioService.instance.stop();
+      if (mounted) {
+        setState(() {
+          _playingAll = false;
+          _playing = null;
+        });
+      }
+      return;
+    }
+    setState(() => _playingAll = true);
+    final ok = await AudioService.instance.playLessonSequence(
+      [for (final i in items) i.spoken],
+      onItem: (i) {
+        if (mounted) setState(() => _playing = i);
+      },
+    );
+    if (!mounted) return;
+    setState(() {
+      _playingAll = false;
+      _playing = null;
+    });
+    if (!ok) _audioFailed();
+  }
+
+  void _audioFailed() {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.t('audioFail'))));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final lesson = lessons[n - 1];
     final app = ref.watch(appProvider);
     final scheme = Theme.of(context).colorScheme;
     final items = lessonItems(n);
     final cards = ruleCards(n);
+    final wide = lesson.n == 2 || lesson.n == 13 || lesson.n == 17;
     return Scaffold(
       appBar: AppBar(title: Text(context.t(lesson.titleKey))),
       body: SafeArea(
@@ -36,9 +96,38 @@ class LessonPage extends ConsumerWidget {
                   color: AppColors.goldTint(Theme.of(context).brightness),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Text(
-                      context.t(lesson.noteKey),
-                      style: Theme.of(context).textTheme.bodyLarge,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.t(lesson.noteKey),
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.volume_up_outlined,
+                              size: 18,
+                              color: scheme.primary,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(child: Text(context.t('tapHint'))),
+                            if (items.isNotEmpty)
+                              TextButton.icon(
+                                onPressed: () => _playAll(items),
+                                icon: Icon(
+                                  _playingAll ? Icons.stop : Icons.play_arrow,
+                                ),
+                                label: Text(
+                                  context.t(
+                                    _playingAll ? 'stopAudio' : 'playAll',
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -56,32 +145,30 @@ class LessonPage extends ConsumerWidget {
             else if (items.isNotEmpty)
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                sliver: SliverGrid.builder(
-                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: lesson.n == 2 || lesson.n == 13
-                        ? 150
-                        : 104,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: lesson.n == 2 || lesson.n == 13
-                        ? 1.1
-                        : 0.7,
+                // The grid is Arabic content: it reads right to left in
+                // every UI language, like the mushaf.
+                sliver: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: SliverGrid.builder(
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: wide ? 150 : 104,
+                      mainAxisSpacing: 8,
+                      crossAxisSpacing: 8,
+                      childAspectRatio: wide ? 1.05 : 0.68,
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (_, i) {
+                      final it = items[i];
+                      return ReadTile(
+                        arabic: it.arabic,
+                        lat: app.showLatin ? it.lat : '',
+                        label: lesson.n == 2 ? it.label : '',
+                        size: (wide ? 28 : 32) * app.arabicScale,
+                        playing: _playing == i,
+                        onTap: () => _tapItem(items, i),
+                      );
+                    },
                   ),
-                  itemCount: items.length,
-                  itemBuilder: (_, i) {
-                    final it = items[i];
-                    return ReadTile(
-                      arabic: it.arabic,
-                      lat: app.showLatin ? it.lat : '',
-                      label: lesson.n == 1 ? it.label : '',
-                      size: lesson.n == 2 || lesson.n == 13 ? 28 : 32,
-                      onTap: lesson.n == 1
-                          ? () => AudioService.instance.speakLetter(
-                              letters[i].nameAr,
-                            )
-                          : null,
-                    );
-                  },
                 ),
               ),
             if (n == 17)
@@ -133,13 +220,21 @@ class LessonPage extends ConsumerWidget {
   }
 }
 
-class _RuleCardView extends StatelessWidget {
+class _RuleCardView extends StatefulWidget {
   const _RuleCardView({required this.card});
   final RuleCard card;
 
   @override
+  State<_RuleCardView> createState() => _RuleCardViewState();
+}
+
+class _RuleCardViewState extends State<_RuleCardView> {
+  int? _playingExample;
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final card = widget.card;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -166,6 +261,37 @@ class _RuleCardView extends StatelessWidget {
                       Text(ch, style: AppText.arabic(30)),
                   ],
                 ),
+              ),
+            ],
+            if (card.examples.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (var i = 0; i < card.examples.length; i++)
+                    ActionChip(
+                      avatar: Icon(
+                        _playingExample == i
+                            ? Icons.volume_up
+                            : Icons.volume_up_outlined,
+                        size: 18,
+                      ),
+                      label: Text(
+                        '${card.examples[i].arabic}  ·  ${card.examples[i].lat}',
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                      onPressed: () async {
+                        setState(() => _playingExample = i);
+                        await AudioService.instance.playLessonItem(
+                          card.examples[i].spoken,
+                        );
+                        if (mounted && _playingExample == i) {
+                          setState(() => _playingExample = null);
+                        }
+                      },
+                    ),
+                ],
               ),
             ],
           ],
