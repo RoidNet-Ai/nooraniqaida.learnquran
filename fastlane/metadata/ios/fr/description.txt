@@ -21,7 +21,7 @@ LECTURE
 Cette application est une aide à l'apprentissage. Pour la prononciation exacte et le tajwid, un enseignant reste la voie sûre. Texte du Coran : édition Hafs du Complexe du Roi Fahd, non modifiée, via quran.ws Quran Text (CC BY 4.0). Audio : Quran Foundation (en streaming). Aucune traduction du Coran n'est incluse.
 
 GRATUIT ET PRO
-Gratuit : les leçons 1 à 8 de la Qaida, 30 sens de mots essentiels et les 10 premières séries de mots fréquents. Pro, facultatif, débloque les leçons 9 à 17 et les listes de mots restantes, sous forme d'abonnement annuel ou d'achat unique à vie. L'abonnement annuel se renouvelle automatiquement sauf résiliation au moins 24 heures avant le renouvellement, et se gère ou s'annule dans les réglages de votre compte App Store.
+Gratuit : les leçons 1 à 5 de la Qaida, 32 sens de mots essentiels et les 10 premières séries de mots fréquents. Pro, facultatif, débloque les leçons 6 à 17 et les listes de mots restantes, sous forme d'abonnement annuel ou d'achat unique à vie. L'abonnement annuel se renouvelle automatiquement sauf résiliation au moins 24 heures avant le renouvellement, et se gère ou s'annule dans les réglages de votre compte App Store.
 
 Assistance : info@roidnet.com
 Conditions d'utilisation : https://roidnet.com/links/app-terms.html
