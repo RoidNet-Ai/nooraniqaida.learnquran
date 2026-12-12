@@ -60,9 +60,10 @@ void main() {
   });
 
   group('data', () {
-    test('28 letters and 17 lessons', () {
+    test('28 letters and 34 lessons', () {
       expect(letters.length, 28);
-      expect(lessons.length, 17);
+      expect(lessons.length, 34);
+      expect(lessonCount, 34);
     });
 
     test('segmenter reads simple vowelled words', () {

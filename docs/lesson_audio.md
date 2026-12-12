@@ -1,7 +1,8 @@
 # Lesson audio
 
-Every Qaida lesson item (lessons 1–13, the worked examples in the rule
-lessons 14–16, and the review grid in lesson 17) has a bundled audio clip in
+Every Qaida lesson item (all 34 lessons, including the worked examples
+in the rule lessons 14–16 and whole-ayah reading lessons 30–33) has a
+bundled audio clip in
 `assets/audio/lessons/`, so all lessons have sound offline on every device.
 Before this, only lesson 1 spoke, through the device Arabic TTS voice, and
 only when the device had one.
@@ -13,7 +14,9 @@ only when the device had one.
 - Clips were generated on 2026-12-12 with an Arabic neural text-to-speech
   voice at reduced speed, then silence-trimmed, loudness-normalised
   (-16 LUFS) and compressed to mono 22.05 kHz / 40 kbps MP3.
-  551 clips, about 2.8 MB total, 0.4–3.2 s each.
+  796 clips, about 7 MB total. Whole-ayah clips use a hashed file
+  name (`long-<fnv1a>.mp3`) because a code-point name would exceed
+  filesystem limits.
 - Spoken forms differ from the written tile only where pronunciation needs
   help: letter names are fully vocalised, tanween endings are spelled with
   the noon sound (بًا is spoken بَنْ), dagger alif is spoken as long aa, and

@@ -1,13 +1,13 @@
 Arapça ve Kuran okumayı adım adım öğrenin.
 
-- 17 düzenli derste Nurani Kaide: harflerden birleşik kelimelere
+- 34 düzenli derste Nurani Kaide: harflerden birleşik kelimelere
 - Arapça harf biçimleri ve en sık geçen Kuran kelimeleri
 - Ayet ayet sesli sure okuyucu (Quran Foundation'dan, kaynak gösterilerek)
 - Kuran metni: Kral Fahd Külliyesi Hafs nüshası, değiştirilmemiş, quran.ws Quran Text (CC BY 4.0) üzerinden
 - İngilizce, Urduca, Arapça, Türkçe, Endonezce, Fransızca, Almanca, İspanyolca ve Bengalce arayüz
 - Dersler ve metinler çevrimdışı; ses çevrimiçi akışla.
 
-Ücretsiz: Kaide'nin 1 ile 5. dersleri, 32 temel kelime anlamı ve ilk 10 sık kullanılan kelime seti. İsteğe bağlı Pro, 6 ile 17. dersleri ve kalan kelime listelerini açar; yıllık abonelik veya tek seferlik ömür boyu satın alma olarak sunulur. Yıllık abonelik, yenilenme tarihinden en az 24 saat önce iptal edilmezse otomatik yenilenir; Google Play abonelikleri bölümünden yönetilebilir veya iptal edilebilir.
+Ücretsiz: Kaide'nin 1 ile 11. dersleri, 32 temel kelime anlamı ve ilk 10 sık kullanılan kelime seti. İsteğe bağlı Pro, 12 ile 34. dersleri ve kalan kelime listelerini açar; yıllık abonelik veya tek seferlik ömür boyu satın alma olarak sunulur. Yıllık abonelik, yenilenme tarihinden en az 24 saat önce iptal edilmezse otomatik yenilenir; Google Play abonelikleri bölümünden yönetilebilir veya iptal edilebilir.
 
 Bir öğrenme aracıdır. Tilavet okuyucusuna ve Quran Foundation'a aittir; uygulama ikisini de anar.
 

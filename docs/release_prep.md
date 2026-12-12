@@ -26,14 +26,14 @@ subscription path is unproven in this niche and the content is finite.
 Decision:
 - Free (35% per section, floored, capped at 100 per section; this app has
   no ads at all, so no rewarded unlock): full 114-surah Quran reader and
-  alphabet chart as free reference material, Qaida lessons 1-5 of 17,
+  alphabet chart as free reference material, Qaida lessons 1-11 of 34,
   32 of 94 core word meanings, the first 10 of 30 frequent-word sets, and
   the first 2 of 7 MSA starter topics.
 - Pro (RevenueCat entitlement `pro`, already coded): lessons 6-17, all 94
   core words, all 1,500 frequent word forms, all MSA topics. No ads in
   either tier.
 - Products: yearly auto-renewing + lifetime one-time. No monthly: the content
-  is finite (17 lessons + word lists), and the unproven-subscription evidence
+  is finite (34 lessons + word lists), and the unproven-subscription evidence
   does not justify three tiers. Proposed prices: yearly $4.99, lifetime $9.99
   (typical niche range; final prices set at store setup from live competitor
   price points, per the Nov 28 rule that Instinct sets prices).
