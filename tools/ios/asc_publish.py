@@ -40,6 +40,11 @@ API = 'https://api.appstoreconnect.apple.com'
 META_DIR = 'fastlane/metadata/ios'
 SHOT_DIR = 'store/ios/screenshots'
 
+# Repo folder -> App Store Connect locale code.
+LOCALE_MAP = {'bn': 'bn-BD', 'de': 'de-DE', 'fr': 'fr-FR', 'ur': 'ur-PK',
+              'id-ID': 'id', 'es-ES': 'es-ES', 'ar-SA': 'ar-SA',
+              'en-US': 'en-US', 'tr': 'tr'}
+
 # deliver-compatible names, and where each one lives in the API.
 VERSION_FILES = {
     'description.txt': 'description',
@@ -156,6 +161,7 @@ def sync_metadata(client, app, ver, dry_run):
     changed = 0
     for locale in sorted(os.listdir(META_DIR)):
         folder = os.path.join(META_DIR, locale)
+        asc_locale = LOCALE_MAP.get(locale, locale)
         if not os.path.isdir(folder):
             continue
         for table, files, locs, kind in (
@@ -166,7 +172,7 @@ def sync_metadata(client, app, ver, dry_run):
                 if not os.path.exists(path):
                     continue
                 want = read_text(path)
-                loc = locs.get(locale)
+                loc = locs.get(asc_locale)
                 if not loc:
                     if dry_run:
                         say('would', '%s: create %s localization' % (locale, kind))
@@ -176,11 +182,11 @@ def sync_metadata(client, app, ver, dry_run):
                                    else 'appInfos')
                     parent_id = ver if parent_kind == 'appStoreVersions' else info
                     body = client.call('POST', '/v1/%s' % kind, {
-                        'data': {'type': kind, 'attributes': {'locale': locale},
+                        'data': {'type': kind, 'attributes': {'locale': asc_locale},
                                  'relationships': {parent_kind[:-1]: {
                                      'data': {'type': parent_kind, 'id': parent_id}}}}})
                     loc = body['data']
-                    locs[locale] = loc
+                    locs[asc_locale] = loc
                     say('metadata', '%s: created %s localization' % (locale, kind))
                 if (loc['attributes'].get(attr) or '') == want:
                     continue
@@ -218,7 +224,7 @@ def sync_screenshots(client, ver, dry_run):
         folder = os.path.join(SHOT_DIR, locale)
         if not os.path.isdir(folder):
             continue
-        loc = v_locs.get(locale)
+        loc = v_locs.get(LOCALE_MAP.get(locale, locale))
         if not loc:
             say('shots', '%s: no such localization, skipped' % locale)
             continue
