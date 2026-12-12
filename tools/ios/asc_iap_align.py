@@ -279,6 +279,15 @@ def main():
             print(' ', pid, 'addloc', locale, s)
         # Availability: all territories.
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/subscriptionAvailability")
+        if s < 300 and d.get('data'):
+            av = getall(f"/v1/subscriptionAvailabilities/{d['data']['id']}/availableTerritories")
+            if len(av) < len(territories):
+                s2, _ = call('PATCH', f"/v1/subscriptionAvailabilities/{d['data']['id']}", {'data': {
+                    'type': 'subscriptionAvailabilities', 'id': d['data']['id'],
+                    'attributes': {'availableInNewTerritories': True},
+                    'relationships': {'availableTerritories':
+                        {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
+                print(' ', pid, 'patch availability', len(av), '->', len(territories), s2)
         if s >= 300 or not d.get('data'):
             s, d = call('POST', '/v1/subscriptionAvailabilities', {'data': {
                 'type': 'subscriptionAvailabilities',
@@ -293,7 +302,7 @@ def main():
                     include='subscriptionPricePoint,territory', limit=200)
         have_ter = {p.get('relationships', {}).get('territory', {}).get('data', {}).get('id')
                     for p in d.get('data', [])}
-        if 'USA' not in have_ter:
+        if len(have_ter) < len(territories):
             pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
             if best:
