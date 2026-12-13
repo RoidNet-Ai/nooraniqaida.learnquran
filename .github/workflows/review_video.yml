@@ -18,6 +18,7 @@ jobs:
           UDID=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl list devices available | grep -E 'iPhone' | head -3
+          defaults write com.apple.iphonesimulator ShowSingleTouches 0 || true
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "10:24" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
