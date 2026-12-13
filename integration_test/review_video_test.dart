@@ -83,11 +83,53 @@ void main() {
     fail('Could not scroll to $text');
   }
 
+  // Programmatic tap: invoke the widget callback directly so no touch
+  // indicator crosshair appears in the recording (tester.tap draws one).
+  Future<void> tapF(WidgetTester tester, Finder finder) async {
+    await pause(tester, 650);
+    final element = tester.element(finder.first);
+    var done = false;
+    element.visitAncestorElements((e) {
+      final w = e.widget;
+      final name = w.runtimeType.toString();
+      if (name.contains('NavigationBar') && w is NavigationBar) {
+        return true;
+      }
+      if (name.contains('Button') ||
+          name.contains('InkWell') ||
+          name.contains('GestureDetector') ||
+          name.contains('ListTile') ||
+          name.contains('Chip')) {
+        try {
+          final dynamic d = w;
+          final cb = (name.contains('Button') || name.contains('Chip'))
+              ? d.onPressed
+              : d.onTap;
+          if (cb != null) {
+            (cb as void Function())();
+            done = true;
+            return false;
+          }
+        } catch (_) {}
+      }
+      return true;
+    });
+    if (!done) fail('No tappable ancestor for $finder');
+    await tester.pump();
+  }
+
+  Future<void> tapNav(WidgetTester tester, String label) async {
+    await pause(tester, 650);
+    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar).first);
+    final idx = bar.destinations.indexWhere(
+        (d) => d is NavigationDestination && d.label == label);
+    if (idx < 0) fail('Nav destination $label not found');
+    bar.onDestinationSelected?.call(idx);
+    await tester.pump();
+  }
+
   Future<void> tapText(WidgetTester tester, String text) async {
-    final f = find.text(text).first;
-    await tester.ensureVisible(f);
-    await pause(tester, 700);
-    await tester.tap(f);
+    await tapF(tester, find.text(text).first);
     await pause(tester, 2200);
   }
 
@@ -124,7 +166,7 @@ void main() {
     await waitFor(tester, find.text('Listen to all'), 'lesson page');
     await pause(tester, 2600);
     for (final label in ['ba', 'ta', 'tha', 'ja']) {
-      await tester.tap(find.text(label).first);
+      await tapF(tester, find.text(label).first);
       await pause(tester, 2300);
     }
     await scroll(tester, -420);
@@ -134,12 +176,12 @@ void main() {
     print('STEP tester, Listen to all)');
     await tapText(tester, 'Listen to all');
     await pause(tester, 4200);
-    await tester.tap(find.text('Stop').first);
+    await tapF(tester, find.text('Stop').first);
     await pause(tester, 2200);
 
     // Back to the list, scroll to a locked lesson and open the paywall.
     print('STEP )');
-    await tester.pageBack();
+    await tapF(tester, find.byIcon(Icons.arrow_back).first);
     await pause(tester, 2400);
     await scrollToText(tester, 'Shaddah: doubled letters');
     await pause(tester, 2000);
@@ -151,20 +193,20 @@ void main() {
     await scroll(tester, -560);
     await pause(tester, 1200);
     await scroll(tester, 1120);
-    await tester.tap(find.byIcon(Icons.close).first);
+    await tapF(tester, find.byIcon(Icons.close).first);
     await pause(tester, 2600);
 
     // Alphabet chart, then the Quran reader, then back home.
     print('STEP Letters)');
-    await tester.tap(find.text('Letters').first);
+    await tapNav(tester, 'Letters');
     await pause(tester, 3200);
     await scroll(tester, -520);
     print('STEP Read)');
-    await tester.tap(find.text('Read').first);
+    await tapNav(tester, 'Read');
     await pause(tester, 3200);
     await scroll(tester, -520);
     print('STEP Learn)');
-    await tester.tap(find.text('Learn').first);
+    await tapNav(tester, 'Learn');
     await pause(tester, 3000);
   });
 }
