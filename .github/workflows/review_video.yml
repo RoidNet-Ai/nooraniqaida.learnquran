@@ -1,16 +1,10 @@
 name: App Review video (iOS simulator)
-
-# Records a human-paced walkthrough for Apple Guideline 2.1 replies:
-# launch -> free lesson + audio -> locked lesson -> paywall -> alphabet
-# -> Quran reader. Manual dispatch; public repo, free macOS minutes.
-
 on:
   workflow_dispatch:
-
 jobs:
   record:
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Set up Flutter
@@ -19,24 +13,33 @@ jobs:
           channel: 'stable'
           cache: true
       - run: flutter pub get
-      - name: Boot iPhone simulator and record walkthrough
+      - name: Boot simulator and pre-build
         run: |
           UDID=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
-          echo "Simulator UDID: $UDID"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl list devices available | grep -E 'iPhone' | head -3
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "10:24" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
-          flutter build ios --simulator --debug > build.log 2>&1 || { tail -50 build.log; exit 1; }
+          date; flutter build ios --simulator --debug -t integration_test/review_video_test.dart > build.log 2>&1; echo "build exit $?"; tail -5 build.log; date
+      - name: Record walkthrough
+        run: |
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force review.mp4 &
           REC_PID=$!
           sleep 2
-          flutter test integration_test/review_video_test.dart -d "$UDID" > review_test.log 2>&1; TEST_EXIT=$?
+          flutter test integration_test/review_video_test.dart -d "$UDID" --reporter expanded > review_test.log 2>&1 &
+          TEST_PID=$!
+          for i in $(seq 1 90); do
+            kill -0 $TEST_PID 2>/dev/null || break
+            sleep 10
+          done
+          if kill -0 $TEST_PID 2>/dev/null; then echo "WATCHDOG killing test"; kill -9 $TEST_PID || true; fi
+          wait $TEST_PID; TEST_EXIT=$?
           sleep 2
           kill -INT $REC_PID || true
           wait $REC_PID || true
           cat review_test.log
-          ls -lh review.mp4
+          ls -lh review.mp4 || true
           echo "integration test exit: $TEST_EXIT"
           exit $TEST_EXIT
       - name: Upload video
@@ -47,4 +50,5 @@ jobs:
           path: |
             review.mp4
             review_test.log
+            build.log
           if-no-files-found: ignore

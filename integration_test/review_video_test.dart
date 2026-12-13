@@ -70,17 +70,20 @@ void main() {
       ),
     );
     // Splash, then home (Learn tab).
+    print('STEP SplashPage)');
     await waitFor(tester, find.byType(SplashPage), 'splash');
     await pause(tester, 1200);
     await waitFor(tester, find.text('The 28 letters'), 'lesson list');
     await pause(tester, 3000);
 
     // Browse the lesson list like a new user.
+    print('STEP tester, -520);');
     await scroll(tester, -520);
     await scroll(tester, -520);
     await scroll(tester, 1040);
 
     // Open a free lesson and play several audio tiles.
+    print('STEP Mixing');
     await tester.scrollUntilVisible(
       find.text('Mixing the three vowels'),
       220,
@@ -88,6 +91,7 @@ void main() {
     );
     await pause(tester, 1800);
     await tapText(tester, 'Mixing the three vowels');
+    print('STEP Listen to all)');
     await waitFor(tester, find.text('Listen to all'), 'lesson page');
     await pause(tester, 2600);
     for (final label in ['ba', 'ta', 'tha', 'ja']) {
@@ -98,12 +102,14 @@ void main() {
     await scroll(tester, 420);
 
     // Listen to all, let it play a few items, then stop.
+    print('STEP tester, Listen to all)');
     await tapText(tester, 'Listen to all');
     await pause(tester, 4200);
     await tester.tap(find.text('Stop').first);
     await pause(tester, 2200);
 
     // Back to the list, scroll to a locked lesson and open the paywall.
+    print('STEP )');
     await tester.pageBack();
     await pause(tester, 2400);
     await tester.scrollUntilVisible(
@@ -113,6 +119,7 @@ void main() {
     );
     await pause(tester, 2000);
     await tapText(tester, 'Shaddah: doubled letters');
+    print('STEP Noorani Qaida Pro)');
     await waitFor(tester, find.text('Noorani Qaida Pro'), 'paywall');
     await pause(tester, 3200);
     await scroll(tester, -560);
@@ -123,12 +130,15 @@ void main() {
     await pause(tester, 2600);
 
     // Alphabet chart, then the Quran reader, then back home.
+    print('STEP Letters)');
     await tester.tap(find.text('Letters').first);
     await pause(tester, 3200);
     await scroll(tester, -520);
+    print('STEP Read)');
     await tester.tap(find.text('Read').first);
     await pause(tester, 3200);
     await scroll(tester, -520);
+    print('STEP Learn)');
     await tester.tap(find.text('Learn').first);
     await pause(tester, 3000);
   });
