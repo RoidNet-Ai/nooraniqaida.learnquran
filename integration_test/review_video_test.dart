@@ -3,6 +3,7 @@
 // lesson with audio tiles + Listen to all -> locked lesson -> paywall ->
 // alphabet chart -> Quran reader -> back home. Recorded externally by
 // .github/workflows/review_video.yml via simctl recordVideo.
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -57,13 +58,32 @@ void main() {
     fail('Timed out waiting for $what');
   }
 
+  // Mouse-wheel style scrolling: no pointer-down, so the simulator shows
+  // no touch-indicator crosshair in the recording. Small gradual deltas
+  // with varied timing keep the movement human.
   Future<void> scroll(WidgetTester tester, double dy) async {
-    await tester.timedDrag(
-      find.byType(Scrollable).first,
-      Offset(0, dy),
-      const Duration(milliseconds: 900),
-    );
+    final center = tester.getCenter(find.byType(Scrollable).first);
+    const steps = 14;
+    for (var i = 0; i < steps; i++) {
+      // Ease in/out like a hand flick settling.
+      final t = (i + 1) / steps;
+      final w = 0.6 + 0.8 * (1 - (2 * t - 1).abs());
+      tester.binding.handlePointerEvent(PointerScrollEvent(
+        position: center,
+        scrollDelta: Offset(0, -dy / steps * w / 1.0),
+      ));
+      await Future<void>.delayed(Duration(milliseconds: 55 + (i % 3) * 18));
+      await tester.pump();
+    }
     await pause(tester, 1600);
+  }
+
+  Future<void> scrollToText(WidgetTester tester, String text) async {
+    for (var i = 0; i < 40; i++) {
+      if (find.text(text).hitTestable().evaluate().isNotEmpty) return;
+      await scroll(tester, -340);
+    }
+    fail('Could not scroll to $text');
   }
 
   Future<void> tapText(WidgetTester tester, String text) async {
@@ -100,11 +120,7 @@ void main() {
 
     // Open a free lesson and play several audio tiles.
     print('STEP Mixing');
-    await tester.scrollUntilVisible(
-      find.text('Mixing the three vowels'),
-      220,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollToText(tester, 'Mixing the three vowels');
     await pause(tester, 1800);
     await tapText(tester, 'Mixing the three vowels');
     print('STEP Listen to all)');
@@ -128,11 +144,7 @@ void main() {
     print('STEP )');
     await tester.pageBack();
     await pause(tester, 2400);
-    await tester.scrollUntilVisible(
-      find.text('Shaddah: doubled letters'),
-      260,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollToText(tester, 'Shaddah: doubled letters');
     await pause(tester, 2000);
     await tapText(tester, 'Shaddah: doubled letters');
     print('STEP Noorani Qaida Pro)');
