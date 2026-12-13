@@ -3,7 +3,6 @@
 // lesson with audio tiles + Listen to all -> locked lesson -> paywall ->
 // alphabet chart -> Quran reader -> back home. Recorded externally by
 // .github/workflows/review_video.yml via simctl recordVideo.
-import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -58,28 +57,26 @@ void main() {
     fail('Timed out waiting for $what');
   }
 
-  // Mouse-wheel style scrolling: no pointer-down, so the simulator shows
-  // no touch-indicator crosshair in the recording. Small gradual deltas
-  // with varied timing keep the movement human.
+  // Programmatic smooth scrolling: no pointer events at all, so the
+  // simulator shows no touch-indicator crosshair in the recording.
+  // Varied durations/curves keep the movement human.
+  var _scrollCount = 0;
   Future<void> scroll(WidgetTester tester, double dy) async {
-    final center = tester.getCenter(find.byType(Scrollable).first);
-    const steps = 14;
-    for (var i = 0; i < steps; i++) {
-      // Ease in/out like a hand flick settling.
-      final t = (i + 1) / steps;
-      final w = 0.6 + 0.8 * (1 - (2 * t - 1).abs());
-      tester.binding.handlePointerEvent(PointerScrollEvent(
-        position: center,
-        scrollDelta: Offset(0, -dy / steps * w / 1.0),
-      ));
-      await Future<void>.delayed(Duration(milliseconds: 55 + (i % 3) * 18));
-      await tester.pump();
-    }
-    await pause(tester, 1600);
+    final state = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    final pos = state.position;
+    final target = (pos.pixels - dy).clamp(0.0, pos.maxScrollExtent);
+    _scrollCount++;
+    final ms = 750 + (_scrollCount % 3) * 180;
+    // ignore: unawaited_futures
+    pos.animateTo(target,
+        duration: Duration(milliseconds: ms), curve: Curves.easeOutCubic);
+    await Future<void>.delayed(Duration(milliseconds: ms + 120));
+    await tester.pump();
+    await pause(tester, 1500 + (_scrollCount % 2) * 350);
   }
 
   Future<void> scrollToText(WidgetTester tester, String text) async {
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 25; i++) {
       if (find.text(text).hitTestable().evaluate().isNotEmpty) return;
       await scroll(tester, -340);
     }
