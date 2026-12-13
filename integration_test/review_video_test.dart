@@ -1,0 +1,135 @@
+// App Review screen-recording driver (Guideline 2.1 information request).
+// Drives the real UI with human-like pauses: launch -> lessons -> free
+// lesson with audio tiles + Listen to all -> locked lesson -> paywall ->
+// alphabet chart -> Quran reader -> back home. Recorded externally by
+// .github/workflows/review_video.yml via simctl recordVideo.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:noorani_qaida/app.dart';
+import 'package:noorani_qaida/core/services/audio_service.dart';
+import 'package:noorani_qaida/core/services/purchase_service.dart';
+import 'package:noorani_qaida/core/store/app_store.dart';
+import 'package:noorani_qaida/data/quran_repo.dart';
+import 'package:noorani_qaida/features/splash/splash_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    await QuranRepo.instance.load();
+    // Real free/paid gating for a non-subscriber; paywall and locks are
+    // the genuine ones a reviewer sees.
+    PurchaseService.disabled = true;
+    PurchaseService.state.value = const ProState();
+    AudioService.disabled = false;
+  });
+
+  Future<void> pause(WidgetTester tester, int ms) async {
+    await Future<void>.delayed(Duration(milliseconds: ms));
+    await tester.pump();
+  }
+
+  Future<void> waitFor(WidgetTester tester, Finder f, String what) async {
+    for (var i = 0; i < 60; i++) {
+      await tester.pump();
+      if (f.evaluate().isNotEmpty) return;
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    fail('Timed out waiting for $what');
+  }
+
+  Future<void> scroll(WidgetTester tester, double dy) async {
+    await tester.timedDrag(
+      find.byType(Scrollable).first,
+      Offset(0, dy),
+      const Duration(milliseconds: 900),
+    );
+    await pause(tester, 1600);
+  }
+
+  Future<void> tapText(WidgetTester tester, String text) async {
+    final f = find.text(text).first;
+    await tester.ensureVisible(f);
+    await pause(tester, 700);
+    await tester.tap(f);
+    await pause(tester, 2200);
+  }
+
+  testWidgets('app review walkthrough', (tester) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('onboarded', true);
+    await prefs.setString('langCode', 'en');
+    await prefs.setString('themeCode', 'light');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [prefsProvider.overrideWithValue(prefs)],
+        child: const NooraniApp(),
+      ),
+    );
+    // Splash, then home (Learn tab).
+    await waitFor(tester, find.byType(SplashPage), 'splash');
+    await pause(tester, 1200);
+    await waitFor(tester, find.text('The 28 letters'), 'lesson list');
+    await pause(tester, 3000);
+
+    // Browse the lesson list like a new user.
+    await scroll(tester, -520);
+    await scroll(tester, -520);
+    await scroll(tester, 1040);
+
+    // Open a free lesson and play several audio tiles.
+    await tester.scrollUntilVisible(
+      find.text('Mixing the three vowels'),
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await pause(tester, 1800);
+    await tapText(tester, 'Mixing the three vowels');
+    await waitFor(tester, find.text('Listen to all'), 'lesson page');
+    await pause(tester, 2600);
+    for (final label in ['ba', 'ta', 'tha', 'ja']) {
+      await tester.tap(find.text(label).first);
+      await pause(tester, 2300);
+    }
+    await scroll(tester, -420);
+    await scroll(tester, 420);
+
+    // Listen to all, let it play a few items, then stop.
+    await tapText(tester, 'Listen to all');
+    await pause(tester, 4200);
+    await tester.tap(find.text('Stop').first);
+    await pause(tester, 2200);
+
+    // Back to the list, scroll to a locked lesson and open the paywall.
+    await tester.pageBack();
+    await pause(tester, 2400);
+    await tester.scrollUntilVisible(
+      find.text('Shaddah: doubled letters'),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await pause(tester, 2000);
+    await tapText(tester, 'Shaddah: doubled letters');
+    await waitFor(tester, find.text('Noorani Qaida Pro'), 'paywall');
+    await pause(tester, 3200);
+    await scroll(tester, -560);
+    await scroll(tester, -560);
+    await pause(tester, 1200);
+    await scroll(tester, 1120);
+    await tester.tap(find.byIcon(Icons.close).first);
+    await pause(tester, 2600);
+
+    // Alphabet chart, then the Quran reader, then back home.
+    await tester.tap(find.text('Letters').first);
+    await pause(tester, 3200);
+    await scroll(tester, -520);
+    await tester.tap(find.text('Read').first);
+    await pause(tester, 3200);
+    await scroll(tester, -520);
+    await tester.tap(find.text('Learn').first);
+    await pause(tester, 3000);
+  });
+}
