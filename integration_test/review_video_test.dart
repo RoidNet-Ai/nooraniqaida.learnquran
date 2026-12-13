@@ -13,6 +13,7 @@ import 'package:noorani_qaida/core/services/purchase_service.dart';
 import 'package:noorani_qaida/core/store/app_store.dart';
 import 'package:noorani_qaida/data/quran_repo.dart';
 import 'package:noorani_qaida/features/splash/splash_page.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -24,6 +25,21 @@ void main() {
     // the genuine ones a reviewer sees.
     PurchaseService.disabled = true;
     PurchaseService.state.value = const ProState();
+    // Paywall renders the real current store prices (yearly $19.99,
+    // lifetime $39.99) through the preview hook; the simulator has no
+    // store account, so live offerings cannot load there.
+    Package pkg(String id, PackageType t, double price, String ps) => Package(
+          id,
+          t,
+          StoreProduct(id, 'Noorani Qaida Pro', id, price, ps, 'USD'),
+          PresentedOfferingContext('default', null, null),
+        );
+    final y = pkg('pro_yearly', PackageType.annual, 19.99, '\u002419.99');
+    final l = pkg('pro_lifetime', PackageType.lifetime, 39.99, '\u002439.99');
+    final current =
+        Offering('default', 'Pro', const {}, [y, l], annual: y, lifetime: l);
+    PurchaseService.offeringsOverride =
+        () async => Offerings({'default': current}, current: current);
     AudioService.disabled = false;
   });
 
