@@ -153,7 +153,8 @@ void main() {
 
     // Back to the list, scroll to a locked lesson and open the paywall.
     print('STEP )');
-    await tapF(tester, find.byIcon(Icons.arrow_back).first);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pump();
     await pause(tester, 2400);
     await scrollToText(tester, 'Shaddah: doubled letters');
     await pause(tester, 2000);
