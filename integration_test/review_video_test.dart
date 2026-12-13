@@ -3,6 +3,7 @@
 // lesson with audio tiles + Listen to all -> locked lesson -> paywall ->
 // alphabet chart -> Quran reader -> back home. Recorded externally by
 // .github/workflows/review_video.yml via simctl recordVideo.
+import 'dart:ui' show SemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -83,49 +84,20 @@ void main() {
     fail('Could not scroll to $text');
   }
 
-  // Programmatic tap: invoke the widget callback directly so no touch
-  // indicator crosshair appears in the recording (tester.tap draws one).
+  // Semantics tap: invokes the accessibility tap action, so no pointer
+  // event and no simulator touch-indicator crosshair in the recording.
   Future<void> tapF(WidgetTester tester, Finder finder) async {
     await pause(tester, 650);
-    final element = tester.element(finder.first);
-    var done = false;
-    element.visitAncestorElements((e) {
-      final w = e.widget;
-      final name = w.runtimeType.toString();
-      if (name.contains('NavigationBar') && w is NavigationBar) {
-        return true;
-      }
-      if (name.contains('Button') ||
-          name.contains('InkWell') ||
-          name.contains('GestureDetector') ||
-          name.contains('ListTile') ||
-          name.contains('Chip')) {
-        try {
-          final dynamic d = w;
-          final cb = (name.contains('Button') || name.contains('Chip'))
-              ? d.onPressed
-              : d.onTap;
-          if (cb != null) {
-            (cb as void Function())();
-            done = true;
-            return false;
-          }
-        } catch (_) {}
-      }
-      return true;
-    });
-    if (!done) fail('No tappable ancestor for $finder');
+    final handle = tester.ensureSemantics();
+    final node = tester.getSemantics(finder.first);
+    print('STEP tapF node=${node.id} label=${node.label}');
+    node.owner!.performAction(node.id, SemanticsAction.tap);
+    handle.dispose();
     await tester.pump();
   }
 
   Future<void> tapNav(WidgetTester tester, String label) async {
-    await pause(tester, 650);
-    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar).first);
-    final idx = bar.destinations.indexWhere(
-        (d) => d is NavigationDestination && d.label == label);
-    if (idx < 0) fail('Nav destination $label not found');
-    bar.onDestinationSelected?.call(idx);
-    await tester.pump();
+    await tapF(tester, find.text(label).first);
   }
 
   Future<void> tapText(WidgetTester tester, String text) async {
