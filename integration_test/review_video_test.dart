@@ -3,6 +3,11 @@
 // lesson with audio tiles + Listen to all -> locked lesson -> paywall ->
 // alphabet chart -> Quran reader -> back home. Recorded externally by
 // .github/workflows/review_video.yml via simctl recordVideo.
+// The walker prints its progress on purpose: the only reader of these lines is the
+// CI log of the recording run, and debugPrint would throttle them. Every print below
+// is a step marker a person reads when a capture stops early.
+// ignore_for_file: avoid_print
+
 import 'dart:ui' show SemanticsAction;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,13 +73,13 @@ void main() {
   // Programmatic smooth scrolling: no pointer events at all, so the
   // simulator shows no touch-indicator crosshair in the recording.
   // Varied durations/curves keep the movement human.
-  var _scrollCount = 0;
+  var scrollCount = 0;
   Future<void> scroll(WidgetTester tester, double dy) async {
     final state = tester.state<ScrollableState>(find.byType(Scrollable).first);
     final pos = state.position;
     final target = (pos.pixels - dy).clamp(0.0, pos.maxScrollExtent);
-    _scrollCount++;
-    final ms = 750 + (_scrollCount % 3) * 180;
+    scrollCount++;
+    final ms = 750 + (scrollCount % 3) * 180;
     // ignore: unawaited_futures
     pos.animateTo(
       target,
@@ -83,7 +88,7 @@ void main() {
     );
     await Future<void>.delayed(Duration(milliseconds: ms + 120));
     await tester.pump();
-    await pause(tester, 1500 + (_scrollCount % 2) * 350);
+    await pause(tester, 1500 + (scrollCount % 2) * 350);
   }
 
   Future<void> scrollToText(WidgetTester tester, String text) async {
