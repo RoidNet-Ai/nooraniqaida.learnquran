@@ -182,8 +182,9 @@ class QuranRepo {
     final surahs = decoded['surahs'];
     final types = decoded['mark_types'];
     final rawMarks = decoded['marks'];
-    if (words is! List || pageStarts is! List || lineStarts is! List)
+    if (words is! List || pageStarts is! List || lineStarts is! List) {
       return null;
+    }
     if (ayahStarts is! List || surahStarts is! List || surahs is! List) {
       return null;
     }
