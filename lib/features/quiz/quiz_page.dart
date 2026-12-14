@@ -141,9 +141,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        _picked == q.answer
-                            ? Icons.check_circle
-                            : Icons.cancel,
+                        _picked == q.answer ? Icons.check_circle : Icons.cancel,
                         color: _picked == q.answer
                             ? Colors.green
                             : scheme.error,

@@ -38,8 +38,7 @@ class IAPConfig {
     return n > 100 ? 100 : n;
   }
 
-  static bool lessonOpen(int n, {required bool pro}) =>
-      pro || n <= freeLessons;
+  static bool lessonOpen(int n, {required bool pro}) => pro || n <= freeLessons;
   static bool wordSetOpen(int i, {required bool pro}) =>
       pro || i < freeWordSets;
   static bool msaTopicOpen(int i, {required bool pro}) =>

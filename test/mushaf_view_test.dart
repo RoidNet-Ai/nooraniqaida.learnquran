@@ -79,8 +79,9 @@ void main() {
   test('the reader view is saved and validated', () async {
     SharedPreferences.setMockInitialValues({'readerView': 'pages'});
     final prefs = await SharedPreferences.getInstance();
-    final container =
-        ProviderContainer(overrides: [prefsProvider.overrideWithValue(prefs)]);
+    final container = ProviderContainer(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final store = container.read(appProvider.notifier);
     expect(store.state.readerView, 'pages');
@@ -116,8 +117,9 @@ void main() {
     expect(find.text('Speed'), findsOneWidget);
   });
 
-  testWidgets('opening surah 1 in pages opens page 1, not the last page',
-      (tester) async {
+  testWidgets('opening surah 1 in pages opens page 1, not the last page', (
+    tester,
+  ) async {
     final router = await openReader(tester, saved: {'readerView': 'pages'});
     router.go('/surah/1');
     await settle(tester);
@@ -125,8 +127,9 @@ void main() {
     expect(find.text('\u20662 / 604\u2069'), findsNothing);
   });
 
-  testWidgets('moving from one surah to another moves the page too',
-      (tester) async {
+  testWidgets('moving from one surah to another moves the page too', (
+    tester,
+  ) async {
     final router = await openReader(tester, saved: {'readerView': 'pages'});
     router.go('/surah/2');
     await settle(tester);

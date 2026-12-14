@@ -182,7 +182,8 @@ class QuranRepo {
     final surahs = decoded['surahs'];
     final types = decoded['mark_types'];
     final rawMarks = decoded['marks'];
-    if (words is! List || pageStarts is! List || lineStarts is! List) return null;
+    if (words is! List || pageStarts is! List || lineStarts is! List)
+      return null;
     if (ayahStarts is! List || surahStarts is! List || surahs is! List) {
       return null;
     }
@@ -228,12 +229,10 @@ class QuranRepo {
       for (var s = 0; s < ss.length; s++) ss[s]: s + 1,
     };
 
-    const arabicDigits = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
-    String digits(int n) => n
-        .toString()
-        .split('')
-        .map((d) => arabicDigits[int.parse(d)])
-        .join();
+    const arabicDigits =
+        '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+    String digits(int n) =>
+        n.toString().split('').map((d) => arabicDigits[int.parse(d)]).join();
 
     final pages = <MushafPage>[];
     for (var p = 0; p < ps.length; p++) {

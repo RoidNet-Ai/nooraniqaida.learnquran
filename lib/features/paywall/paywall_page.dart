@@ -43,8 +43,8 @@ class _PaywallPageState extends State<PaywallPage> {
   Future<void> _load() async {
     final o = widget.previewOfferings ?? await PurchaseService.offerings();
     _offerings = o;
-    final pk = (widget.welcome ? o?.all['welcome'] : o?.current)
-            ?.availablePackages ??
+    final pk =
+        (widget.welcome ? o?.all['welcome'] : o?.current)?.availablePackages ??
         const <Package>[];
     if (!mounted) return;
     // Order: yearly, monthly, lifetime. Yearly is preselected.
@@ -159,146 +159,146 @@ class _PaywallPageState extends State<PaywallPage> {
         if (!didPop) _close();
       },
       child: Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.t('close'),
-          icon: const Icon(Icons.close),
-          onPressed: _close,
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: context.t('close'),
+            icon: const Icon(Icons.close),
+            onPressed: _close,
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Icon(Icons.workspace_premium, size: 72, color: AppColors.gold),
-            const SizedBox(height: 12),
-            Text(
-              context.t('proTitle'),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall,
-            ),
-            Text(
-              context.t('proSub'),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium,
-            ),
-            if (widget.welcome)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Chip(
-                  avatar: const Icon(Icons.local_offer_rounded, size: 18),
-                  label: Text(context.t('pwWelcomeChip')),
-                ),
-              ),
-            const SizedBox(height: 20),
-            const _CompareTable(),
-            const SizedBox(height: 16),
-            if (pro)
-              Center(child: Text(context.t('proActive')))
-            else if (_loading)
-              const Center(child: CircularProgressIndicator())
-            else if (_package == null)
-              Column(
-                children: [
-                  Text(
-                    context.t('storeUnavailable'),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 4),
-                  TextButton.icon(
-                    onPressed: () {
-                      setState(() => _loading = true);
-                      _load();
-                    },
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
-                    label: Text(context.t('pwRetry')),
-                  ),
-                ],
-              )
-            else ...[
-              for (final p in _packages)
-                Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(
-                      color: p == _package
-                          ? AppColors.seed
-                          : Colors.transparent,
-                      width: 2,
-                    ),
-                  ),
-                  child: ListTile(
-                    onTap: () => setState(() => _package = p),
-                    leading: Icon(
-                      p == _package
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_unchecked,
-                      color: AppColors.seed,
-                    ),
-                    title: Text(context.t(_planKey(p))),
-                    subtitle: Text(context.t('${_planKey(p)}Note')),
-                    trailing: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        if (_compareAt(p) != null)
-                          Text(
-                            _compareAt(p)!,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                                decoration: TextDecoration.lineThrough),
-                          ),
-                        Text(
-                          p.storeProduct.priceString,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              SizedBox(
-                height: 54,
-                child: FilledButton(
-                  onPressed: _busy ? null : _buy,
-                  child: Text(context.t('subscribe')),
-                ),
-              ),
-            ],
-            const SizedBox(height: 8),
-            // Renewal terms only belong on a subscription offer. With no
-            // package at all (store unavailable, retry screen) there is
-            // nothing to renew, so show only the retry.
-            if (_package != null &&
-                _package!.packageType != PackageType.lifetime)
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Icon(Icons.workspace_premium, size: 72, color: AppColors.gold),
+              const SizedBox(height: 12),
               Text(
-                context.t('renewTerms'),
+                context.t('proTitle'),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
+                style: theme.textTheme.headlineSmall,
               ),
-            TextButton(
-              onPressed: _busy ? null : _restore,
-              child: Text(context.t('restore')),
-            ),
-            Wrap(
-              alignment: WrapAlignment.center,
-              children: [
-                TextButton(
-                  onPressed: () => _open(AppConfig.privacyPolicyUrl),
-                  child: Text(context.t('privacyPolicy')),
+              Text(
+                context.t('proSub'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium,
+              ),
+              if (widget.welcome)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Chip(
+                    avatar: const Icon(Icons.local_offer_rounded, size: 18),
+                    label: Text(context.t('pwWelcomeChip')),
+                  ),
                 ),
-                TextButton(
-                  onPressed: () => _open(AppConfig.termsOfUseUrl),
-                  child: Text(context.t('termsOfUse')),
+              const SizedBox(height: 20),
+              const _CompareTable(),
+              const SizedBox(height: 16),
+              if (pro)
+                Center(child: Text(context.t('proActive')))
+              else if (_loading)
+                const Center(child: CircularProgressIndicator())
+              else if (_package == null)
+                Column(
+                  children: [
+                    Text(
+                      context.t('storeUnavailable'),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 4),
+                    TextButton.icon(
+                      onPressed: () {
+                        setState(() => _loading = true);
+                        _load();
+                      },
+                      icon: const Icon(Icons.refresh_rounded, size: 18),
+                      label: Text(context.t('pwRetry')),
+                    ),
+                  ],
+                )
+              else ...[
+                for (final p in _packages)
+                  Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(
+                        color: p == _package
+                            ? AppColors.seed
+                            : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                    child: ListTile(
+                      onTap: () => setState(() => _package = p),
+                      leading: Icon(
+                        p == _package
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_unchecked,
+                        color: AppColors.seed,
+                      ),
+                      title: Text(context.t(_planKey(p))),
+                      subtitle: Text(context.t('${_planKey(p)}Note')),
+                      trailing: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          if (_compareAt(p) != null)
+                            Text(
+                              _compareAt(p)!,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ),
+                          Text(
+                            p.storeProduct.priceString,
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                SizedBox(
+                  height: 54,
+                  child: FilledButton(
+                    onPressed: _busy ? null : _buy,
+                    child: Text(context.t('subscribe')),
+                  ),
                 ),
               ],
-            ),
-          ],
+              const SizedBox(height: 8),
+              // Renewal terms only belong on a subscription offer. With no
+              // package at all (store unavailable, retry screen) there is
+              // nothing to renew, so show only the retry.
+              if (_package != null &&
+                  _package!.packageType != PackageType.lifetime)
+                Text(
+                  context.t('renewTerms'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall,
+                ),
+              TextButton(
+                onPressed: _busy ? null : _restore,
+                child: Text(context.t('restore')),
+              ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () => _open(AppConfig.privacyPolicyUrl),
+                    child: Text(context.t('privacyPolicy')),
+                  ),
+                  TextButton(
+                    onPressed: () => _open(AppConfig.termsOfUseUrl),
+                    child: Text(context.t('termsOfUse')),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
 }
-
 
 /// Free vs Pro, so the user sees exactly what the paid plan changes.
 class _CompareTable extends StatelessWidget {
@@ -313,7 +313,7 @@ class _CompareTable extends StatelessWidget {
         Icons.menu_book_rounded,
         context.t('pwRowLessons'),
         context.t('pwLFree', {'n': '${IAPConfig.freeLessons}'}),
-        context.t('pwLPro')
+        context.t('pwLPro'),
       ),
     ];
     return Column(
@@ -323,12 +323,19 @@ class _CompareTable extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(
               children: [
-                Icon(Icons.check_circle_rounded, size: 22, color: scheme.primary),
+                Icon(
+                  Icons.check_circle_rounded,
+                  size: 22,
+                  color: scheme.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     '${r.$2}: ${r.$4}',
-                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],

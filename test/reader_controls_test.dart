@@ -45,7 +45,9 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1200));
     await settle(tester);
-    final router = GoRouter.of(tester.element(find.byType(RepaintBoundary).first));
+    final router = GoRouter.of(
+      tester.element(find.byType(RepaintBoundary).first),
+    );
     router.go('/learn');
     await settle(tester);
     router.go('/surah/1');
@@ -68,8 +70,9 @@ void main() {
     await QuranRepo.instance.load();
   });
 
-  testWidgets('the reader shows speed and repeat, and saves the choice',
-      (tester) async {
+  testWidgets('the reader shows speed and repeat, and saves the choice', (
+    tester,
+  ) async {
     await openReader(tester);
 
     expect(find.text('Speed'), findsOneWidget);
@@ -92,10 +95,7 @@ void main() {
   });
 
   testWidgets('a saved speed and repeat come back selected', (tester) async {
-    await openReader(
-      tester,
-      saved: {'playbackSpeed': 0.75, 'repeatAyah': 5},
-    );
+    await openReader(tester, saved: {'playbackSpeed': 0.75, 'repeatAyah': 5});
 
     expect(selected(tester, '0.75\u00d7'), isTrue);
     expect(selected(tester, '5\u00d7'), isTrue);

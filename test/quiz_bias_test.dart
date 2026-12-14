@@ -16,7 +16,8 @@ String shown(Choice c) =>
 double longestShare(List<Question> qs) {
   var longest = 0, counted = 0;
   for (final q in qs) {
-    if (q.choices.length < 3) continue; // two-choice questions are 50/50 by nature
+    if (q.choices.length < 3)
+      continue; // two-choice questions are 50/50 by nature
     final lens = [for (final c in q.choices) shown(c).length];
     final max = lens.reduce((a, b) => a > b ? a : b);
     if (lens.where((l) => l == max).length != 1) continue; // ties do not count
@@ -55,7 +56,9 @@ void main() {
       if (e.value.length < 30) continue;
       final share = longestShare(e.value);
       // ignore: avoid_print
-      print('${e.key}: ${e.value.length} questions, longest-correct ${(share * 100).toStringAsFixed(0)}%');
+      print(
+        '${e.key}: ${e.value.length} questions, longest-correct ${(share * 100).toStringAsFixed(0)}%',
+      );
       expect(share, lessThanOrEqualTo(0.45), reason: e.key);
     }
   });

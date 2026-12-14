@@ -59,102 +59,106 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       onBack: () {
         if (_page == 0) return false;
         _controller.previousPage(
-            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
         return true;
       },
       child: Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: DropdownButton<String>(
-                  value: app.langCode == 'system' ? context.lang : app.langCode,
-                  underline: const SizedBox.shrink(),
-                  items: [
-                    for (final c in supportedLangCodes)
-                      DropdownMenuItem(
-                        value: c,
-                        child: Text(langNativeNames[c]!),
-                      ),
-                  ],
-                  onChanged: (v) => store.setLang(v!),
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: DropdownButton<String>(
+                    value: app.langCode == 'system'
+                        ? context.lang
+                        : app.langCode,
+                    underline: const SizedBox.shrink(),
+                    items: [
+                      for (final c in supportedLangCodes)
+                        DropdownMenuItem(
+                          value: c,
+                          child: Text(langNativeNames[c]!),
+                        ),
+                    ],
+                    onChanged: (v) => store.setLang(v!),
+                  ),
                 ),
               ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _controller,
-                onPageChanged: (i) => setState(() => _page = i),
+              Expanded(
+                child: PageView(
+                  controller: _controller,
+                  onPageChanged: (i) => setState(() => _page = i),
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(_icons[i], size: 96, color: AppColors.seed),
+                            const SizedBox(height: 28),
+                            Text(
+                              context.t('ob${i + 1}Title'),
+                              style: Theme.of(context).textTheme.headlineSmall,
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              context.t('ob${i + 1}Body'),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var i = 0; i < 3; i++)
-                    Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(_icons[i], size: 96, color: AppColors.seed),
-                          const SizedBox(height: 28),
-                          Text(
-                            context.t('ob${i + 1}Title'),
-                            style: Theme.of(context).textTheme.headlineSmall,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            context.t('ob${i + 1}Body'),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
+                    Container(
+                      margin: const EdgeInsets.all(4),
+                      width: i == _page ? 22 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: i == _page
+                            ? AppColors.seed
+                            : AppColors.chipNeutral,
+                        borderRadius: BorderRadius.circular(8),
                       ),
                     ),
                 ],
               ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < 3; i++)
-                  Container(
-                    margin: const EdgeInsets.all(4),
-                    width: i == _page ? 22 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: i == _page
-                          ? AppColors.seed
-                          : AppColors.chipNeutral,
-                      borderRadius: BorderRadius.circular(8),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  children: [
+                    TextButton(
+                      onPressed: _finish,
+                      child: Text(context.t('skip')),
                     ),
-                  ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                children: [
-                  TextButton(
-                    onPressed: _finish,
-                    child: Text(context.t('skip')),
-                  ),
-                  const Spacer(),
-                  FilledButton(
-                    onPressed: last
-                        ? _finish
-                        : () => _controller.nextPage(
-                            duration: const Duration(milliseconds: 250),
-                            curve: Curves.easeOut,
-                          ),
-                    child: Text(context.t(last ? 'start' : 'nextBtn')),
-                  ),
-                ],
+                    const Spacer(),
+                    FilledButton(
+                      onPressed: last
+                          ? _finish
+                          : () => _controller.nextPage(
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeOut,
+                            ),
+                      child: Text(context.t(last ? 'start' : 'nextBtn')),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 }

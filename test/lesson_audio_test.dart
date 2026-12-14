@@ -10,11 +10,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async => QuranRepo.instance.load());
   test('every lesson item and rule example has bundled audio', () {
-    final manifest =
-        jsonDecode(
-              File('assets/audio/lessons/manifest.json').readAsStringSync(),
-            )
-            as Map<String, dynamic>;
+    final manifest = jsonDecode(
+      File('assets/audio/lessons/manifest.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     var checked = 0;
     void check(DrillItem item, String where) {
       expect(item.spoken, isNotEmpty, reason: where);
@@ -49,7 +47,15 @@ void main() {
       final qs = lessonQuestions(n, Random(7));
       expect(qs.length, 10);
       final answers = qs.map((q) => q.choices[q.answer].text).toSet();
-      expect(answers.length, n == 16 ? 2 : n == 15 ? 3 : 4, reason: 'L$n');
+      expect(
+        answers.length,
+        n == 16
+            ? 2
+            : n == 15
+            ? 3
+            : 4,
+        reason: 'L$n',
+      );
     }
   });
 }

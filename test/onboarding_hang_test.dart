@@ -77,8 +77,8 @@ void main() {
       PresentedOfferingContext('default', null, null),
     );
     final current = Offering('default', 'Pro', const {}, [y], annual: y);
-    PurchaseService.offeringsOverride =
-        () async => Offerings({'default': current}, current: current);
+    PurchaseService.offeringsOverride = () async =>
+        Offerings({'default': current}, current: current);
     addTearDown(() => PurchaseService.offeringsOverride = null);
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;

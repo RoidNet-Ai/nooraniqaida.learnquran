@@ -69,8 +69,9 @@ void main() {
       'lastAyah': 3,
     });
     final prefs = await SharedPreferences.getInstance();
-    final container =
-        ProviderContainer(overrides: [prefsProvider.overrideWithValue(prefs)]);
+    final container = ProviderContainer(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+    );
     addTearDown(container.dispose);
     final store = container.read(appProvider.notifier);
 
@@ -97,8 +98,9 @@ void main() {
     expect(prefs.getStringList('bookmarks'), unorderedEquals(['1:1', '3:7']));
   });
 
-  testWidgets('opening a surah records the position and the list offers it',
-      (tester) async {
+  testWidgets('opening a surah records the position and the list offers it', (
+    tester,
+  ) async {
     await openReader(tester);
 
     expect(prefs.getInt('lastSurah'), 1);
@@ -118,7 +120,9 @@ void main() {
     final circle = find.byIcon(Icons.radio_button_unchecked).at(1);
     final card = find.ancestor(of: circle, matching: find.byType(Card)).first;
     final label = tester
-        .widgetList<Text>(find.descendant(of: card, matching: find.byType(Text)))
+        .widgetList<Text>(
+          find.descendant(of: card, matching: find.byType(Text)),
+        )
         .map((t) => t.data)
         .firstWhere((d) => d != null && d.startsWith('Ayah '))!;
     final ayah = int.parse(label.split(' ').last);
@@ -131,23 +135,25 @@ void main() {
     expect(prefs.getInt('lastAyah'), ayah);
   });
 
-  testWidgets('a bookmarked ayah shows on the bookmarks page and can be removed',
-      (tester) async {
-    await openReader(tester);
+  testWidgets(
+    'a bookmarked ayah shows on the bookmarks page and can be removed',
+    (tester) async {
+      await openReader(tester);
 
-    await tester.tap(find.byIcon(Icons.bookmark_border).first);
-    await tester.pump();
-    expect(prefs.getStringList('bookmarks'), ['1:1']);
+      await tester.tap(find.byIcon(Icons.bookmark_border).first);
+      await tester.pump();
+      expect(prefs.getStringList('bookmarks'), ['1:1']);
 
-    router.go('/bookmarks');
-    await settle(tester);
-    expect(find.textContaining('Al-Faatiha'), findsWidgets);
-    expect(find.byIcon(Icons.bookmark), findsOneWidget);
+      router.go('/bookmarks');
+      await settle(tester);
+      expect(find.textContaining('Al-Faatiha'), findsWidgets);
+      expect(find.byIcon(Icons.bookmark), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.bookmark));
-    await tester.pump();
-    expect(prefs.getStringList('bookmarks'), isEmpty);
-    await settle(tester);
-    expect(find.textContaining('No bookmarks yet'), findsOneWidget);
-  });
+      await tester.tap(find.byIcon(Icons.bookmark));
+      await tester.pump();
+      expect(prefs.getStringList('bookmarks'), isEmpty);
+      await settle(tester);
+      expect(find.textContaining('No bookmarks yet'), findsOneWidget);
+    },
+  );
 }

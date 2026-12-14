@@ -45,7 +45,8 @@ const Map<String, String> enStrings = {
   'qLetterName': 'What is the name of this letter?',
   'qWhichLetter': 'Which letter is this?',
   'qNoonRule': 'Which rule applies after noon sakinah or tanween when this letter follows?',
-  'qMeemRule': 'Which rule applies after meem sakinah when this letter follows?',
+  'qMeemRule':
+      'Which rule applies after meem sakinah when this letter follows?',
   'qSunMoon': 'What happens to the lam of "al" before this letter?',
   'qMeaning': 'What does this word mean?',
   'qWhichWord': 'Which word has this meaning?',
@@ -88,7 +89,8 @@ const Map<String, String> enStrings = {
   'readProgress': '{a} of {n} ayahs read',
   'ayahNo': 'Ayah {n}',
   'textSourceKf': 'Quran text: King Fahd Glorious Quran Printing Complex (Hafs, Madinah Mushaf), unmodified.',
-  'textSource': 'Quran text: Tanzil Project (tanzil.net), Uthmani script, unmodified.',
+  'textSource':
+      'Quran text: Tanzil Project (tanzil.net), Uthmani script, unmodified.',
   'readerWarn': 'Learning aid. For exact recitation rules, study with a qualified teacher.',
   'surahQuiz': 'Practice reading words from this surah',
   'settingsTitle': 'Settings',
@@ -132,7 +134,8 @@ const Map<String, String> enStrings = {
   'later': 'Not now',
   'proActive': 'Pro is active',
   'proTile': 'Unlock everything with Pro',
-  'termsNote': 'Charged once to your store account. This is not a subscription.',
+  'termsNote':
+      'Charged once to your store account. This is not a subscription.',
   'lesson1Title': 'The 28 letters',
   'lesson1Note': 'Arabic is written right to left. Tap a letter to hear its name, and learn the names in this order.',
   'lesson2Title': 'Letter shapes',
@@ -140,9 +143,11 @@ const Map<String, String> enStrings = {
   'lesson3Title': 'Fatha: the short "a"',
   'lesson3Note': 'A small slanted line above a letter gives it the short sound "a". Read each letter with its sound plus "a".',
   'lesson4Title': 'Kasra: the short "i"',
-  'lesson4Note': 'A small slanted line below a letter gives it the short sound "i".',
+  'lesson4Note':
+      'A small slanted line below a letter gives it the short sound "i".',
   'lesson5Title': 'Damma: the short "u"',
-  'lesson5Note': 'A small curled mark above a letter gives it the short sound "u".',
+  'lesson5Note':
+      'A small curled mark above a letter gives it the short sound "u".',
   'lesson6Title': 'Mixing the three vowels',
   'lesson6Note': 'Read each letter with fatha, kasra and damma in turn. This builds speed.',
   'lesson7Title': 'Tanween: the "n" ending',
@@ -188,18 +193,21 @@ const Map<String, String> enStrings = {
   'msaThings': 'Everyday things',
   'ruleIdhhar': 'Idhhar',
   'ruleIdhharCard': 'Idhhar (clear)',
-  'ruleIdhharBody': 'Say the noon clearly, without blending, before throat letters.',
+  'ruleIdhharBody':
+      'Say the noon clearly, without blending, before throat letters.',
   'ruleIdgham': 'Idgham',
   'ruleIdghamCard': 'Idgham (merging)',
   'ruleIdghamBody': 'Merge the noon into the next letter: with a nasal hum before yaa, noon, meem and waw, and without it before lam and raa.',
   'ruleIqlab': 'Iqlab',
   'ruleIqlabCard': 'Iqlab (switching)',
-  'ruleIqlabBody': 'Before baa, the noon sound changes to a meem with a nasal hum.',
+  'ruleIqlabBody':
+      'Before baa, the noon sound changes to a meem with a nasal hum.',
   'ruleIkhfa': 'Ikhfa',
   'ruleIkhfaCard': 'Ikhfa (hiding)',
   'ruleIkhfaBody': 'Before the remaining fifteen letters, hide the noon in a light nasal hum and let the tongue prepare for the next letter.',
   'ruleMeemIkhfa': 'Meem: ikhfa shafawi',
-  'ruleMeemIkhfaBody': 'Before baa, hide the meem with a nasal hum, lips lightly together.',
+  'ruleMeemIkhfaBody':
+      'Before baa, hide the meem with a nasal hum, lips lightly together.',
   'ruleMeemIdgham': 'Meem: idgham shafawi',
   'ruleMeemIdghamBody': 'Before another meem, merge the two into one doubled meem with a nasal hum.',
   'ruleMeemIdhhar': 'Meem: idhhar shafawi',
@@ -209,15 +217,19 @@ const Map<String, String> enStrings = {
   'ruleMoon': 'Moon letters',
   'ruleMoonBody': 'The lam of "al" is pronounced clearly.',
   'hint_alif': 'Alif after a fatha gives the long sound "aa". Do not confuse it with hamza.',
-  'hint_thaa': 'Like "th" in English "think": tongue tip lightly between the teeth.',
+  'hint_thaa':
+      'Like "th" in English "think": tongue tip lightly between the teeth.',
   'hint_jeem': 'Like the "j" in "jam". In some regions it is pronounced "g".',
   'hint_haa': 'A breathy "h" from the middle of the throat, stronger than the soft "h" of haa (ه).',
-  'hint_khaa': 'A rough sound from the back of the throat, like "ch" in German "Bach".',
-  'hint_dhaal': 'Like "th" in English "this": tongue tip between the teeth, with voice.',
+  'hint_khaa':
+      'A rough sound from the back of the throat, like "ch" in German "Bach".',
+  'hint_dhaal':
+      'Like "th" in English "this": tongue tip between the teeth, with voice.',
   'hint_raa': 'A quick tap or roll of the tongue tip, as in Spanish "pero".',
   'hint_saad': 'A heavy "s": say it with the tongue raised and the mouth full.',
   'hint_daad': 'A heavy "d": the tongue is raised and the sound is full.',
-  'hint_taa2': 'A heavy "t": say it with the tongue raised, not like the light taa (ت).',
+  'hint_taa2':
+      'A heavy "t": say it with the tongue raised, not like the light taa (ت).',
   'hint_zaa2': 'A heavy "dh": like dhaal (ذ) but with the tongue raised and the mouth full.',
   'hint_ayn': 'A sound made by squeezing the throat. English has nothing like it, so listen to a teacher.',
   'hint_ghayn': 'Like a gargled "r", close to the French "r".',
@@ -234,7 +246,8 @@ const Map<String, String> enStrings = {
   'renewTerms': 'The yearly plan renews automatically until you cancel. Payment is charged to your store account. Cancel anytime in your store account settings; access continues until the end of the paid period. Lifetime is a one-time purchase.',
   'subscribe': 'Continue',
   'reminderTitle': 'Daily reminder',
-  'reminderSubtitle': 'Optional. Asks for notification permission when you turn it on.',
+  'reminderSubtitle':
+      'Optional. Asks for notification permission when you turn it on.',
   'reminderTime': 'Reminder time',
   'reminderNotifTitle': 'Time to study',
   'reminderNotifBody': 'A short Noorani Qaida lesson is waiting for you today.',
@@ -275,9 +288,11 @@ const Map<String, String> enStrings = {
   'lesson19Title': 'Look-alike letters',
   'lesson19Note': 'Letters that look alike differ by their dots. Read each pair slowly and notice the difference.',
   'lesson20Title': 'Short vowels in words',
-  'lesson20Note': 'Whole words with only short vowels: a, i, u. Read syllable by syllable.',
+  'lesson20Note':
+      'Whole words with only short vowels: a, i, u. Read syllable by syllable.',
   'lesson21Title': 'Tanween in words',
-  'lesson21Note': 'Words ending in -an, -in, -un. The tanween is read as a clear n sound.',
+  'lesson21Note':
+      'Words ending in -an, -in, -un. The tanween is read as a clear n sound.',
   'lesson22Title': 'Long vowels in words',
   'lesson22Note': 'Madd inside real words: hold the long aa, ee and oo sounds.',
   'lesson23Title': 'Sukoon and shaddah in words',
@@ -285,7 +300,8 @@ const Map<String, String> enStrings = {
   'lesson24Title': 'Hamza in its seats',
   'lesson24Note': 'Hamza sits on alif, waw or yaa, or stands alone. Read it as a clear stop.',
   'lesson25Title': 'Taa marbuta and alif maqsura',
-  'lesson25Note': 'Words ending in ة or ى. The ى at the end is read as a long aa.',
+  'lesson25Note':
+      'Words ending in ة or ى. The ى at the end is read as a long aa.',
   'lesson26Title': 'Sun and moon words',
   'lesson26Note': 'Before sun letters the lam of al- is silent; before moon letters it is read.',
   'lesson27Title': 'Noon sakinah in phrases',

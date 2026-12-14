@@ -33,7 +33,8 @@ const Map<String, String> esStrings = {
   'finish': 'Terminar',
   'result': 'Resultado',
   'resultPass': 'Bien hecho. Esta lección está completa.',
-  'resultRetry': 'Aún no llegas al 70 %. Lee la lección otra vez e inténtalo de nuevo.',
+  'resultRetry':
+      'Aún no llegas al 70 %. Lee la lección otra vez e inténtalo de nuevo.',
   'done': 'Listo',
   'again': 'Reintentar',
   'tryAgainLater': 'Esta pregunta volverá en tu repaso.',
@@ -44,7 +45,8 @@ const Map<String, String> esStrings = {
   'qSound': '¿Cómo se lee esto?',
   'qLetterName': '¿Cómo se llama esta letra?',
   'qWhichLetter': '¿Qué letra es esta?',
-  'qNoonRule': '¿Qué regla se aplica tras nun sakina o tanwin cuando sigue esta letra?',
+  'qNoonRule':
+      '¿Qué regla se aplica tras nun sakina o tanwin cuando sigue esta letra?',
   'qMeemRule': '¿Qué regla se aplica tras mim sakina cuando sigue esta letra?',
   'qSunMoon': '¿Qué pasa con la lam de «al» ante esta letra?',
   'qMeaning': '¿Qué significa esta palabra?',
@@ -126,13 +128,15 @@ const Map<String, String> esStrings = {
   'restore': 'Restaurar compras',
   'restoreDone': 'Compras restauradas',
   'restoreNone': 'No se encontró ninguna compra anterior',
-  'storeUnavailable': 'Las compras no están disponibles ahora. Inténtalo más tarde.',
+  'storeUnavailable':
+      'Las compras no están disponibles ahora. Inténtalo más tarde.',
   'purchaseFailed': 'La compra no se completó',
   'purchaseDone': 'Gracias. Pro está activo.',
   'later': 'Ahora no',
   'proActive': 'Pro está activo',
   'proTile': 'Desbloquea todo con Pro',
-  'termsNote': 'Se cobra una vez en tu cuenta de la tienda. No es una suscripción.',
+  'termsNote':
+      'Se cobra una vez en tu cuenta de la tienda. No es una suscripción.',
   'lesson1Title': 'Las 28 letras',
   'lesson1Note': 'El árabe se escribe de derecha a izquierda. Toca una letra para oír su nombre y aprende los nombres en este orden.',
   'lesson2Title': 'Formas de las letras',
@@ -140,11 +144,14 @@ const Map<String, String> esStrings = {
   'lesson3Title': 'Fatha: la «a» breve',
   'lesson3Note': 'Una pequeña raya inclinada sobre la letra le da el sonido «a» breve. Lee cada letra con su sonido más «a».',
   'lesson4Title': 'Kasra: la «i» breve',
-  'lesson4Note': 'Una pequeña raya inclinada bajo la letra le da el sonido «i» breve.',
+  'lesson4Note':
+      'Una pequeña raya inclinada bajo la letra le da el sonido «i» breve.',
   'lesson5Title': 'Damma: la «u» breve',
-  'lesson5Note': 'Una pequeña marca curvada sobre la letra le da el sonido «u» breve.',
+  'lesson5Note':
+      'Una pequeña marca curvada sobre la letra le da el sonido «u» breve.',
   'lesson6Title': 'Mezclar las tres vocales',
-  'lesson6Note': 'Lee cada letra con fatha, kasra y damma por turno. Así ganas velocidad.',
+  'lesson6Note':
+      'Lee cada letra con fatha, kasra y damma por turno. Así ganas velocidad.',
   'lesson7Title': 'Tanwin: la terminación en «n»',
   'lesson7Note': 'Los signos dobles al final de la palabra añaden una «n»: «an», «in» o «un».',
   'lesson8Title': 'Alif daga: el alif pequeño en pie',
@@ -174,11 +181,13 @@ const Map<String, String> esStrings = {
   'feedbackSend': 'Enviar',
   'feedbackCancel': 'Cancelar',
   'feedbackSent': 'Gracias, tu mensaje fue enviado.',
-  'feedbackFailed': 'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.',
+  'feedbackFailed':
+      'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.',
   'developerCard': 'Creado por RoidNet',
   'visitWebsite': 'Visitar nuestro sitio',
   'msaTitle': 'Árabe para empezar',
-  'msaSub': 'Palabras cotidianas en árabe estándar moderno, con todas las vocales',
+  'msaSub':
+      'Palabras cotidianas en árabe estándar moderno, con todas las vocales',
   'msaNote': 'Lista provisional. Un hablante nativo debería revisarla.',
   'msaGreetings': 'Saludos y frases',
   'msaPronouns': 'Pronombres',
@@ -188,7 +197,8 @@ const Map<String, String> esStrings = {
   'msaThings': 'Cosas cotidianas',
   'ruleIdhhar': 'Izhar',
   'ruleIdhharCard': 'Izhar (claro)',
-  'ruleIdhharBody': 'Pronuncia la nun con claridad, sin fusión, ante letras de la garganta.',
+  'ruleIdhharBody':
+      'Pronuncia la nun con claridad, sin fusión, ante letras de la garganta.',
   'ruleIdgham': 'Idgham',
   'ruleIdghamCard': 'Idgham (fusión)',
   'ruleIdghamBody': 'Fusiona la nun con la letra siguiente: con resonancia nasal ante yaa, nun, mim y waw, y sin ella ante lam y raa.',
@@ -199,25 +209,32 @@ const Map<String, String> esStrings = {
   'ruleIkhfaCard': 'Ikhfa\' (ocultación)',
   'ruleIkhfaBody': 'Ante las quince letras restantes, oculta la nun en una leve resonancia nasal y prepara la lengua para la letra siguiente.',
   'ruleMeemIkhfa': 'Mim: ikhfa labial',
-  'ruleMeemIkhfaBody': 'Ante baa, oculta la mim con resonancia nasal, labios apenas unidos.',
+  'ruleMeemIkhfaBody':
+      'Ante baa, oculta la mim con resonancia nasal, labios apenas unidos.',
   'ruleMeemIdgham': 'Mim: idgham labial',
-  'ruleMeemIdghamBody': 'Ante otra mim, fusiona ambas en una mim doble con resonancia nasal.',
+  'ruleMeemIdghamBody':
+      'Ante otra mim, fusiona ambas en una mim doble con resonancia nasal.',
   'ruleMeemIdhhar': 'Mim: idhhar labial',
   'ruleMeemIdhharBody': 'Ante cualquier otra letra, pronuncia la mim con claridad. Cuidado ante waw y faa.',
   'ruleSun': 'Letras solares',
-  'ruleSunBody': 'La lam de «al» no se pronuncia y la letra siguiente se duplica.',
+  'ruleSunBody':
+      'La lam de «al» no se pronuncia y la letra siguiente se duplica.',
   'ruleMoon': 'Letras lunares',
   'ruleMoonBody': 'La lam de «al» se pronuncia con claridad.',
   'hint_alif': 'Alif tras una fatha da el sonido largo «aa». No lo confundas con la hamza.',
-  'hint_thaa': 'Como «th» en el inglés «think»: punta de la lengua entre los dientes.',
-  'hint_jeem': 'Como la «j» del inglés «jam». En algunas regiones se pronuncia «g».',
+  'hint_thaa':
+      'Como «th» en el inglés «think»: punta de la lengua entre los dientes.',
+  'hint_jeem':
+      'Como la «j» del inglés «jam». En algunas regiones se pronuncia «g».',
   'hint_haa': 'Una «h» soplada desde el centro de la garganta, más fuerte que la «h» suave (ه).',
   'hint_khaa': 'Un sonido áspero del fondo de la garganta, como la «ch» del alemán «Bach».',
   'hint_dhaal': 'Como «th» en el inglés «this»: punta de la lengua entre los dientes, con voz.',
-  'hint_raa': 'Un golpe o vibración rápida de la punta de la lengua, como en «pero».',
+  'hint_raa':
+      'Un golpe o vibración rápida de la punta de la lengua, como en «pero».',
   'hint_saad': 'Una «s» enfática: lengua elevada y boca llena.',
   'hint_daad': 'Una «d» enfática: lengua elevada y sonido pleno.',
-  'hint_taa2': 'Una «t» enfática: con la lengua elevada, no como la taa ligera (ت).',
+  'hint_taa2':
+      'Una «t» enfática: con la lengua elevada, no como la taa ligera (ت).',
   'hint_zaa2': 'Una «dh» enfática: como dhaal (ذ) pero con la lengua elevada y la boca llena.',
   'hint_ayn': 'Un sonido que sale al apretar la garganta. No hay equivalente en español: escucha a un maestro.',
   'hint_ghayn': 'Como una «r» gutural, cercana a la «r» francesa.',
@@ -234,7 +251,8 @@ const Map<String, String> esStrings = {
   'renewTerms': 'El plan anual se renueva automáticamente hasta que lo canceles. El pago se carga en tu cuenta de la tienda. Cancela cuando quieras en los ajustes de tu cuenta; el acceso sigue hasta el final del periodo pagado. De por vida es una compra única.',
   'subscribe': 'Continuar',
   'reminderTitle': 'Recordatorio diario',
-  'reminderSubtitle': 'Opcional. Se pide permiso de notificaciones al activarlo.',
+  'reminderSubtitle':
+      'Opcional. Se pide permiso de notificaciones al activarlo.',
   'reminderTime': 'Hora del recordatorio',
   'reminderNotifTitle': 'Hora de estudiar',
   'reminderNotifBody': 'Una lección corta de Qaida Nuraniya te espera hoy.',
@@ -265,10 +283,12 @@ const Map<String, String> esStrings = {
   'bookmarks': 'Marcadores',
   'bookmark': 'Añadir marcador',
   'removeBookmark': 'Quitar marcador',
-  'noBookmarks': 'Aún no hay marcadores. Toca el icono de marcador en cualquier aleya.',
+  'noBookmarks':
+      'Aún no hay marcadores. Toca el icono de marcador en cualquier aleya.',
   'pageView': 'Páginas',
   'ayahView': 'Lista de aleyas',
-  'pageViewUnavailable': 'La vista por páginas no está disponible para este texto.',
+  'pageViewUnavailable':
+      'La vista por páginas no está disponible para este texto.',
   'qWhichReading': '¿Cuál se lee así?',
   'lesson18Title': 'Letras unidas en palabras',
   'lesson18Note': 'Las letras se unen dentro de palabras reales. Toca una palabra para oírla y luego léela tú.',
@@ -279,7 +299,8 @@ const Map<String, String> esStrings = {
   'lesson21Title': 'Tanwin en palabras',
   'lesson21Note': 'Palabras que terminan en -an, -in, -un. El tanwin se lee como una n clara.',
   'lesson22Title': 'Vocales largas en palabras',
-  'lesson22Note': 'Madd dentro de palabras reales: alarga los sonidos aa, ii y uu.',
+  'lesson22Note':
+      'Madd dentro de palabras reales: alarga los sonidos aa, ii y uu.',
   'lesson23Title': 'Sukun y shadda en palabras',
   'lesson23Note': 'Sílabas cerradas y letras dobles dentro de palabras reales.',
   'lesson24Title': 'Hamza en sus soportes',
@@ -287,7 +308,8 @@ const Map<String, String> esStrings = {
   'lesson25Title': 'Ta marbuta y alif maqsura',
   'lesson25Note': 'Palabras que terminan en ة o ى. La ى final se lee aa larga.',
   'lesson26Title': 'Palabras solares y lunares',
-  'lesson26Note': 'Ante letras solares la lam de al- es muda; ante lunares se lee.',
+  'lesson26Note':
+      'Ante letras solares la lam de al- es muda; ante lunares se lee.',
   'lesson27Title': 'Nun sakina en frases',
   'lesson27Note': 'Nun sakina y tanwin ante la letra siguiente: izhar, idgham, iqlab, ikhfa.',
   'lesson28Title': 'Mim sakina en frases',
@@ -295,13 +317,16 @@ const Map<String, String> esStrings = {
   'lesson29Title': 'Leer dos palabras juntas',
   'lesson29Note': 'Frases cortas del Corán, leídas de un respiro.',
   'lesson30Title': 'Leer Al-Fatiha',
-  'lesson30Note': 'La sura inicial, aleya a aleya. Escucha y luego lee en voz alta.',
+  'lesson30Note':
+      'La sura inicial, aleya a aleya. Escucha y luego lee en voz alta.',
   'lesson31Title': 'Leer Al-Ikhlas, Al-Falaq, An-Nas',
-  'lesson31Note': 'Tres suras cortas, aleya a aleya. Escucha y luego lee en voz alta.',
+  'lesson31Note':
+      'Tres suras cortas, aleya a aleya. Escucha y luego lee en voz alta.',
   'lesson32Title': 'Leer Al-Kawthar, Al-Asr, An-Nasr',
   'lesson32Note': 'Tres suras cortas más, aleya a aleya.',
   'lesson33Title': 'Leer Al-Fil',
-  'lesson33Note': 'La sura Al-Fil, aleya a aleya. Escucha y luego lee en voz alta.',
+  'lesson33Note':
+      'La sura Al-Fil, aleya a aleya. Escucha y luego lee en voz alta.',
   'lesson34Title': 'Control final',
   'lesson34Note': 'Repaso mezclado de todas las lecciones de práctica. Ya sabes leer: sigue con el lector del Corán.',
 };

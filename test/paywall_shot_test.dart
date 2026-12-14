@@ -13,11 +13,11 @@ import 'package:noorani_qaida/features/paywall/paywall_page.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 Package _pkg(String id, PackageType t, double price, String ps) => Package(
-      id,
-      t,
-      StoreProduct(id, 'd', id, price, ps, 'USD'),
-      PresentedOfferingContext('default', null, null),
-    );
+  id,
+  t,
+  StoreProduct(id, 'd', id, price, ps, 'USD'),
+  PresentedOfferingContext('default', null, null),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -33,8 +33,11 @@ void main() {
         ..addFont(f('assets/fonts/almarai/Almarai-Bold.ttf'));
       await alm.load();
       final icons = FontLoader('MaterialIcons')
-        ..addFont(f(
-            '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'));
+        ..addFont(
+          f(
+            '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ),
+        );
       await icons.load();
 
       tester.view.physicalSize = const Size(1170, 2532);
@@ -43,8 +46,14 @@ void main() {
 
       final y = _pkg('pro_yearly', PackageType.annual, 4.99, '\u00244.99');
       final l = _pkg('pro_lifetime', PackageType.lifetime, 9.99, '\u00249.99');
-      final current = Offering('default', 'Pro', const {}, [y, l],
-          annual: y, lifetime: l);
+      final current = Offering(
+        'default',
+        'Pro',
+        const {},
+        [y, l],
+        annual: y,
+        lifetime: l,
+      );
       final offerings = Offerings({'default': current}, current: current);
 
       final key = GlobalKey();

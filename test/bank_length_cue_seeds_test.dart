@@ -38,7 +38,8 @@ String verdict(String label, List<Question> qs) {
   final ceiling = max(1.5 * chance, chance + 3 * sd);
   final floor = min(0.5 * chance, chance - 3 * sd);
   final obs = longest / n;
-  final line = '$label n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
+  final line =
+      '$label n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
       'ceiling=${(ceiling * 100).toStringAsFixed(1)}% '
       'observed=${(obs * 100).toStringAsFixed(1)}% = '
       '${(obs / chance).toStringAsFixed(2)}x chance';

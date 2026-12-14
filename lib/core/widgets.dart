@@ -191,54 +191,53 @@ class ReadTile extends StatelessWidget {
       button: onTap != null,
       label: [arabic, if (lat.isNotEmpty) lat].join(' '),
       child: Card(
-      color: playing ? scheme.primaryContainer : null,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                arabic,
-                textDirection: TextDirection.rtl,
-                style: AppText.arabic(
-                  size,
-                  color: scheme.onSurface,
-                  height: 1.9,
-                ),
-              ),
-              if (lat.isNotEmpty)
+        color: playing ? scheme.primaryContainer : null,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
                 Text(
-                  lat,
-                  style: AppText.latin(13, color: scheme.primary),
-                  textAlign: TextAlign.center,
+                  arabic,
+                  textDirection: TextDirection.rtl,
+                  style: AppText.arabic(
+                    size,
+                    color: scheme.onSurface,
+                    height: 1.9,
+                  ),
                 ),
-              if (label.isNotEmpty)
-                Text(
-                  label,
-                  style: AppText.latin(11, color: scheme.onSurfaceVariant),
-                  textAlign: TextAlign.center,
-                ),
-              if (onTap != null)
-                Icon(
-                  playing ? Icons.volume_up : Icons.volume_up_outlined,
-                  size: 16,
-                  color: playing
-                      ? scheme.primary
-                      : scheme.onSurfaceVariant.withValues(alpha: 0.6),
-                ),
-            ],
+                if (lat.isNotEmpty)
+                  Text(
+                    lat,
+                    style: AppText.latin(13, color: scheme.primary),
+                    textAlign: TextAlign.center,
+                  ),
+                if (label.isNotEmpty)
+                  Text(
+                    label,
+                    style: AppText.latin(11, color: scheme.onSurfaceVariant),
+                    textAlign: TextAlign.center,
+                  ),
+                if (onTap != null)
+                  Icon(
+                    playing ? Icons.volume_up : Icons.volume_up_outlined,
+                    size: 16,
+                    color: playing
+                        ? scheme.primary
+                        : scheme.onSurfaceVariant.withValues(alpha: 0.6),
+                  ),
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
 }
-
 
 /// Arabic words in list rows always sit on the physical right edge, next to
 /// the start of the Arabic reading direction. In a left-to-right UI that is
@@ -253,8 +252,5 @@ Widget? arabicLeading(BuildContext context, String text, double size) =>
 Widget? arabicTrailing(BuildContext context, String text, double size) =>
     isRtlUi(context) ? null : _arabicSlot(text, size);
 
-Widget _arabicSlot(String text, double size) => Text(
-  text,
-  textDirection: TextDirection.rtl,
-  style: AppText.arabic(size),
-);
+Widget _arabicSlot(String text, double size) =>
+    Text(text, textDirection: TextDirection.rtl, style: AppText.arabic(size));

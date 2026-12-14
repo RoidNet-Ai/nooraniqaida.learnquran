@@ -44,7 +44,8 @@ const Map<String, String> trStrings = {
   'qSound': 'Bu nasıl okunur?',
   'qLetterName': 'Bu harfin adı nedir?',
   'qWhichLetter': 'Hangi harf bu?',
-  'qNoonRule': 'Sakin nun veya tenvinden sonra bu harf gelirse hangi kural uygulanır?',
+  'qNoonRule':
+      'Sakin nun veya tenvinden sonra bu harf gelirse hangi kural uygulanır?',
   'qMeemRule': 'Sakin mimden sonra bu harf gelirse hangi kural uygulanır?',
   'qSunMoon': 'Bu harften önce "el" takısındaki lam ne olur?',
   'qMeaning': 'Bu kelime ne demek?',
@@ -89,7 +90,8 @@ const Map<String, String> trStrings = {
   'ayahNo': 'Âyet {n}',
   'textSourceKf': 'Kur\'an metni: Kral Fahd Kur\'an-ı Kerim Basım Kompleksi (Hafs, Medine Mushafı), değiştirilmemiş.',
   'textSource': 'Kur\'an metni: Tanzil Projesi (tanzil.net), Osmanî yazı, değiştirilmemiş.',
-  'readerWarn': 'Öğrenme aracıdır. Tilavet kuralları için nitelikli bir hocadan öğrenin.',
+  'readerWarn':
+      'Öğrenme aracıdır. Tilavet kuralları için nitelikli bir hocadan öğrenin.',
   'surahQuiz': 'Bu sureden kelime okuma alıştırması',
   'settingsTitle': 'Ayarlar',
   'language': 'Dil',
@@ -142,13 +144,17 @@ const Map<String, String> trStrings = {
   'lesson4Title': 'Kesre: kısa "i" sesi',
   'lesson4Note': 'Harfin altındaki küçük eğik çizgi ona kısa "i" sesi verir.',
   'lesson5Title': 'Damme: kısa "u" sesi',
-  'lesson5Note': 'Harfin üstündeki küçük kıvrık işaret ona kısa "u" sesi verir.',
+  'lesson5Note':
+      'Harfin üstündeki küçük kıvrık işaret ona kısa "u" sesi verir.',
   'lesson6Title': 'Üç harekeyi karıştırma',
-  'lesson6Note': 'Her harfi sırayla fetha, kesre ve damme ile okuyun. Bu hız kazandırır.',
+  'lesson6Note':
+      'Her harfi sırayla fetha, kesre ve damme ile okuyun. Bu hız kazandırır.',
   'lesson7Title': 'Tenvin: "n" sonu',
-  'lesson7Note': 'Kelime sonundaki çift işaretler "n" sesi ekler: "an", "in" veya "un".',
+  'lesson7Note':
+      'Kelime sonundaki çift işaretler "n" sesi ekler: "an", "in" veya "un".',
   'lesson8Title': 'Hançer elif: küçük dik elif',
-  'lesson8Note': 'Küçük dik işaret sesi uzatır. Kısa sesin yaklaşık iki katı kadar tutun.',
+  'lesson8Note':
+      'Küçük dik işaret sesi uzatır. Kısa sesin yaklaşık iki katı kadar tutun.',
   'lesson9Title': 'Med: uzun sesliler',
   'lesson9Note': 'Fetha sonrası elif, kesre sonrası ye ve damme sonrası vav uzun ā, ī ve ū seslerini verir.',
   'lesson10Title': 'Leyn: "av" ve "ay"',
@@ -179,7 +185,8 @@ const Map<String, String> trStrings = {
   'visitWebsite': 'Web sitemizi ziyaret edin',
   'msaTitle': 'Arapça başlangıç',
   'msaSub': 'Günlük kelimeler, Modern Standart Arapça, tam harekeli',
-  'msaNote': 'Taslak kelime listesi. Ana dili Arapça olan biri gözden geçirmeli.',
+  'msaNote':
+      'Taslak kelime listesi. Ana dili Arapça olan biri gözden geçirmeli.',
   'msaGreetings': 'Selamlaşma ve kalıplar',
   'msaPronouns': 'Zamirler',
   'msaNumbers': '1\'den 10\'a sayılar',
@@ -199,7 +206,8 @@ const Map<String, String> trStrings = {
   'ruleIkhfaCard': 'İhfa (gizleme)',
   'ruleIkhfaBody': 'Kalan on beş harften önce nunu hafif bir ğunne ile gizleyin ve dili sonraki harfe hazırlayın.',
   'ruleMeemIkhfa': 'Mim: dudaksal ihfa',
-  'ruleMeemIkhfaBody': 'Be harfinden önce mimi ğunne ile gizleyin, dudaklar hafifçe bitişik.',
+  'ruleMeemIkhfaBody':
+      'Be harfinden önce mimi ğunne ile gizleyin, dudaklar hafifçe bitişik.',
   'ruleMeemIdgham': 'Mim: dudaksal idgam',
   'ruleMeemIdghamBody': 'Başka bir mimden önce ikisini ğunneli tek şeddeli mim olarak kaynaştırın.',
   'ruleMeemIdhhar': 'Mim: dudaksal izhar',
@@ -208,20 +216,24 @@ const Map<String, String> trStrings = {
   'ruleSunBody': '"El" takısındaki lam okunmaz, sonraki harf şeddelenir.',
   'ruleMoon': 'Ay harfleri',
   'ruleMoonBody': '"El" takısındaki lam açıkça okunur.',
-  'hint_alif': 'Fetha sonrası elif uzun "aa" sesi verir. Hemze ile karıştırmayın.',
+  'hint_alif':
+      'Fetha sonrası elif uzun "aa" sesi verir. Hemze ile karıştırmayın.',
   'hint_thaa': 'İngilizce "think" sözcüğündeki "th" gibi: dil ucu dişlerin arasında hafifçe.',
   'hint_jeem': '"jam" sözcüğündeki "j" gibi. Bazı bölgelerde "g" okunur.',
   'hint_haa': 'Boğazın ortasından nefesli bir "h", yumuşak "he" (ه) harfinden daha güçlü.',
-  'hint_khaa': 'Boğazın arkasından sert bir ses, Almanca "Bach" sözcüğündeki "ch" gibi.',
+  'hint_khaa':
+      'Boğazın arkasından sert bir ses, Almanca "Bach" sözcüğündeki "ch" gibi.',
   'hint_dhaal': 'İngilizce "this" sözcüğündeki "th" gibi: dil ucu dişlerin arasında, sesli.',
-  'hint_raa': 'Dil ucunun hızlı bir vuruşu veya titremesi, İspanyolca "pero" gibi.',
+  'hint_raa':
+      'Dil ucunun hızlı bir vuruşu veya titremesi, İspanyolca "pero" gibi.',
   'hint_saad': 'Kalın bir "s": dil yukarıda, ağız dolu olarak okuyun.',
   'hint_daad': 'Kalın bir "d": dil yukarıda ve ses dolgundur.',
   'hint_taa2': 'Kalın bir "t": dil yukarıda okunur, ince te (ت) gibi değil.',
   'hint_zaa2': 'Kalın bir "dh": zel (ذ) gibi ama dil yukarıda ve ağız dolu.',
   'hint_ayn': 'Boğazın sıkıştırılmasıyla çıkan ses. Türkçede benzeri yoktur, bir hocadan dinleyin.',
   'hint_ghayn': 'Gargara yapar gibi bir "r", Fransızca "r"ye yakın.',
-  'hint_qaaf': 'Boğazın derininden çıkan bir "k", kef (ك) harfinden daha geriden.',
+  'hint_qaaf':
+      'Boğazın derininden çıkan bir "k", kef (ك) harfinden daha geriden.',
   'themeSystem': 'Sistem',
   'version': 'Sürüm {v}',
   'showMore': 'Daha fazla',
@@ -275,7 +287,8 @@ const Map<String, String> trStrings = {
   'lesson19Title': 'Birbirine benzeyen harfler',
   'lesson19Note': 'Benzeyen harfler noktalarıyla ayrılır. Her grubu yavaşça okuyup farkı görün.',
   'lesson20Title': 'Kelimelerde kısa ünlüler',
-  'lesson20Note': 'Yalnızca kısa ünlülerle bütün kelimeler: a, i, u. Hece hece okuyun.',
+  'lesson20Note':
+      'Yalnızca kısa ünlülerle bütün kelimeler: a, i, u. Hece hece okuyun.',
   'lesson21Title': 'Kelimelerde tenvin',
   'lesson21Note': '-an, -in, -un ile biten kelimeler. Tenvin açık bir n sesi olarak okunur.',
   'lesson22Title': 'Kelimelerde uzun ünlüler',
@@ -285,11 +298,14 @@ const Map<String, String> trStrings = {
   'lesson24Title': 'Kürsülerinde hemze',
   'lesson24Note': 'Hemze elif, vav veya ya üzerinde ya da tek başına durur. Açık bir durak olarak okuyun.',
   'lesson25Title': 'Tâ-i merbûta ve elif-i maksûre',
-  'lesson25Note': 'ة veya ى ile biten kelimeler. Sondaki ى uzun aa olarak okunur.',
+  'lesson25Note':
+      'ة veya ى ile biten kelimeler. Sondaki ى uzun aa olarak okunur.',
   'lesson26Title': 'Şemsî ve kamerî kelimeler',
-  'lesson26Note': 'Şemsî harflerden önce el- lamı okunmaz; kamerî harflerden önce okunur.',
+  'lesson26Note':
+      'Şemsî harflerden önce el- lamı okunmaz; kamerî harflerden önce okunur.',
   'lesson27Title': 'İbarelerde sâkin nûn',
-  'lesson27Note': 'Sâkin nûn ve tenvin sonraki harften önce: izhar, idğam, iklab, ihfa.',
+  'lesson27Note':
+      'Sâkin nûn ve tenvin sonraki harften önce: izhar, idğam, iklab, ihfa.',
   'lesson28Title': 'İbarelerde sâkin mîm',
   'lesson28Note': 'Sâkin mîm; bâ, mîm ve diğer harflerden önce.',
   'lesson29Title': 'İki kelimeyi birlikte okuma',

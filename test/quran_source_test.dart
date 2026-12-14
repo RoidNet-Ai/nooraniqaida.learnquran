@@ -29,7 +29,10 @@ void main() {
   });
 
   test('Tanzil copyright block and Uthmani header are intact', () {
-    final head = file.readAsLinesSync().where((l) => l.startsWith('#')).join('\n');
+    final head = file
+        .readAsLinesSync()
+        .where((l) => l.startsWith('#'))
+        .join('\n');
     expect(head, contains('Tanzil Quran Text (Uthmani'));
     expect(head, contains('Creative Commons Attribution 3.0'));
     expect(head, contains('CHANGING IT IS NOT ALLOWED'));
@@ -45,16 +48,26 @@ void main() {
     var i = 0;
     for (final s in surahMeta) {
       for (var a = 1; a <= s.ayahCount; a++) {
-        expect(lines[i++].startsWith('${s.number}|$a|'), true, reason: '${s.number}:$a');
+        expect(
+          lines[i++].startsWith('${s.number}|$a|'),
+          true,
+          reason: '${s.number}:$a',
+        );
       }
     }
   });
 
   test('only Arabic letters, marks and spaces appear in the text', () {
-    final ok = RegExp(r'^[\u0621-\u063A\u0640-\u0655\u0670\u0671\u06D6-\u06DC\u06DF-\u06ED ]+$');
+    final ok = RegExp(
+      r'^[\u0621-\u063A\u0640-\u0655\u0670\u0671\u06D6-\u06DC\u06DF-\u06ED ]+$',
+    );
     for (final l in file.readAsLinesSync()) {
       if (l.startsWith('#') || l.isEmpty) continue;
-      expect(ok.hasMatch(l.split('|')[2]), true, reason: l.split('|').take(2).join(':'));
+      expect(
+        ok.hasMatch(l.split('|')[2]),
+        true,
+        reason: l.split('|').take(2).join(':'),
+      );
     }
   });
 
@@ -76,24 +89,36 @@ void main() {
         if (got != src) {
           expect(a, 1);
           final removed = src.substring(0, src.length - got.length).trim();
-          String letters(String t) => t.replaceAll(RegExp(r'[^\u0621-\u064A\u0671 ]'), '');
-          expect(letters(removed), letters(byKey['1:1']!), reason: '${s.number}:1');
+          String letters(String t) =>
+              t.replaceAll(RegExp(r'[^\u0621-\u064A\u0671 ]'), '');
+          expect(
+            letters(removed),
+            letters(byKey['1:1']!),
+            reason: '${s.number}:1',
+          );
         }
       }
     }
   });
 
-  test('ayah 1 never carries the bismillah (shown as a header), Fatihah keeps it', () async {
-    final r = QuranRepo.instance;
-    await r.load();
-    expect(r.ayah(1, 1), r.bismillah);
-    expect(r.ayah(105, 1).startsWith('أَلَمْ'), true);
-    expect(r.ayah(106, 1).startsWith('لِإِيلَٰفِ'), true);
-    expect(r.ayah(108, 1).split(' ').length, 3); // inna a'taynaka al-kawthar
-    for (var n = 2; n <= 114; n++) {
-      expect(r.ayah(n, 1).startsWith(r.bismillah.split(' ').first), false, reason: 'surah \$n');
-    }
-  });
+  test(
+    'ayah 1 never carries the bismillah (shown as a header), Fatihah keeps it',
+    () async {
+      final r = QuranRepo.instance;
+      await r.load();
+      expect(r.ayah(1, 1), r.bismillah);
+      expect(r.ayah(105, 1).startsWith('أَلَمْ'), true);
+      expect(r.ayah(106, 1).startsWith('لِإِيلَٰفِ'), true);
+      expect(r.ayah(108, 1).split(' ').length, 3); // inna a'taynaka al-kawthar
+      for (var n = 2; n <= 114; n++) {
+        expect(
+          r.ayah(n, 1).startsWith(r.bismillah.split(' ').first),
+          false,
+          reason: 'surah \$n',
+        );
+      }
+    },
+  );
 
   test('every word in the frequency list occurs in the Quran text', () async {
     final r = QuranRepo.instance;
@@ -111,11 +136,17 @@ void main() {
 
 void quranVerificationRecord() {
   test('KFGQPC comparison record matches the current Quran text file', () {
-    final rec = jsonDecode(File('docs/quran_verification.json').readAsStringSync())
-        as Map<String, dynamic>;
-    final h = sha256.convert(File('assets/data/quran_uthmani.txt').readAsBytesSync()).toString();
-    expect(rec['tanzil_file_sha256'], h,
-        reason: 'text changed: re-run tool/compare_kfgqpc.py');
+    final rec = jsonDecode(
+      File('docs/quran_verification.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final h = sha256
+        .convert(File('assets/data/quran_uthmani.txt').readAsBytesSync())
+        .toString();
+    expect(
+      rec['tanzil_file_sha256'],
+      h,
+      reason: 'text changed: re-run tool/compare_kfgqpc.py',
+    );
     expect(rec['ayahs_compared'], 6236);
   });
 
@@ -129,12 +160,18 @@ void quranVerificationRecord() {
     final kf = File('assets/data/quran_kfgqpc.txt');
 
     test('shipped file is byte-identical to the approved quran.ws file', () {
-      expect(sha256.convert(approved.readAsBytesSync()).toString(), approvedSha);
-      final rec = jsonDecode(File('docs/quran_verification.json').readAsStringSync())
-          as Map<String, dynamic>;
+      expect(
+        sha256.convert(approved.readAsBytesSync()).toString(),
+        approvedSha,
+      );
+      final rec = jsonDecode(
+        File('docs/quran_verification.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       expect((rec['quran_ws'] as Map)['hafs_json_sha256'], approvedSha);
-      expect((rec['quran_ws'] as Map)['shipped_file'],
-          'assets/data/quran_ws_hafs.json');
+      expect(
+        (rec['quran_ws'] as Map)['shipped_file'],
+        'assets/data/quran_ws_hafs.json',
+      );
     });
 
     test('the reader shows that file, character for character', () async {
@@ -155,8 +192,11 @@ void quranVerificationRecord() {
           if (a == 1 && s.number != 1 && s.number != 9) {
             want = want.split(' ').skip(4).join(' ');
           }
-          expect(r.ayahDisplay(s.number, a), want,
-              reason: '${s.number}:$a differs from the approved source');
+          expect(
+            r.ayahDisplay(s.number, a),
+            want,
+            reason: '${s.number}:$a differs from the approved source',
+          );
         }
       }
     });
@@ -193,9 +233,13 @@ void quranVerificationRecord() {
           expect(repo.ayahDisplay(s.number, n).trim().isNotEmpty, true);
         }
       }
-      final line = kf.readAsLinesSync().firstWhere((l) => l.startsWith('112|1|'));
-      expect(repo.ayahDisplay(112, 1),
-          line.split('|')[2].split(' ').skip(4).join(' '));
+      final line = kf.readAsLinesSync().firstWhere(
+        (l) => l.startsWith('112|1|'),
+      );
+      expect(
+        repo.ayahDisplay(112, 1),
+        line.split('|')[2].split(' ').skip(4).join(' '),
+      );
     });
 
     test('font file is the unmodified Complex font', () {
@@ -230,9 +274,9 @@ void quranVerificationRecord() {
     };
 
     test('every shipped riwayah file is the approved one', () {
-      final rec =
-          jsonDecode(File('docs/quran_verification.json').readAsStringSync())
-              as Map<String, dynamic>;
+      final rec = jsonDecode(
+        File('docs/quran_verification.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       final rw = (rec['riwayat'] as Map).cast<String, dynamic>();
       for (final e in shipped.entries) {
         final (path, hash, _) = e.value;
@@ -298,7 +342,6 @@ void quranVerificationRecord() {
     });
   });
 
-
   test('the page layout comes from the approved file', () async {
     await QuranRepo.instance.load();
     final pages = QuranRepo.instance.mushafPages;
@@ -311,7 +354,10 @@ void quranVerificationRecord() {
     final first = pages.first.items;
     expect(first.first.isSurahHeader, isTrue);
     expect(first.first.surah, 1);
-    final text = first.where((i) => !i.isSurahHeader).map((i) => i.text).join(' ');
+    final text = first
+        .where((i) => !i.isSurahHeader)
+        .map((i) => i.text)
+        .join(' ');
     expect(text.contains('\u0628\u0650\u0633\u06e1\u0645\u0650'), isTrue);
     // Seven ayahs on page 1, each closing with the end-of-ayah mark and its
     // number (the font has U+06DD and the digits, not the ornate brackets).
@@ -340,8 +386,11 @@ void quranVerificationRecord() {
 
     // Lines never run past their page: each page's text is non-empty.
     for (final p in pages) {
-      expect(p.items.where((i) => !i.isSurahHeader), isNotEmpty,
-          reason: 'page ${p.number}');
+      expect(
+        p.items.where((i) => !i.isSurahHeader),
+        isNotEmpty,
+        reason: 'page ${p.number}',
+      );
     }
   });
 }

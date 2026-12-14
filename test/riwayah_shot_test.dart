@@ -57,8 +57,9 @@ void _go(WidgetTester tester, String path) {
 }
 
 Future<void> _save(WidgetTester tester, String name) async {
-  final ro = tester.renderObject(find.byType(RepaintBoundary).first)
-      as RenderRepaintBoundary;
+  final ro = tester.renderObject(
+    find.byType(RepaintBoundary).first,
+  ) as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final img = await ro.toImage(pixelRatio: 3.0);
     final data = await img.toByteData(format: ui.ImageByteFormat.png);

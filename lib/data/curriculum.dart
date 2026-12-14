@@ -179,7 +179,11 @@ List<DrillItem> lessonItems(int n) {
     case 8:
       return [
         for (final l in letters.where((l) => l.id != 'alif'))
-          DrillItem('${l.ch}$dagger', '${l.sound}ā', speech: _join3(l.ch, fatha, 'ا')),
+          DrillItem(
+            '${l.ch}$dagger',
+            '${l.sound}ā',
+            speech: _join3(l.ch, fatha, 'ا'),
+          ),
       ];
     case 9:
       return [
@@ -257,8 +261,7 @@ List<DrillItem> lessonItems(int n) {
       return [for (final e in _l28) DrillItem(e.$1, e.$2)];
     case 29:
       return [
-        for (final e in _l29)
-          DrillItem(e.$1, e.$2, speech: _speechForm(e.$1)),
+        for (final e in _l29) DrillItem(e.$1, e.$2, speech: _speechForm(e.$1)),
       ];
     case 30:
     case 31:
@@ -486,7 +489,9 @@ List<Question> _letterQuestions(int n, Random rnd, int count) {
         mcq(
           id: 'L$n:${l.id}',
           promptKey: 'qLetterName',
-          prompt: n == 2 ? [l.isolated, l.initial, l.medial, l.finalForm][i % 4] : l.ch,
+          prompt: n == 2
+              ? [l.isolated, l.initial, l.medial, l.finalForm][i % 4]
+              : l.ch,
           promptKind: Kind.arabic,
           correct: Choice(l.nameLat, Kind.latin),
           pool: namePool,
@@ -502,18 +507,26 @@ List<Question> _ruleQuestions(int n, Random rnd, int count) {
   // Stratified sampling: every rule appears, no letter repeats, so a quiz
   // cannot be passed by always picking the most common rule.
   final out = <Question>[];
-  void add(String id, String promptKey, String prompt, String correct,
-      List<String> pool, int choices) {
-    out.add(mcq(
-      id: id,
-      promptKey: promptKey,
-      prompt: prompt,
-      promptKind: Kind.arabic,
-      correct: Choice(correct, Kind.key),
-      pool: [for (final k in pool) Choice(k, Kind.key)],
-      rnd: rnd,
-      n: choices,
-    ));
+  void add(
+    String id,
+    String promptKey,
+    String prompt,
+    String correct,
+    List<String> pool,
+    int choices,
+  ) {
+    out.add(
+      mcq(
+        id: id,
+        promptKey: promptKey,
+        prompt: prompt,
+        promptKind: Kind.arabic,
+        correct: Choice(correct, Kind.key),
+        pool: [for (final k in pool) Choice(k, Kind.key)],
+        rnd: rnd,
+        n: choices,
+      ),
+    );
   }
 
   switch (n) {
@@ -528,8 +541,9 @@ List<Question> _ruleQuestions(int n, Random rnd, int count) {
         final bag = byRule[rule]!;
         if (bag.isNotEmpty) {
           final ch = bag.removeLast();
-          add('L14:$ch', 'qNoonRule', ch, 'rule${_cap(rule.name)}',
-              [for (final r in NoonRule.values) 'rule${_cap(r.name)}'], 4);
+          add('L14:$ch', 'qNoonRule', ch, 'rule${_cap(rule.name)}', [
+            for (final r in NoonRule.values) 'rule${_cap(r.name)}',
+          ], 4);
         }
         i++;
         if (byRule.values.every((b) => b.isEmpty)) break;
@@ -543,10 +557,7 @@ List<Question> _ruleQuestions(int n, Random rnd, int count) {
         ('ب', MeemRule.ikhfa),
         ('م', MeemRule.idgham),
         for (var i = 0; out.length + i < count; i++)
-          (
-            others[i % others.length],
-            MeemRule.idhhar,
-          ),
+          (others[i % others.length], MeemRule.idhhar),
       ];
       // Repeat the two rare rules so they are actually practised.
       final full = <(String, MeemRule)>[
@@ -557,22 +568,34 @@ List<Question> _ruleQuestions(int n, Random rnd, int count) {
         ...plan.skip(2),
       ]..shuffle(rnd);
       for (final (ch, rule) in full.take(count)) {
-        add('L15:$ch:${out.length}', 'qMeemRule', ch,
-            'ruleMeem${_cap(rule.name)}',
-            [for (final r in MeemRule.values) 'ruleMeem${_cap(r.name)}'], 3);
+        add(
+          'L15:$ch:${out.length}',
+          'qMeemRule',
+          ch,
+          'ruleMeem${_cap(rule.name)}',
+          [for (final r in MeemRule.values) 'ruleMeem${_cap(r.name)}'],
+          3,
+        );
       }
     default:
       final sun = sunLetters.split('')..shuffle(rnd);
       final moon = moonLetters.split('')..shuffle(rnd);
       for (var i = 0; i < count; i++) {
         final isSun = i.isEven;
-        final ch = isSun ? sun[i ~/ 2 % sun.length] : moon[i ~/ 2 % moon.length];
+        final ch = isSun
+            ? sun[i ~/ 2 % sun.length]
+            : moon[i ~/ 2 % moon.length];
         // Show the written form: shadda on sun letters, sukoon on the lam
         // before moon letters.
         final prompt = isSun ? 'ال$ch$shadda$fatha' : 'ال$sukun$ch$fatha';
-        add('L16:$ch', 'qSunMoon', prompt,
-            isSun ? 'ansSilent' : 'ansPronounced',
-            const ['ansSilent', 'ansPronounced'], 2);
+        add(
+          'L16:$ch',
+          'qSunMoon',
+          prompt,
+          isSun ? 'ansSilent' : 'ansPronounced',
+          const ['ansSilent', 'ansPronounced'],
+          2,
+        );
       }
   }
   out.shuffle(rnd);
@@ -727,10 +750,8 @@ String promptSpoken(String prompt) {
   return prompt;
 }
 
-
 /// Sound of a single letter, for the look-alike drill.
-String _soundOf(String ch) =>
-    letters.firstWhere((l) => l.ch == ch).sound;
+String _soundOf(String ch) => letters.firstWhere((l) => l.ch == ch).sound;
 
 /// Spoken form for Quranic phrases: wasla written as alif and small
 /// recitation marks dropped, so the teaching voice reads it plainly.
@@ -1115,7 +1136,11 @@ const _ayahLessons = <int, List<(int, int, String)>>{
     (1, 4, 'mā-li-ki yaw-mi d-dīn'),
     (1, 5, 'iy-yā-ka naʿ-bu-du wa-iy-yā-ka nas-ta-ʿīn'),
     (1, 6, 'ih-di-na ṣ-ṣi-rā-ṭa l-mus-ta-qīm'),
-    (1, 7, 'ṣi-rā-ṭa l-la-dhī-na an-ʿam-ta ʿa-lay-him ghay-ri l-magh-ḍū-bi ʿa-lay-him wa-la ḍ-ḍāl-līn'),
+    (
+      1,
+      7,
+      'ṣi-rā-ṭa l-la-dhī-na an-ʿam-ta ʿa-lay-him ghay-ri l-magh-ḍū-bi ʿa-lay-him wa-la ḍ-ḍāl-līn',
+    ),
   ],
   31: [
     (112, 1, 'qul hu-wa l-lā-hu a-ḥad'),
@@ -1140,10 +1165,18 @@ const _ayahLessons = <int, List<(int, int, String)>>{
     (108, 3, 'in-na shā-ni-a-ka hu-wa l-ab-tar'),
     (103, 1, 'wal-ʿaṣr'),
     (103, 2, 'in-na l-in-sā-na la-fī khusr'),
-    (103, 3, 'il-la l-la-dhī-na ā-ma-nū wa-ʿa-mi-lu ṣ-ṣā-li-ḥā-ti wa-ta-wā-ṣaw bil-ḥaq-qi wa-ta-wā-ṣaw biṣ-ṣabr'),
+    (
+      103,
+      3,
+      'il-la l-la-dhī-na ā-ma-nū wa-ʿa-mi-lu ṣ-ṣā-li-ḥā-ti wa-ta-wā-ṣaw bil-ḥaq-qi wa-ta-wā-ṣaw biṣ-ṣabr',
+    ),
     (110, 1, 'i-dhā jā-a naṣ-ru l-lā-hi wal-fatḥ'),
     (110, 2, 'wa-ra-ay-ta n-nā-sa yad-khu-lū-na fī dī-ni l-lā-hi af-wā-jā'),
-    (110, 3, 'fa-sab-biḥ bi-ḥam-di rab-bi-ka was-tagh-firh in-na-hū kā-na taw-wā-bā'),
+    (
+      110,
+      3,
+      'fa-sab-biḥ bi-ḥam-di rab-bi-ka was-tagh-firh in-na-hū kā-na taw-wā-bā',
+    ),
   ],
   33: [
     (105, 1, 'a-lam ta-ra kay-fa fa-ʿa-la rab-bu-ka bi-aṣ-ḥā-bi l-fīl'),

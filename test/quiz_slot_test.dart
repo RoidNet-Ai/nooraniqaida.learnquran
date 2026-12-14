@@ -57,13 +57,22 @@ void main() {
       }
       final expected = e.value.length / slots;
       for (var s = 0; s < slots; s++) {
-        expect(counts[s], greaterThanOrEqualTo(expected * 0.5),
-            reason: '${e.key} slot $s is starved: $counts');
-        expect(counts[s], lessThanOrEqualTo(expected * 1.5),
-            reason: '${e.key} slot $s is overloaded: $counts');
+        expect(
+          counts[s],
+          greaterThanOrEqualTo(expected * 0.5),
+          reason: '${e.key} slot $s is starved: $counts',
+        );
+        expect(
+          counts[s],
+          lessThanOrEqualTo(expected * 1.5),
+          reason: '${e.key} slot $s is overloaded: $counts',
+        );
       }
     }
-    expect(measured, greaterThan(0),
-        reason: 'no question kind had enough draws to measure');
+    expect(
+      measured,
+      greaterThan(0),
+      reason: 'no question kind had enough draws to measure',
+    );
   });
 }

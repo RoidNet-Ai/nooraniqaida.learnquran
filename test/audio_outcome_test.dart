@@ -10,10 +10,7 @@ import 'package:noorani_qaida/core/services/audio_service.dart';
 void main() {
   group('AudioService.outcomeFor', () {
     test('a run that finished on its own played', () {
-      expect(
-        AudioService.outcomeFor(superseded: false),
-        AudioOutcome.played,
-      );
+      expect(AudioService.outcomeFor(superseded: false), AudioOutcome.played);
     });
 
     test('a superseded run is interrupted, even without an error', () {
@@ -56,9 +53,6 @@ void main() {
       expect(message, isNotNull, reason: entry.key);
       expect(message, isNotEmpty, reason: entry.key);
     }
-    expect(
-      allStrings['en']!['audioFailOffline'],
-      isNot(contains('internet')),
-    );
+    expect(allStrings['en']!['audioFailOffline'], isNot(contains('internet')));
   });
 }

@@ -94,10 +94,9 @@ class AudioService {
   Future<AudioOutcome> playLessonSequence(
     List<String> spokenForms, {
     void Function(int index)? onItem,
-  }) => _playLessonAssets(
-    [for (final f in spokenForms) lessonAudioAsset(f)],
-    onItem: onItem,
-  );
+  }) => _playLessonAssets([
+    for (final f in spokenForms) lessonAudioAsset(f),
+  ], onItem: onItem);
 
   Future<AudioOutcome> _playLessonAssets(
     List<String> assets, {

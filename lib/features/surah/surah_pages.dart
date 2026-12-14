@@ -78,8 +78,13 @@ class _SurahListPageState extends ConsumerState<SurahListPage> {
                     final hafs = app.riwayah == 'hafs';
                     final total = hafs
                         ? s.ayahCount
-                        : QuranRepo.instance.ayahCountFor(app.riwayah, s.number);
-                    final read = hafs ? (app.ayahsRead[s.number]?.length ?? 0) : 0;
+                        : QuranRepo.instance.ayahCountFor(
+                            app.riwayah,
+                            s.number,
+                          );
+                    final read = hafs
+                        ? (app.ayahsRead[s.number]?.length ?? 0)
+                        : 0;
                     return ListTile(
                       leading: CircleAvatar(child: Text('${s.number}')),
                       title: Text(s.nameLatin),
@@ -239,7 +244,10 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
               icon: const Icon(Icons.quiz_outlined),
               onPressed: () => context.push(
                 '/quiz',
-                extra: QuizArgs('', surahWordQuestions(widget.number, Random())),
+                extra: QuizArgs(
+                  '',
+                  surahWordQuestions(widget.number, Random()),
+                ),
               ),
             )
           else if (info.hasStream)
@@ -260,154 +268,171 @@ class _SurahReaderPageState extends ConsumerState<SurahReaderPage> {
                   repo.pageForAyah(widget.number, widget.initialAyah ?? 1) ?? 1,
             )
           : ValueListenableBuilder<int?>(
-        valueListenable: AudioService.instance.playingGlobalAyah,
-        builder: (context, playing, _) => ListView(
-          padding: const EdgeInsets.all(12),
-          children: [
-          Text(
-            meta.nameAr,
-            textAlign: TextAlign.center,
-            style: AppText.arabic(34 * app.arabicScale, height: 2.3),
-          ),
-          if (other.isEmpty)
-            Text(
-              context.t('readProgress', {
-                'a': '${read.length}',
-                'n': '${meta.ayahCount}',
-              }),
-              textAlign: TextAlign.center,
-            )
-          else
-            Text(
-              '\u2066${info.nameEn}\u2069 \u00b7 \u2067${info.nameAr}\u2069 \u00b7 $count',
-              textAlign: TextAlign.center,
-            ),
-          _ReaderControls(
-            speed: app.playbackSpeed,
-            repeat: other.isEmpty ? app.repeatAyah : null,
-            onSpeed: (v) {
-              ref.read(appProvider.notifier).setPlaybackSpeed(v);
-              AudioService.instance.setSpeed(v);
-            },
-            onRepeat: (v) => ref.read(appProvider.notifier).setRepeatAyah(v),
-          ),
-          // The other riwayat's files carry no surah-opening bismillah: in
-          // their counting it is not part of ayah 1, so none is printed here.
-          if (showBismillah && other.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                basmalah,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                style: (repo.usesComplexText ? AppText.quran : AppText.arabic)(
-                  28 * app.arabicScale,
-                ),
-              ),
-            ),
-          for (var n = 1; n <= count; n++)
-            Card(
-              key: _ayahKeys.putIfAbsent(n, GlobalKey.new),
-              // The ayah being recited is tinted so the eye can follow it.
-              color: playing == QuranRepo.globalAyah(widget.number, n)
-                  ? AppColors.goldSoft.withValues(alpha: 0.55)
-                  : null,
-              child: Padding(
+              valueListenable: AudioService.instance.playingGlobalAyah,
+              builder: (context, playing, _) => ListView(
                 padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
+                children: [
+                  Text(
+                    meta.nameAr,
+                    textAlign: TextAlign.center,
+                    style: AppText.arabic(34 * app.arabicScale, height: 2.3),
+                  ),
+                  if (other.isEmpty)
                     Text(
-                      other.isEmpty
-                          ? repo.ayahDisplay(widget.number, n)
-                          : other[n - 1],
-                      textDirection: TextDirection.rtl,
-                      style: other.isEmpty
-                          ? (repo.usesComplexText
-                                ? AppText.quran
-                                : AppText.arabic)(30 * app.arabicScale)
-                          : AppText.quranRiwayah(
-                              info.fontFamily,
-                              30 * app.arabicScale,
-                            ),
+                      context.t('readProgress', {
+                        'a': '${read.length}',
+                        'n': '${meta.ayahCount}',
+                      }),
+                      textAlign: TextAlign.center,
+                    )
+                  else
+                    Text(
+                      '\u2066${info.nameEn}\u2069 \u00b7 \u2067${info.nameAr}\u2069 \u00b7 $count',
+                      textAlign: TextAlign.center,
                     ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            context.t('ayahNo', {'n': '$n'}),
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                  _ReaderControls(
+                    speed: app.playbackSpeed,
+                    repeat: other.isEmpty ? app.repeatAyah : null,
+                    onSpeed: (v) {
+                      ref.read(appProvider.notifier).setPlaybackSpeed(v);
+                      AudioService.instance.setSpeed(v);
+                    },
+                    onRepeat: (v) =>
+                        ref.read(appProvider.notifier).setRepeatAyah(v),
+                  ),
+                  // The other riwayat's files carry no surah-opening bismillah: in
+                  // their counting it is not part of ayah 1, so none is printed here.
+                  if (showBismillah && other.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        basmalah,
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: (repo.usesComplexText
+                            ? AppText.quran
+                            : AppText.arabic)(28 * app.arabicScale),
+                      ),
+                    ),
+                  for (var n = 1; n <= count; n++)
+                    Card(
+                      key: _ayahKeys.putIfAbsent(n, GlobalKey.new),
+                      // The ayah being recited is tinted so the eye can follow it.
+                      color: playing == QuranRepo.globalAyah(widget.number, n)
+                          ? AppColors.goldSoft.withValues(alpha: 0.55)
+                          : null,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              other.isEmpty
+                                  ? repo.ayahDisplay(widget.number, n)
+                                  : other[n - 1],
+                              textDirection: TextDirection.rtl,
+                              style: other.isEmpty
+                                  ? (repo.usesComplexText
+                                        ? AppText.quran
+                                        : AppText.arabic)(30 * app.arabicScale)
+                                  : AppText.quranRiwayah(
+                                      info.fontFamily,
+                                      30 * app.arabicScale,
+                                    ),
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    context.t('ayahNo', {'n': '$n'}),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                if (other.isEmpty) ...[
+                                  IconButton(
+                                    tooltip: context.t(
+                                      playing ==
+                                              QuranRepo.globalAyah(
+                                                widget.number,
+                                                n,
+                                              )
+                                          ? 'stopAudio'
+                                          : 'playAyah',
+                                    ),
+                                    icon: Icon(
+                                      playing ==
+                                              QuranRepo.globalAyah(
+                                                widget.number,
+                                                n,
+                                              )
+                                          ? Icons.stop_circle_outlined
+                                          : Icons.play_circle_outline,
+                                    ),
+                                    onPressed: () => _playFrom(n),
+                                  ),
+                                  IconButton(
+                                    tooltip: context.t('markRead'),
+                                    icon: Icon(
+                                      read.contains(n)
+                                          ? Icons.check_circle
+                                          : Icons.radio_button_unchecked,
+                                      color: read.contains(n)
+                                          ? AppColors.success
+                                          : null,
+                                    ),
+                                    onPressed: () {
+                                      final notifier = ref.read(
+                                        appProvider.notifier,
+                                      );
+                                      final wasRead = read.contains(n);
+                                      notifier.markAyah(
+                                        widget.number,
+                                        n,
+                                        !wasRead,
+                                      );
+                                      if (!wasRead) {
+                                        notifier.markLastRead(widget.number, n);
+                                      }
+                                    },
+                                  ),
+                                  IconButton(
+                                    tooltip: context.t(
+                                      app.isBookmarked(widget.number, n)
+                                          ? 'removeBookmark'
+                                          : 'bookmark',
+                                    ),
+                                    icon: Icon(
+                                      app.isBookmarked(widget.number, n)
+                                          ? Icons.bookmark
+                                          : Icons.bookmark_border,
+                                      color: app.isBookmarked(widget.number, n)
+                                          ? AppColors.gold
+                                          : null,
+                                    ),
+                                    onPressed: () => ref
+                                        .read(appProvider.notifier)
+                                        .toggleBookmark(widget.number, n),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ],
                         ),
-                        if (other.isEmpty) ...[
-                          IconButton(
-                            tooltip: context.t(
-                              playing == QuranRepo.globalAyah(widget.number, n)
-                                  ? 'stopAudio'
-                                  : 'playAyah',
-                            ),
-                            icon: Icon(
-                              playing == QuranRepo.globalAyah(widget.number, n)
-                                  ? Icons.stop_circle_outlined
-                                  : Icons.play_circle_outline,
-                            ),
-                            onPressed: () => _playFrom(n),
-                          ),
-                          IconButton(
-                            tooltip: context.t('markRead'),
-                            icon: Icon(
-                              read.contains(n)
-                                  ? Icons.check_circle
-                                  : Icons.radio_button_unchecked,
-                              color: read.contains(n) ? AppColors.success : null,
-                            ),
-                            onPressed: () {
-                              final notifier = ref.read(appProvider.notifier);
-                              final wasRead = read.contains(n);
-                              notifier.markAyah(widget.number, n, !wasRead);
-                              if (!wasRead) {
-                                notifier.markLastRead(widget.number, n);
-                              }
-                            },
-                          ),
-                          IconButton(
-                            tooltip: context.t(
-                              app.isBookmarked(widget.number, n)
-                                  ? 'removeBookmark'
-                                  : 'bookmark',
-                            ),
-                            icon: Icon(
-                              app.isBookmarked(widget.number, n)
-                                  ? Icons.bookmark
-                                  : Icons.bookmark_border,
-                              color: app.isBookmarked(widget.number, n)
-                                  ? AppColors.gold
-                                  : null,
-                            ),
-                            onPressed: () => ref
-                                .read(appProvider.notifier)
-                                .toggleBookmark(widget.number, n),
-                          ),
-                        ],
-                      ],
+                      ),
                     ),
-                  ],
-                ),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      other.isEmpty
+                          ? '${context.t(repo.usesComplexText ? 'textSourceKf' : 'textSource')}\n${context.t('readerWarn')}\n${repo.usesComplexText ? AppConfig.kfgqpcUrl : AppConfig.tanzilUrl}'
+                          : '${context.t('riwayahSource', {'r': info.nameEn, 'c': info.reciter})}\n${context.t('readerWarn')}',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              other.isEmpty
-                  ? '${context.t(repo.usesComplexText ? 'textSourceKf' : 'textSource')}\n${context.t('readerWarn')}\n${repo.usesComplexText ? AppConfig.kfgqpcUrl : AppConfig.tanzilUrl}'
-                  : '${context.t('riwayahSource', {'r': info.nameEn, 'c': info.reciter})}\n${context.t('readerWarn')}',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          ],
-        ),
-      ),
     );
   }
 }

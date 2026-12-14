@@ -14,7 +14,8 @@ const Map<String, String> idStrings = {
   'ob2Title': 'Berlatih setiap hari',
   'ob2Body': 'Kuis singkat, rangkaian harian, dan ulasan berjeda membantu huruf dan bunyi melekat.',
   'ob3Title': 'Lalu baca Quran',
-  'ob3Body': 'Baca surah dengan tulisan Utsmani dan dengarkan qari ayat demi ayat.',
+  'ob3Body':
+      'Baca surah dengan tulisan Utsmani dan dengarkan qari ayat demi ayat.',
   'start': 'Mulai',
   'skip': 'Lewati',
   'nextBtn': 'Lanjut',
@@ -140,13 +141,16 @@ const Map<String, String> idStrings = {
   'lesson3Title': 'Fathah: bunyi "a" pendek',
   'lesson3Note': 'Garis miring kecil di atas huruf memberinya bunyi "a" pendek. Baca setiap huruf dengan bunyinya ditambah "a".',
   'lesson4Title': 'Kasrah: bunyi "i" pendek',
-  'lesson4Note': 'Garis miring kecil di bawah huruf memberinya bunyi "i" pendek.',
+  'lesson4Note':
+      'Garis miring kecil di bawah huruf memberinya bunyi "i" pendek.',
   'lesson5Title': 'Dammah: bunyi "u" pendek',
-  'lesson5Note': 'Tanda melengkung kecil di atas huruf memberinya bunyi "u" pendek.',
+  'lesson5Note':
+      'Tanda melengkung kecil di atas huruf memberinya bunyi "u" pendek.',
   'lesson6Title': 'Menggabungkan tiga harakat',
   'lesson6Note': 'Baca tiap huruf dengan fathah, kasrah, dan dammah bergantian. Ini membangun kecepatan.',
   'lesson7Title': 'Tanwin: akhiran "n"',
-  'lesson7Note': 'Tanda ganda di akhir kata menambah bunyi "n": "an", "in", atau "un".',
+  'lesson7Note':
+      'Tanda ganda di akhir kata menambah bunyi "n": "an", "in", atau "un".',
   'lesson8Title': 'Alif kecil: alif berdiri yang kecil',
   'lesson8Note': 'Tanda tegak kecil memanjangkan vokal. Tahan sekitar dua kali lebih lama dari vokal pendek.',
   'lesson9Title': 'Mad: vokal panjang',
@@ -188,7 +192,8 @@ const Map<String, String> idStrings = {
   'msaThings': 'Benda sehari-hari',
   'ruleIdhhar': 'Izhar',
   'ruleIdhharCard': 'Izhar (jelas)',
-  'ruleIdhharBody': 'Bacalah nun dengan jelas tanpa dilebur sebelum huruf tenggorokan.',
+  'ruleIdhharBody':
+      'Bacalah nun dengan jelas tanpa dilebur sebelum huruf tenggorokan.',
   'ruleIdgham': 'Idgham',
   'ruleIdghamCard': 'Idgham (melebur)',
   'ruleIdghamBody': 'Lebur nun ke huruf berikutnya: dengan dengung sebelum ya, nun, mim, waw, dan tanpa dengung sebelum lam dan ra.',
@@ -199,7 +204,8 @@ const Map<String, String> idStrings = {
   'ruleIkhfaCard': 'Ikhfa (menyamarkan)',
   'ruleIkhfaBody': 'Sebelum lima belas huruf lainnya, samarkan nun dalam dengung ringan dan siapkan lidah untuk huruf berikutnya.',
   'ruleMeemIkhfa': 'Mim: ikhfa syafawi',
-  'ruleMeemIkhfaBody': 'Sebelum ba, samarkan mim dengan dengung, bibir saling menempel ringan.',
+  'ruleMeemIkhfaBody':
+      'Sebelum ba, samarkan mim dengan dengung, bibir saling menempel ringan.',
   'ruleMeemIdgham': 'Mim: idgham syafawi',
   'ruleMeemIdghamBody': 'Sebelum mim lain, lebur keduanya menjadi satu mim bertasydid dengan dengung.',
   'ruleMeemIdhhar': 'Mim: izhar syafawi',
@@ -218,10 +224,12 @@ const Map<String, String> idStrings = {
   'hint_saad': '"s" tebal: ucapkan dengan lidah terangkat dan mulut terisi.',
   'hint_daad': '"d" tebal: lidah terangkat dan bunyi penuh.',
   'hint_taa2': '"t" tebal: ucapkan dengan lidah terangkat, tidak seperti ta (ت) yang ringan.',
-  'hint_zaa2': '"dh" tebal: seperti dzal (ذ) tetapi lidah terangkat dan mulut terisi.',
+  'hint_zaa2':
+      '"dh" tebal: seperti dzal (ذ) tetapi lidah terangkat dan mulut terisi.',
   'hint_ayn': 'Bunyi yang keluar dengan menekan tenggorokan. Tidak ada padanannya, dengarkan dari guru.',
   'hint_ghayn': 'Seperti "r" yang digarau, mirip "r" bahasa Prancis.',
-  'hint_qaaf': '"k" yang keluar dari tenggorokan dalam, lebih ke belakang dari kaf (ك).',
+  'hint_qaaf':
+      '"k" yang keluar dari tenggorokan dalam, lebih ke belakang dari kaf (ك).',
   'themeSystem': 'Sistem',
   'version': 'Versi {v}',
   'showMore': 'Tampilkan lagi',
@@ -234,10 +242,12 @@ const Map<String, String> idStrings = {
   'renewTerms': 'Paket tahunan diperpanjang otomatis sampai Anda membatalkan. Pembayaran ditagih ke akun toko Anda. Batalkan kapan saja di pengaturan akun toko; akses berlanjut sampai akhir periode berbayar. Seumur hidup adalah pembelian sekali.',
   'subscribe': 'Lanjutkan',
   'reminderTitle': 'Pengingat harian',
-  'reminderSubtitle': 'Opsional. Izin notifikasi diminta saat kamu mengaktifkannya.',
+  'reminderSubtitle':
+      'Opsional. Izin notifikasi diminta saat kamu mengaktifkannya.',
   'reminderTime': 'Waktu pengingat',
   'reminderNotifTitle': 'Waktunya belajar',
-  'reminderNotifBody': 'Pelajaran singkat Qaidah Nuraniyah menunggumu hari ini.',
+  'reminderNotifBody':
+      'Pelajaran singkat Qaidah Nuraniyah menunggumu hari ini.',
   'reminderChannel': 'Pengingat belajar',
   'reminderDenied': 'Notifikasi tidak diizinkan, jadi pengingat tetap mati.',
   'close': 'Tutup',
@@ -275,7 +285,8 @@ const Map<String, String> idStrings = {
   'lesson19Title': 'Huruf yang mirip',
   'lesson19Note': 'Huruf yang mirip berbeda pada titiknya. Baca tiap kelompok perlahan dan perhatikan bedanya.',
   'lesson20Title': 'Vokal pendek dalam kata',
-  'lesson20Note': 'Kata utuh hanya dengan vokal pendek: a, i, u. Baca per suku kata.',
+  'lesson20Note':
+      'Kata utuh hanya dengan vokal pendek: a, i, u. Baca per suku kata.',
   'lesson21Title': 'Tanwin dalam kata',
   'lesson21Note': 'Kata berakhiran -an, -in, -un. Tanwin dibaca sebagai bunyi n yang jelas.',
   'lesson22Title': 'Vokal panjang dalam kata',
@@ -287,7 +298,8 @@ const Map<String, String> idStrings = {
   'lesson25Title': 'Ta marbutah dan alif maqsurah',
   'lesson25Note': 'Kata berakhiran ة atau ى. ى di akhir dibaca aa panjang.',
   'lesson26Title': 'Kata syamsiah dan qamariah',
-  'lesson26Note': 'Sebelum huruf syamsiah lam al- tidak dibaca; sebelum qamariah dibaca.',
+  'lesson26Note':
+      'Sebelum huruf syamsiah lam al- tidak dibaca; sebelum qamariah dibaca.',
   'lesson27Title': 'Nun sukun dalam frasa',
   'lesson27Note': 'Nun sukun dan tanwin sebelum huruf berikutnya: izhar, idgham, iqlab, ikhfa.',
   'lesson28Title': 'Mim sukun dalam frasa',
@@ -295,13 +307,16 @@ const Map<String, String> idStrings = {
   'lesson29Title': 'Membaca dua kata bersama',
   'lesson29Note': 'Frasa pendek dari Al-Qur\'an, dibaca dalam satu napas.',
   'lesson30Title': 'Membaca Al-Fatihah',
-  'lesson30Note': 'Surah pembuka, ayat demi ayat. Dengarkan, lalu baca keras-keras.',
+  'lesson30Note':
+      'Surah pembuka, ayat demi ayat. Dengarkan, lalu baca keras-keras.',
   'lesson31Title': 'Membaca Al-Ikhlas, Al-Falaq, An-Nas',
-  'lesson31Note': 'Tiga surah pendek, ayat demi ayat. Dengarkan, lalu baca keras-keras.',
+  'lesson31Note':
+      'Tiga surah pendek, ayat demi ayat. Dengarkan, lalu baca keras-keras.',
   'lesson32Title': 'Membaca Al-Kautsar, Al-\'Asr, An-Nasr',
   'lesson32Note': 'Tiga surah pendek lagi, ayat demi ayat.',
   'lesson33Title': 'Membaca Al-Fil',
-  'lesson33Note': 'Surah Al-Fil, ayat demi ayat. Dengarkan, lalu baca keras-keras.',
+  'lesson33Note':
+      'Surah Al-Fil, ayat demi ayat. Dengarkan, lalu baca keras-keras.',
   'lesson34Title': 'Pemeriksaan akhir',
   'lesson34Note': 'Pengulangan campuran semua pelajaran latihan. Sekarang Anda bisa membaca — lanjutkan dengan pembaca Al-Qur\'an.',
 };

@@ -114,11 +114,7 @@ class SettingsPage extends ConsumerWidget {
                   value: value,
                   label: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      context.t(key),
-                      maxLines: 1,
-                      softWrap: false,
-                    ),
+                    child: Text(context.t(key), maxLines: 1, softWrap: false),
                   ),
                 ),
             ],

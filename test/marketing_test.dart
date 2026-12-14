@@ -43,7 +43,9 @@ Future<void> _fonts() async {
   ]);
 }
 
-String _font(String lang) => (lang == 'ar' || lang == 'ur') ? 'Almarai' : (lang == 'bn' ? 'NotoSansBengali' : 'NotoSans');
+String _font(String lang) => (lang == 'ar' || lang == 'ur')
+    ? 'Almarai'
+    : (lang == 'bn' ? 'NotoSansBengali' : 'NotoSans');
 
 Future<ui.Image> _decode(WidgetTester tester, String path) async {
   return (await tester.runAsync(() async {
@@ -52,7 +54,12 @@ Future<ui.Image> _decode(WidgetTester tester, String path) async {
   }))!;
 }
 
-Future<void> _save(WidgetTester tester, GlobalKey key, String path, double ratio) async {
+Future<void> _save(
+  WidgetTester tester,
+  GlobalKey key,
+  String path,
+  double ratio,
+) async {
   final ro = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final img = await ro.toImage(pixelRatio: ratio);
@@ -66,8 +73,9 @@ Future<void> _save(WidgetTester tester, GlobalKey key, String path, double ratio
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(_fonts);
-  final spec = jsonDecode(File('test/marketing.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final spec = jsonDecode(
+    File('test/marketing.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   const only = String.fromEnvironment('LANGS');
 
   for (final lang in (spec['langs'] as List).cast<String>()) {
@@ -131,7 +139,10 @@ void main() {
                               borderRadius: BorderRadius.circular(34),
                               border: Border.all(color: _gold, width: 3),
                               boxShadow: const [
-                                BoxShadow(blurRadius: 30, color: Color(0x66000000)),
+                                BoxShadow(
+                                  blurRadius: 30,
+                                  color: Color(0x66000000),
+                                ),
                               ],
                             ),
                             clipBehavior: Clip.antiAlias,

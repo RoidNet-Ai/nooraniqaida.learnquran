@@ -201,18 +201,25 @@ class AppStore extends Notifier<AppState> {
     final theme = _prefs.getString('themeCode') ?? 'system';
     final text = _prefs.getDouble('textScale') ?? 1.0;
     final arabic = _prefs.getDouble('arabicScale') ?? 1.0;
-    final cleanLang =
-        (lang == 'system' || supportedLangCodes.contains(lang)) ? lang : 'system';
+    final cleanLang = (lang == 'system' || supportedLangCodes.contains(lang))
+        ? lang
+        : 'system';
     final cleanTheme = themeCodes.contains(theme) ? theme : 'system';
     final cleanText = _snap(text, textScaleMin, textScaleStep, textScaleMax);
-    final cleanArabic =
-        _snap(arabic, arabicScaleMin, arabicScaleStep, arabicScaleMax);
+    final cleanArabic = _snap(
+      arabic,
+      arabicScaleMin,
+      arabicScaleStep,
+      arabicScaleMax,
+    );
     final view = _prefs.getString('readerView') ?? 'ayahs';
     final cleanView = view == 'pages' ? 'pages' : 'ayahs';
     if (cleanView != view) _prefs.setString('readerView', cleanView);
     final storedSurah = _prefs.getInt('lastSurah') ?? 0;
     final storedAyah = _prefs.getInt('lastAyah') ?? 0;
-    final cleanSurah = (storedSurah >= 1 && storedSurah <= 114) ? storedSurah : 0;
+    final cleanSurah = (storedSurah >= 1 && storedSurah <= 114)
+        ? storedSurah
+        : 0;
     final cleanAyah = cleanSurah == 0 ? 0 : (storedAyah >= 1 ? storedAyah : 1);
     final marks = <String>{};
     for (final m in _prefs.getStringList('bookmarks') ?? const <String>[]) {
@@ -359,9 +366,7 @@ class AppStore extends Notifier<AppState> {
         final y = b.split(':').map(int.parse).toList();
         return x[0] != y[0] ? x[0] - y[0] : x[1] - y[1];
       });
-    return [
-      for (final k in keys) k.split(':').map(int.parse).toList(),
-    ];
+    return [for (final k in keys) k.split(':').map(int.parse).toList()];
   }
 
   /// Switches the reader text. The text is loaded before the setting changes,

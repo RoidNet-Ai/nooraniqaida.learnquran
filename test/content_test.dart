@@ -25,7 +25,10 @@ void main() {
       for (final e in allStrings['en']!.entries) {
         final want = re.allMatches(e.value).map((m) => m.group(0)).toSet();
         for (final l in allStrings.entries) {
-          final got = re.allMatches(l.value[e.key]!).map((m) => m.group(0)).toSet();
+          final got = re
+              .allMatches(l.value[e.key]!)
+              .map((m) => m.group(0))
+              .toSet();
           expect(got, want, reason: '${l.key}:${e.key}');
         }
       }
@@ -38,7 +41,11 @@ void main() {
         if (f is! File || !f.path.endsWith('.dart')) continue;
         if (f.path.contains('l10n')) continue;
         for (final m in re.allMatches(f.readAsStringSync())) {
-          expect(en.containsKey(m.group(1)), true, reason: '${f.path} ${m.group(1)}');
+          expect(
+            en.containsKey(m.group(1)),
+            true,
+            reason: '${f.path} ${m.group(1)}',
+          );
         }
       }
     });
@@ -91,7 +98,11 @@ void main() {
       expect(r.vocab.isNotEmpty, true);
       for (final v in r.vocab) {
         for (final l in supportedLangCodes) {
-          expect(v.gloss[l]?.isNotEmpty ?? false, true, reason: '${v.word.text} $l');
+          expect(
+            v.gloss[l]?.isNotEmpty ?? false,
+            true,
+            reason: '${v.word.text} $l',
+          );
         }
       }
     });
@@ -109,7 +120,10 @@ void main() {
           expect(texts.length, q.choices.length, reason: 'dupes in ${q.id}');
         }
       }
-      expect(wordReadingQuestions(r.frequent.take(100).toList(), rnd), isNotEmpty);
+      expect(
+        wordReadingQuestions(r.frequent.take(100).toList(), rnd),
+        isNotEmpty,
+      );
       expect(vocabQuestions(r.vocab, 'en', rnd), isNotEmpty);
     });
   });

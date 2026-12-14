@@ -78,7 +78,11 @@ void main() {
     );
     // Wait for the splash to hand over to the learn tab, so its delayed
     // navigation cannot override the routes below.
-    for (var i = 0; i < 40 && find.byType(SplashPage).evaluate().isNotEmpty; i++) {
+    for (
+      var i = 0;
+      i < 40 && find.byType(SplashPage).evaluate().isNotEmpty;
+      i++
+    ) {
       await settle(tester, 250);
     }
     expect(find.byType(SplashPage), findsNothing);

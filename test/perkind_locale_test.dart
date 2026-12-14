@@ -20,8 +20,11 @@ import 'package:noorani_qaida/data/quran_repo.dart';
 String shown(Choice c, Map<String, String> table) =>
     c.kind == Kind.key ? (table[c.text] ?? c.text) : c.text;
 
-String verdict(String label, List<Question> qs,
-    [Map<String, String> table = enStrings]) {
+String verdict(
+  String label,
+  List<Question> qs, [
+  Map<String, String> table = enStrings,
+]) {
   var uniq = 0, longest = 0, slots = 0;
   for (final q in qs) {
     if (q.choices.length < 3) continue;
@@ -39,7 +42,8 @@ String verdict(String label, List<Question> qs,
   final ceiling = max(1.5 * chance, chance + 3 * sd);
   final floor = min(0.5 * chance, chance - 3 * sd);
   final obs = longest / n;
-  final line = '$label n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
+  final line =
+      '$label n=$n chance=${(chance * 100).toStringAsFixed(1)}% '
       'ceiling=${(ceiling * 100).toStringAsFixed(1)}% '
       'observed=${(obs * 100).toStringAsFixed(1)}% = '
       '${(obs / chance).toStringAsFixed(2)}x chance';
@@ -48,7 +52,6 @@ String verdict(String label, List<Question> qs,
   if (uniq / n >= 0.5 && obs < floor) return 'RED-FLOOR $line';
   return 'PASS $line';
 }
-
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -45,7 +45,8 @@ const Map<String, String> frStrings = {
   'qLetterName': 'Quel est le nom de cette lettre ?',
   'qWhichLetter': 'Quelle est cette lettre ?',
   'qNoonRule': 'Quelle règle s\'applique après noun sakina ou tanwin quand cette lettre suit ?',
-  'qMeemRule': 'Quelle règle s\'applique après mim sakina quand cette lettre suit ?',
+  'qMeemRule':
+      'Quelle règle s\'applique après mim sakina quand cette lettre suit ?',
   'qSunMoon': 'Que devient le lam de « al » devant cette lettre ?',
   'qMeaning': 'Que signifie ce mot ?',
   'qWhichWord': 'Quel mot a ce sens ?',
@@ -126,7 +127,8 @@ const Map<String, String> frStrings = {
   'restore': 'Restaurer les achats',
   'restoreDone': 'Achats restaurés',
   'restoreNone': 'Aucun achat antérieur trouvé',
-  'storeUnavailable': 'Les achats ne sont pas disponibles pour le moment. Réessayez plus tard.',
+  'storeUnavailable':
+      'Les achats ne sont pas disponibles pour le moment. Réessayez plus tard.',
   'purchaseFailed': 'L\'achat n\'a pas abouti',
   'purchaseDone': 'Merci. Pro est activé.',
   'later': 'Plus tard',
@@ -140,7 +142,8 @@ const Map<String, String> frStrings = {
   'lesson3Title': 'Fatha : le « a » bref',
   'lesson3Note': 'Un petit trait oblique au-dessus d\'une lettre lui donne le son « a » bref. Lisez chaque lettre avec son son suivi de « a ».',
   'lesson4Title': 'Kasra : le « i » bref',
-  'lesson4Note': 'Un petit trait oblique sous une lettre lui donne le son « i » bref.',
+  'lesson4Note':
+      'Un petit trait oblique sous une lettre lui donne le son « i » bref.',
   'lesson5Title': 'Damma : le « ou » bref',
   'lesson5Note': 'Un petit signe recourbé au-dessus d\'une lettre lui donne le son « ou » bref.',
   'lesson6Title': 'Mélanger les trois voyelles',
@@ -178,7 +181,8 @@ const Map<String, String> frStrings = {
   'developerCard': 'Créé par RoidNet',
   'visitWebsite': 'Visiter notre site',
   'msaTitle': 'Arabe pour débuter',
-  'msaSub': 'Mots du quotidien en arabe standard moderne, entièrement vocalisés',
+  'msaSub':
+      'Mots du quotidien en arabe standard moderne, entièrement vocalisés',
   'msaNote': 'Liste provisoire. Un locuteur natif devrait la relire.',
   'msaGreetings': 'Salutations et expressions',
   'msaPronouns': 'Pronoms',
@@ -201,7 +205,8 @@ const Map<String, String> frStrings = {
   'ruleMeemIkhfa': 'Mim : ikhfa labial',
   'ruleMeemIkhfaBody': 'Devant baa, dissimulez le mim avec une nasalisation, lèvres légèrement jointes.',
   'ruleMeemIdgham': 'Mim : idgham labial',
-  'ruleMeemIdghamBody': 'Devant un autre mim, fusionnez les deux en un mim doublé nasalisé.',
+  'ruleMeemIdghamBody':
+      'Devant un autre mim, fusionnez les deux en un mim doublé nasalisé.',
   'ruleMeemIdhhar': 'Mim : idhhar labial',
   'ruleMeemIdhharBody': 'Devant toute autre lettre, prononcez clairement le mim. Soyez attentif devant waw et faa.',
   'ruleSun': 'Lettres solaires',
@@ -217,11 +222,14 @@ const Map<String, String> frStrings = {
   'hint_raa': 'Un battement ou roulement rapide de la pointe de la langue, comme dans l\'espagnol « pero ».',
   'hint_saad': 'Un « s » emphatique : langue relevée, bouche pleine.',
   'hint_daad': 'Un « d » emphatique : langue relevée, son plein.',
-  'hint_taa2': 'Un « t » emphatique : langue relevée, pas comme le taa léger (ت).',
-  'hint_zaa2': 'Un « dh » emphatique : comme dhaal (ذ), langue relevée, bouche pleine.',
+  'hint_taa2':
+      'Un « t » emphatique : langue relevée, pas comme le taa léger (ت).',
+  'hint_zaa2':
+      'Un « dh » emphatique : comme dhaal (ذ), langue relevée, bouche pleine.',
   'hint_ayn': 'Un son produit en serrant la gorge. Sans équivalent en français : écoutez un enseignant.',
   'hint_ghayn': 'Comme un « r » grasseyé du fond de la gorge.',
-  'hint_qaaf': 'Un « k » produit au fond de la gorge, plus en arrière que kaaf (ك).',
+  'hint_qaaf':
+      'Un « k » produit au fond de la gorge, plus en arrière que kaaf (ك).',
   'themeSystem': 'Système',
   'version': 'Version {v}',
   'showMore': 'Afficher plus',
@@ -237,9 +245,11 @@ const Map<String, String> frStrings = {
   'reminderSubtitle': 'Facultatif. L\'autorisation de notification est demandée à l\'activation.',
   'reminderTime': 'Heure du rappel',
   'reminderNotifTitle': 'C\'est l\'heure d\'étudier',
-  'reminderNotifBody': 'Une courte leçon de Qaida Nourania vous attend aujourd\'hui.',
+  'reminderNotifBody':
+      'Une courte leçon de Qaida Nourania vous attend aujourd\'hui.',
   'reminderChannel': 'Rappels d\'étude',
-  'reminderDenied': 'Les notifications ne sont pas autorisées, le rappel reste désactivé.',
+  'reminderDenied':
+      'Les notifications ne sont pas autorisées, le rappel reste désactivé.',
   'close': 'Fermer',
   'playSurah': 'Écouter la sourate',
   'pwAFree': 'Affichées',
@@ -265,10 +275,12 @@ const Map<String, String> frStrings = {
   'bookmarks': 'Signets',
   'bookmark': 'Ajouter un signet',
   'removeBookmark': 'Retirer le signet',
-  'noBookmarks': 'Aucun signet pour l\'instant. Touchez l\'icône de signet sur un verset.',
+  'noBookmarks':
+      'Aucun signet pour l\'instant. Touchez l\'icône de signet sur un verset.',
   'pageView': 'Pages',
   'ayahView': 'Liste des versets',
-  'pageViewUnavailable': 'L\'affichage par pages n\'est pas disponible pour ce texte.',
+  'pageViewUnavailable':
+      'L\'affichage par pages n\'est pas disponible pour ce texte.',
   'qWhichReading': 'Lequel se lit ainsi ?',
   'lesson18Title': 'Lettres liées dans les mots',
   'lesson18Note': 'Les lettres se lient dans les vrais mots. Touchez un mot pour l\'entendre, puis lisez-le.',
@@ -277,9 +289,11 @@ const Map<String, String> frStrings = {
   'lesson20Title': 'Voyelles courtes dans les mots',
   'lesson20Note': 'Des mots entiers avec seulement les voyelles courtes : a, i, ou. Lisez syllabe par syllabe.',
   'lesson21Title': 'Tanwin dans les mots',
-  'lesson21Note': 'Mots finissant en -an, -in, -oun. Le tanwin se lit comme un n clair.',
+  'lesson21Note':
+      'Mots finissant en -an, -in, -oun. Le tanwin se lit comme un n clair.',
   'lesson22Title': 'Voyelles longues dans les mots',
-  'lesson22Note': 'Le madd dans les vrais mots : allongez les sons aa, ii et ou.',
+  'lesson22Note':
+      'Le madd dans les vrais mots : allongez les sons aa, ii et ou.',
   'lesson23Title': 'Soukoun et chadda dans les mots',
   'lesson23Note': 'Syllabes fermées et lettres doublées dans les vrais mots.',
   'lesson24Title': 'Hamza sur ses supports',
@@ -301,7 +315,8 @@ const Map<String, String> frStrings = {
   'lesson32Title': 'Lire Al-Kawthar, Al-Asr, An-Nasr',
   'lesson32Note': 'Trois autres courtes sourates, verset par verset.',
   'lesson33Title': 'Lire Al-Fil',
-  'lesson33Note': 'La sourate Al-Fil, verset par verset. Écoutez, puis lisez à voix haute.',
+  'lesson33Note':
+      'La sourate Al-Fil, verset par verset. Écoutez, puis lisez à voix haute.',
   'lesson34Title': 'Contrôle final',
   'lesson34Note': 'Révision mélangée de toutes les leçons d\'entraînement. Vous savez lire — continuez avec le lecteur du Coran.',
 };

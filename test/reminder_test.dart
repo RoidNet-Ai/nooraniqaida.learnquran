@@ -4,12 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('reminder is off by default and stays off without permission',
-      (tester) async {
+  testWidgets('reminder is off by default and stays off without permission', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(
+      MaterialApp(
         locale: const Locale('en'),
-        home: const Scaffold(body: ReminderTile())));
+        home: const Scaffold(body: ReminderTile()),
+      ),
+    );
     await tester.pumpAndSettle();
     final sw = find.byKey(const Key('reminder_switch'));
     expect(tester.widget<SwitchListTile>(sw).value, isFalse);

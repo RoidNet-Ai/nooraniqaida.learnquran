@@ -33,7 +33,8 @@ const Map<String, String> deStrings = {
   'finish': 'Fertig',
   'result': 'Ergebnis',
   'resultPass': 'Gut gemacht. Diese Lektion ist abgeschlossen.',
-  'resultRetry': 'Noch nicht 70 %. Lies die Lektion noch einmal und versuche es erneut.',
+  'resultRetry':
+      'Noch nicht 70 %. Lies die Lektion noch einmal und versuche es erneut.',
   'done': 'Fertig',
   'again': 'Nochmal',
   'tryAgainLater': 'Diese Frage kommt in deiner Wiederholung wieder.',
@@ -45,7 +46,8 @@ const Map<String, String> deStrings = {
   'qLetterName': 'Wie heißt dieser Buchstabe?',
   'qWhichLetter': 'Welcher Buchstabe ist das?',
   'qNoonRule': 'Welche Regel gilt nach Nun sakinah oder Tanwin, wenn dieser Buchstabe folgt?',
-  'qMeemRule': 'Welche Regel gilt nach Mim sakinah, wenn dieser Buchstabe folgt?',
+  'qMeemRule':
+      'Welche Regel gilt nach Mim sakinah, wenn dieser Buchstabe folgt?',
   'qSunMoon': 'Was geschieht mit dem Lam von „al“ vor diesem Buchstaben?',
   'qMeaning': 'Was bedeutet dieses Wort?',
   'qWhichWord': 'Welches Wort hat diese Bedeutung?',
@@ -82,8 +84,10 @@ const Map<String, String> deStrings = {
   'meccan': 'Mekkanisch',
   'medinan': 'Medinensisch',
   'playAyah': 'Diesen Vers abspielen',
-  'audioFail': 'Audio konnte nicht abgespielt werden. Prüfe deine Internetverbindung.',
-  'audioFailOffline': 'Audio konnte nicht abgespielt werden. Bitte versuche es erneut.',
+  'audioFail':
+      'Audio konnte nicht abgespielt werden. Prüfe deine Internetverbindung.',
+  'audioFailOffline':
+      'Audio konnte nicht abgespielt werden. Bitte versuche es erneut.',
   'markRead': 'Als gelesen markieren',
   'readProgress': '{a} von {n} Versen gelesen',
   'ayahNo': 'Vers {n}',
@@ -126,7 +130,8 @@ const Map<String, String> deStrings = {
   'restore': 'Käufe wiederherstellen',
   'restoreDone': 'Käufe wiederhergestellt',
   'restoreNone': 'Kein früherer Kauf gefunden',
-  'storeUnavailable': 'Käufe sind gerade nicht verfügbar. Versuche es später erneut.',
+  'storeUnavailable':
+      'Käufe sind gerade nicht verfügbar. Versuche es später erneut.',
   'purchaseFailed': 'Der Kauf wurde nicht abgeschlossen',
   'purchaseDone': 'Danke. Pro ist aktiv.',
   'later': 'Später',
@@ -146,7 +151,8 @@ const Map<String, String> deStrings = {
   'lesson6Title': 'Die drei Vokale mischen',
   'lesson6Note': 'Lies jeden Buchstaben nacheinander mit Fatha, Kasra und Damma. Das bringt Tempo.',
   'lesson7Title': 'Tanwin: die „n“-Endung',
-  'lesson7Note': 'Doppelte Zeichen am Wortende fügen ein „n“ an: „an“, „in“ oder „un“.',
+  'lesson7Note':
+      'Doppelte Zeichen am Wortende fügen ein „n“ an: „an“, „in“ oder „un“.',
   'lesson8Title': 'Dolch-Alif: das kleine stehende Alif',
   'lesson8Note': 'Ein kleines aufrechtes Zeichen dehnt den Vokal. Halte ihn etwa doppelt so lang wie einen kurzen Vokal.',
   'lesson9Title': 'Madd: lange Vokale',
@@ -174,7 +180,8 @@ const Map<String, String> deStrings = {
   'feedbackSend': 'Senden',
   'feedbackCancel': 'Abbrechen',
   'feedbackSent': 'Danke, deine Nachricht wurde gesendet.',
-  'feedbackFailed': 'Senden nicht möglich. Prüfe die Verbindung und versuche es erneut.',
+  'feedbackFailed':
+      'Senden nicht möglich. Prüfe die Verbindung und versuche es erneut.',
   'developerCard': 'Entwickelt von RoidNet',
   'visitWebsite': 'Unsere Website besuchen',
   'msaTitle': 'Arabisch für den Start',
@@ -188,7 +195,8 @@ const Map<String, String> deStrings = {
   'msaThings': 'Alltagsdinge',
   'ruleIdhhar': 'Izhar',
   'ruleIdhharCard': 'Izhar (deutlich)',
-  'ruleIdhharBody': 'Sprich das Nun vor Kehlbuchstaben deutlich, ohne Verschmelzung.',
+  'ruleIdhharBody':
+      'Sprich das Nun vor Kehlbuchstaben deutlich, ohne Verschmelzung.',
   'ruleIdgham': 'Idgham',
   'ruleIdghamCard': 'Idgham (Verschmelzung)',
   'ruleIdghamBody': 'Verschmelze das Nun mit dem folgenden Buchstaben: mit Nasalklang vor Yaa, Nun, Mim und Waw, ohne ihn vor Lam und Raa.',
@@ -199,7 +207,8 @@ const Map<String, String> deStrings = {
   'ruleIkhfaCard': 'Ikhfa\' (Verbergen)',
   'ruleIkhfaBody': 'Vor den übrigen fünfzehn Buchstaben verbirg das Nun in einem leichten Nasalklang und bereite die Zunge auf den nächsten Buchstaben vor.',
   'ruleMeemIkhfa': 'Mim: labiales Ikhfa',
-  'ruleMeemIkhfaBody': 'Vor Baa verbirg das Mim mit Nasalklang, die Lippen leicht geschlossen.',
+  'ruleMeemIkhfaBody':
+      'Vor Baa verbirg das Mim mit Nasalklang, die Lippen leicht geschlossen.',
   'ruleMeemIdgham': 'Mim: labiales Idgham',
   'ruleMeemIdghamBody': 'Vor einem weiteren Mim verschmelze beide zu einem verdoppelten Mim mit Nasalklang.',
   'ruleMeemIdhhar': 'Mim: labiales Idhhar',
@@ -237,9 +246,11 @@ const Map<String, String> deStrings = {
   'reminderSubtitle': 'Optional. Die Benachrichtigungserlaubnis wird beim Einschalten abgefragt.',
   'reminderTime': 'Erinnerungszeit',
   'reminderNotifTitle': 'Zeit zum Lernen',
-  'reminderNotifBody': 'Eine kurze Lektion der Nuraniya-Kaida wartet heute auf dich.',
+  'reminderNotifBody':
+      'Eine kurze Lektion der Nuraniya-Kaida wartet heute auf dich.',
   'reminderChannel': 'Lernerinnerungen',
-  'reminderDenied': 'Benachrichtigungen sind nicht erlaubt, die Erinnerung bleibt aus.',
+  'reminderDenied':
+      'Benachrichtigungen sind nicht erlaubt, die Erinnerung bleibt aus.',
   'close': 'Schließen',
   'playSurah': 'Sure abspielen',
   'pwAFree': 'Wird angezeigt',
@@ -275,17 +286,22 @@ const Map<String, String> deStrings = {
   'lesson19Title': 'Ähnliche Buchstaben',
   'lesson19Note': 'Ähnliche Buchstaben unterscheiden sich durch ihre Punkte. Lies jede Gruppe langsam.',
   'lesson20Title': 'Kurze Vokale in Wörtern',
-  'lesson20Note': 'Ganze Wörter nur mit kurzen Vokalen: a, i, u. Lies Silbe für Silbe.',
+  'lesson20Note':
+      'Ganze Wörter nur mit kurzen Vokalen: a, i, u. Lies Silbe für Silbe.',
   'lesson21Title': 'Tanwin in Wörtern',
-  'lesson21Note': 'Wörter mit der Endung -an, -in, -un. Tanwin wird als klares n gelesen.',
+  'lesson21Note':
+      'Wörter mit der Endung -an, -in, -un. Tanwin wird als klares n gelesen.',
   'lesson22Title': 'Lange Vokale in Wörtern',
-  'lesson22Note': 'Madd in echten Wörtern: halte die langen aa-, ii- und uu-Laute.',
+  'lesson22Note':
+      'Madd in echten Wörtern: halte die langen aa-, ii- und uu-Laute.',
   'lesson23Title': 'Sukun und Schadda in Wörtern',
-  'lesson23Note': 'Geschlossene Silben und verdoppelte Buchstaben in echten Wörtern.',
+  'lesson23Note':
+      'Geschlossene Silben und verdoppelte Buchstaben in echten Wörtern.',
   'lesson24Title': 'Hamza auf seinen Trägern',
   'lesson24Note': 'Hamza sitzt auf Alif, Waw oder Ya oder steht allein. Lies es als klaren Stopp.',
   'lesson25Title': 'Ta marbuta und Alif maqsura',
-  'lesson25Note': 'Wörter mit ة oder ى am Ende. Das ى am Ende wird als langes aa gelesen.',
+  'lesson25Note':
+      'Wörter mit ة oder ى am Ende. Das ى am Ende wird als langes aa gelesen.',
   'lesson26Title': 'Sonnen- und Mondwörter',
   'lesson26Note': 'Vor Sonnenbuchstaben ist das Lam von al- stumm; vor Mondbuchstaben wird es gelesen.',
   'lesson27Title': 'Nun sakina in Phrasen',
@@ -295,9 +311,11 @@ const Map<String, String> deStrings = {
   'lesson29Title': 'Zwei Wörter zusammen lesen',
   'lesson29Note': 'Kurze Phrasen aus dem Koran, in einem Atem gelesen.',
   'lesson30Title': 'Al-Fatiha lesen',
-  'lesson30Note': 'Die Eröffnungssure, Vers für Vers. Höre zu und lies dann laut.',
+  'lesson30Note':
+      'Die Eröffnungssure, Vers für Vers. Höre zu und lies dann laut.',
   'lesson31Title': 'Al-Ikhlas, Al-Falaq, An-Nas lesen',
-  'lesson31Note': 'Drei kurze Suren, Vers für Vers. Höre zu und lies dann laut.',
+  'lesson31Note':
+      'Drei kurze Suren, Vers für Vers. Höre zu und lies dann laut.',
   'lesson32Title': 'Al-Kawthar, Al-Asr, An-Nasr lesen',
   'lesson32Note': 'Drei weitere kurze Suren, Vers für Vers.',
   'lesson33Title': 'Al-Fil lesen',

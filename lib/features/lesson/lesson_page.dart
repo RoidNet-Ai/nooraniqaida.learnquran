@@ -44,9 +44,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
       _playing = i;
       _playingAll = false;
     });
-    final outcome = await AudioService.instance.playLessonItem(
-      items[i].spoken,
-    );
+    final outcome = await AudioService.instance.playLessonItem(items[i].spoken);
     if (!mounted || request != _audioRequest) return;
     if (_playing == i) setState(() => _playing = null);
     if (outcome == AudioOutcome.failed) _audioFailed();
@@ -83,9 +81,8 @@ class _LessonPageState extends ConsumerState<LessonPage> {
   }
 
   void _audioFailed() {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(context.t('audioFailOffline'))));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(context.t('audioFailOffline'))));
   }
 
   @override
@@ -164,9 +161,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                   itemBuilder: (_, i) {
                     final it = items[i];
                     return Card(
-                      color: _playing == i
-                          ? scheme.primaryContainer
-                          : null,
+                      color: _playing == i ? scheme.primaryContainer : null,
                       child: InkWell(
                         onTap: () => _tapItem(items, i),
                         borderRadius: BorderRadius.circular(12),
@@ -179,9 +174,7 @@ class _LessonPageState extends ConsumerState<LessonPage> {
                                 textDirection: TextDirection.rtl,
                                 child: Text(
                                   it.arabic,
-                                  style: AppText.arabic(
-                                    28 * app.arabicScale,
-                                  ),
+                                  style: AppText.arabic(28 * app.arabicScale),
                                 ),
                               ),
                               const SizedBox(height: 8),

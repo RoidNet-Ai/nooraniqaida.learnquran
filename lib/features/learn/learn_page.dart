@@ -133,9 +133,7 @@ class LearnPage extends ConsumerWidget {
                     // Review draws only from lessons the user can open, so
                     // paid-lesson questions never leak to non-subscribers.
                     final lessonsToReview = _reviewLessons(app)
-                        .where(
-                          (n) => IAPConfig.lessonOpen(n, pro: pro),
-                        )
+                        .where((n) => IAPConfig.lessonOpen(n, pro: pro))
                         .toList();
                     final rnd = Random();
                     final qs = [
