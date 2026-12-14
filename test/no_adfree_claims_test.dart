@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Rule (RoidNet-Agent-Rule, rules/ads-and-monetization.md): where the free tier
@@ -60,12 +61,12 @@ void main() {
   test('no ad-free claims in code, store text or docs', () {
     final ads = shipsAds();
     if (ads) {
-      print(
+      debugPrint(
         'ads SDK present: both the ad-free wording check and the no-ads '
         'statement check run.',
       );
     } else {
-      print(
+      debugPrint(
         'skipped the no-ads statement check: this repo ships no ads SDK '
         '(no google_mobile_ads in pubspec.yaml and no '
         'com.google.android.gms.ads.APPLICATION_ID in the Android manifest), so a '
