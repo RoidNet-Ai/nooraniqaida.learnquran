@@ -86,7 +86,8 @@ if MODE=='apply':
     if not (st==200 and ad.get('data')):
         terrs=getall('/v1/territories',**{'limit':200})
         print('TERRITORIES_ALL',len(terrs),flush=True)
-        body={'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':app}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':f'${{i}}'} for i in range(len(terrs))]}}},'included':[{'type':'territoryAvailabilities','id':f'${{i}}','attributes':{'available':True},'relationships':{'territory':{'data':{'type':'territories','id':t['id']}}}} for i,t in enumerate(terrs)]}}
+        inc=[{'type':'territoryAvailabilities','id':'${'+str(i)+'}','attributes':{'available':True},'relationships':{'territory':{'data':{'type':'territories','id':t['id']}}}} for i,t in enumerate(terrs)]
+        body={'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':app}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':x['id']} for x in inc]}}},'included':inc}
         st,_=call('POST','/v1/appAvailabilities',body)
         print('CREATE_AVAILABILITY',st,flush=True)
     report('AFTER')
