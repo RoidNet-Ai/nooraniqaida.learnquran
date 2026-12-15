@@ -61,7 +61,7 @@ def report(label):
     st,ad=call('GET',f'/v2/appAvailabilities/{app}')
     if st==200 and ad.get('data'):
         av=ad['data']; aa=av.get('attributes') or {}
-        terr=getall(f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities",**{'limit':200})
+        terr=getall(f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities",**{'limit':200,'include':'territory'})
         avail=[t for t in terr if (t.get('attributes') or {}).get('available')]
         ids=[(t.get('relationships',{}).get('territory',{}).get('data') or {}).get('id') for t in avail]
         print(label,'AVAILABILITY id=',av['id'],'availableInNewTerritories=',aa.get('availableInNewTerritories'),'territories_total=',len(terr),'available=',len(avail),'TUR=',('TUR' in ids),'USA=',('USA' in ids),flush=True)
@@ -84,7 +84,7 @@ if MODE=='apply':
         print('PATCH_RELEASE_TYPE_MANUAL',st,flush=True)
     st,ad=call('GET',f'/v2/appAvailabilities/{app}')
     if not (st==200 and ad.get('data')):
-        terrs=getall('/v1/territories',**{'limit':200})
+        terrs=getall('/v1/territories',**{'limit':200,'include':'territory'})
         print('TERRITORIES_ALL',len(terrs),flush=True)
         inc=[{'type':'territoryAvailabilities','id':'${'+str(i)+'}','attributes':{'available':True,'preOrderEnabled':False},'relationships':{'territory':{'data':{'type':'territories','id':t['id']}}}} for i,t in enumerate(terrs)]
         body={'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':app}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':x['id']} for x in inc]}}},'included':inc}

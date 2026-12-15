@@ -24,3 +24,7 @@ Support: info@roidnet.com
 Nutzungsbedingungen: https://roidnet.com/links/app-terms.html
 
 App-Sprachen: Englisch, Urdu, Arabisch, Türkisch, Indonesisch, Französisch, Deutsch, Spanisch und Bengalisch.
+
+Support: info@roidnet.com
+Datenschutzerklärung: https://roidnet.com/links/app-privacy.html
+Nutzungsbedingungen (EULA): https://roidnet.com/links/app-terms.html
