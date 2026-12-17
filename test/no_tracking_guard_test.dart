@@ -13,25 +13,20 @@ void main() {
       'GADApplicationIdentifier',
       'AppTrackingTransparency',
     ];
-    final ios = Directory('ios');
-    for (final entity in ios.listSync(recursive: true)) {
+    for (final entity in Directory('ios').listSync(recursive: true)) {
       if (entity is! File) continue;
       if (entity.path.contains('Assets.xcassets')) continue;
       final content = entity.readAsStringSync();
       for (final term in banned) {
-        expect(
-          content.contains(term),
-          isFalse,
-          reason: '$term found in ${entity.path}',
-        );
+        final found = content.contains(term);
+        expect(found, isFalse, reason: '$term in ${entity.path}');
       }
     }
-    final privacy = File(
-      'ios/Runner/PrivacyInfo.xcprivacy',
-    ).readAsStringSync();
-    expect(
-      privacy.contains('<key>NSPrivacyTracking</key>\n\t<false/>'),
-      isTrue,
+    final privacyFile = File('ios/Runner/PrivacyInfo.xcprivacy');
+    final privacy = privacyFile.readAsStringSync();
+    final trackingOff = privacy.contains(
+      '<key>NSPrivacyTracking</key>\n\t<false/>',
     );
+    expect(trackingOff, isTrue);
   });
 }
