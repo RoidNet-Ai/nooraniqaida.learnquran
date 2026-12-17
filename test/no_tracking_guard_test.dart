@@ -19,13 +19,19 @@ void main() {
       if (entity.path.contains('Assets.xcassets')) continue;
       final content = entity.readAsStringSync();
       for (final term in banned) {
-        expect(content.contains(term), isFalse,
-            reason: '$term found in ${entity.path}');
+        expect(
+          content.contains(term),
+          isFalse,
+          reason: '$term found in ${entity.path}',
+        );
       }
     }
-    final privacy =
-        File('ios/Runner/PrivacyInfo.xcprivacy').readAsStringSync();
-    expect(privacy.contains('<key>NSPrivacyTracking</key>\n\t<false/>'),
-        isTrue);
+    final privacy = File(
+      'ios/Runner/PrivacyInfo.xcprivacy',
+    ).readAsStringSync();
+    expect(
+      privacy.contains('<key>NSPrivacyTracking</key>\n\t<false/>'),
+      isTrue,
+    );
   });
 }
