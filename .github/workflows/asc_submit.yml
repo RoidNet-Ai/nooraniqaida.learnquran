@@ -7,6 +7,9 @@ on:
         type: choice
         options: [inspect, submit]
         default: inspect
+      version:
+        description: version string
+        default: '1.1.2'
 permissions:
   contents: read
 jobs:
@@ -26,4 +29,4 @@ jobs:
       - name: ASC state / submit
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 tools/ios/asc_submit.py ${{ inputs.mode }}
+        run: python3 tools/ios/asc_submit.py ${{ inputs.mode }} ${{ inputs.version }}

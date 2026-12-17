@@ -1,0 +1,7 @@
+Hello App Review team,
+
+Thank you for the feedback on version 1.1.1 (16). This app does not track users: it contains no advertising SDK, no analytics SDK, and it does not collect or share the advertising identifier (IDFA). No App Tracking Transparency prompt is implemented because no tracking occurs, consistent with our published App Privacy answers (Tracking: No; only Purchase History and Device ID, not linked to identity, for App Functionality via RevenueCat purchase validation).
+
+The cause was a leftover NSUserTrackingUsageDescription string in the localized InfoPlist.strings files from an earlier template, which made it appear that ATT was used. We removed that string from all 9 localizations, removed leftover ad-related build settings, and resubmitted as version 1.1.2 (build 17). In this build there is no ATT usage description and no tracking, so no permission request should appear on fresh install. The screen recording provided earlier still shows the full user flow from launch through paid content, and the App Review Notes have been updated with this explanation.
+
+Thank you for your review.

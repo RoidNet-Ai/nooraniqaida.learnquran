@@ -7,7 +7,7 @@ PATCH submitted=true. Prints store errors verbatim."""
 import os, sys, time, json
 import jwt, requests
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'inspect'
-VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.1.1'
+VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.1.2'
 API = 'https://api.appstoreconnect.apple.com'
 BUNDLE = os.environ['BUNDLE_ID']
 def token():
@@ -91,13 +91,13 @@ for iap in getall(f'/v1/apps/{app}/inAppPurchasesV2'):
     print('IAP', pid, iap['attributes'].get('state'))
     for iv in getall(f"/v2/inAppPurchases/{iap['id']}/versions"):
         print(' IAPVERSION', iv['id'], iv['attributes'])
-        if iv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+        if iv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'DEVELOPER_REJECTED'):
             items.append(('inAppPurchaseVersion', 'inAppPurchaseVersions',
                           iv['id'], pid))
 for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
     for gv in getall(f"/v1/subscriptionGroups/{g['id']}/versions"):
         print('GROUPVERSION', gv['id'], gv['attributes'])
-        if gv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+        if gv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'DEVELOPER_REJECTED'):
             items.append(('subscriptionGroupVersion',
                           'subscriptionGroupVersions', gv['id'], 'group'))
     for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions"):
@@ -105,7 +105,7 @@ for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
         print('SUB', pid, sub['attributes'].get('state'))
         for sv in getall(f"/v1/subscriptions/{sub['id']}/versions"):
             print(' SUBVERSION', sv['id'], sv['attributes'])
-            if sv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
+            if sv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'DEVELOPER_REJECTED'):
                 items.append(('subscriptionVersion', 'subscriptionVersions',
                               sv['id'], pid))
 print('ITEMS', [(i[0], i[3]) for i in items])
@@ -151,6 +151,22 @@ if not sched.get('id') or not has_price:
             'included': [price]}
         st, d = call('POST', '/v1/appPriceSchedules', body)
         print('APP_PRICE_SCHEDULE_SET', st)
+
+# Cancel rejected (UNRESOLVED_ISSUES) submissions first; cancellation is
+# asynchronous, items stay locked until state COMPLETE.
+for rs in subs:
+    if rs['attributes'].get('state') == 'UNRESOLVED_ISSUES':
+        st, d = call('PATCH', f"/v1/reviewSubmissions/{rs['id']}", {'data': {
+            'type': 'reviewSubmissions', 'id': rs['id'],
+            'attributes': {'canceled': True}}})
+        print('CANCEL_SUBMISSION', rs['id'], st)
+        for _ in range(60):
+            st, d = call('GET', f"/v1/reviewSubmissions/{rs['id']}")
+            state = (d.get('data') or {}).get('attributes', {}).get('state')
+            print('CANCEL_STATE', state)
+            if state == 'COMPLETE':
+                break
+            time.sleep(10)
 rs_id = None
 for rs in subs:
     if rs['attributes'].get('state') == 'READY_FOR_REVIEW':

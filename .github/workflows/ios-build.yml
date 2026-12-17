@@ -86,22 +86,11 @@ jobs:
           <key>uploadSymbols</key><true/>
           </dict></plist>
           PL
-      - name: Inject real AdMob app id for iOS
-        env:
-          ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
-        run: |
-          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APPLICATION_ID=.*|ADMOB_APPLICATION_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; else echo "::warning::no ADMOB_APP_ID_IOS secret, test app id kept"; fi
-          grep ADMOB_APPLICATION_ID ios/Flutter/Release.xcconfig | sed 's|=.*|=<set>|'
       - run: flutter pub get
       - name: Build ipa
         env:
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
-          AD_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS || secrets.AD_BANNER_IOS }}
-          AD_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
-          AD_APPOPEN_IOS: ${{ secrets.ADMOB_APPOPEN_IOS }}
-          AD_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
-          AD_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS }}
-        run: flutter build ipa --release --dart-define=RC_IOS_KEY=$RC_IOS_KEY --dart-define=ADMOB_BANNER_IOS=$AD_BANNER_IOS --dart-define=ADMOB_INTERSTITIAL_IOS=$AD_INTERSTITIAL_IOS --dart-define=ADMOB_APPOPEN_IOS=$AD_APPOPEN_IOS --dart-define=ADMOB_REWARDED_IOS=$AD_REWARDED_IOS --dart-define=ADMOB_NATIVE_IOS=$AD_NATIVE_IOS --export-options-plist=ExportOptions.plist
+        run: flutter build ipa --release --dart-define=RC_IOS_KEY=$RC_IOS_KEY --export-options-plist=ExportOptions.plist
       - name: Verify RevenueCat key is in the binary
         run: |
           unzip -p build/ios/ipa/*.ipa 'Payload/Runner.app/Frameworks/App.framework/App' | strings | grep -c 'appl_' 
