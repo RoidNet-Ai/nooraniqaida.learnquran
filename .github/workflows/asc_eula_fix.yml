@@ -25,4 +25,4 @@ jobs:
       - name: EULA inspect/apply
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 tools/ios/asc_eula_fix.py "${{ inputs.mode }}" 1.1.1
+        run: python3 tools/ios/asc_eula_fix.py "${{ inputs.mode }}" 1.1.2
