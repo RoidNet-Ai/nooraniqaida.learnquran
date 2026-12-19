@@ -29,4 +29,11 @@ void main() {
     );
     expect(trackingOff, isTrue);
   });
+
+  test('Android manifest strips the AD_ID permission', () {
+    final manifest =
+        File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('com.google.android.gms.permission.AD_ID'));
+    expect(manifest, contains('tools:node="remove"'));
+  });
 }
