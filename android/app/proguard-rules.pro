@@ -15,3 +15,10 @@
 # Advertising ID library excluded (no ads/tracking); RevenueCat references
 # it optionally, so missing-class warnings are expected and safe.
 -dontwarn com.google.android.gms.ads.identifier.**
+
+# No ads/tracking: RevenueCat's GoogleDeviceIdentifiersFetcher contains the
+# AD_ID permission string and Play flags the binary for it. The app never
+# uses advertising ID, so strip the fetcher call (returns null GAID).
+-assumenosideeffects class com.revenuecat.purchases.google.attribution.GoogleDeviceIdentifiersFetcher {
+    *** getAdvertisingID(...);
+}
