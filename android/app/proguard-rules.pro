@@ -11,3 +11,7 @@
 -keepclasseswithmembernames class * { @androidx.room.* <methods>; }
 -dontwarn androidx.work.**
 -dontwarn androidx.room.**
+
+# Advertising ID library excluded (no ads/tracking); RevenueCat references
+# it optionally, so missing-class warnings are expected and safe.
+-dontwarn com.google.android.gms.ads.identifier.**
