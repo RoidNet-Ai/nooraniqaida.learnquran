@@ -84,3 +84,9 @@ flutter {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
+
+// No ads, no tracking: keep the Advertising ID library (pulled in
+// transitively) out of the binary so it matches the Play declaration.
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-ads-identifier")
+}
