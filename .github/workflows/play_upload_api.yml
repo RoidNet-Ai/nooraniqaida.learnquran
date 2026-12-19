@@ -1,0 +1,30 @@
+name: Play upload API (production)
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        required: true
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download AAB from GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release list --repo ${{ github.repository }} --limit 50 --json tagName --jq '.[].tagName' | grep -E "\-${{ inputs.version_code }}$" | head -1)
+          test -n "$TAG" || { echo "no release tag"; exit 1; }
+          echo "Using release tag $TAG"
+          gh release download "$TAG" --repo ${{ github.repository }} --pattern "*.aab" --dir aab
+          ls -la aab/
+      - run: pip install google-auth requests
+      - name: Upload bundle, set production release, send for review
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 .github/play_upload_api.py ${{ inputs.version_code }} "$(ls aab/*.aab | head -1)"
