@@ -20,5 +20,5 @@
 # AD_ID permission string and Play flags the binary for it. The app never
 # uses advertising ID, so strip the fetcher call (returns null GAID).
 -assumenosideeffects class com.revenuecat.purchases.google.attribution.GoogleDeviceIdentifiersFetcher {
-    *** getAdvertisingID(...);
+    *;
 }
