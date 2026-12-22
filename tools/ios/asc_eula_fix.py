@@ -80,7 +80,7 @@ if MODE=='apply':
         print('PATCH_DESC',locale,st,flush=True)
     _,d=call('GET',f"/v1/appStoreVersions/{ver['id']}")
     if (d['data']['attributes'].get('releaseType'))!='MANUAL':
-        st,_=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'releaseType':'MANUAL'}}})
+        st,_=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'releaseType':'AFTER_APPROVAL'}}})
         print('PATCH_RELEASE_TYPE_MANUAL',st,flush=True)
     st,ad=call('GET',f'/v2/appAvailabilities/{app}')
     if not (st==200 and ad.get('data')):
