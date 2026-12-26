@@ -1,0 +1,8 @@
+Hello App Review team,
+
+Thank you for the information about mainland China publication permits. We do not hold an Internet Publishing License, so we have removed mainland China (CHN) from the app's availability. The app is now available in 174 of 175 territories and is not distributed in mainland China, so no China publication permit is required.
+
+Version 1.1.2 (17) has been resubmitted for review with this change. The App Review Notes have also been updated to state that the app is not distributed in mainland China.
+
+Thank you,
+RoidNet
