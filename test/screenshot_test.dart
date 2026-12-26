@@ -103,7 +103,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() {
     PurchaseService.disabled = true;
-  setUpAll(_loadDeclaredFonts);
+    setUpAll(_loadDeclaredFonts);
     AudioService.disabled = true;
   });
   setUpAll(_loadFonts);
@@ -178,8 +178,11 @@ Future<void> _loadDeclaredFonts() async {
     final asset = RegExp(r'^\s*-\s*asset:\s*(\S+)').firstMatch(line);
     if (asset != null && family != null) {
       final loader = FontLoader(family);
-      loader.addFont(Future.value(
-          File(asset.group(1)!).readAsBytesSync().buffer.asByteData()));
+      loader.addFont(
+        Future.value(
+          File(asset.group(1)!).readAsBytesSync().buffer.asByteData(),
+        ),
+      );
       await loader.load();
     }
   }
