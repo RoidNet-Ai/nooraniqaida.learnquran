@@ -56,7 +56,7 @@ def report(label):
     st,ad=call('GET',f'/v2/appAvailabilities/{app}')
     terr=[]
     if st==200 and ad.get('data'):
-        av=ad['data']; terr=getall(f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities",**{'limit':200})
+        av=ad['data']; terr=getall(f"/v2/appAvailabilities/{av['id']}/territoryAvailabilities",**{'limit':200,'include':'territory'})
         def tid(t): return (t.get('relationships',{}).get('territory',{}).get('data') or {}).get('id')
         avail=[tid(t) for t in terr if (t.get('attributes') or {}).get('available')]
         print(label,'AVAILABILITY id=',av['id'],'availableInNewTerritories=',(av.get('attributes') or {}).get('availableInNewTerritories'),'total=',len(terr),'available=',len(avail),'CHN=',('CHN' in avail),'TUR=',('TUR' in avail),'USA=',('USA' in avail),flush=True)
@@ -68,7 +68,7 @@ def report(label):
     print(label,'NOTES_LEN',len(notes),'china_line=',('not distributed in mainland China' in notes),flush=True)
     return terr,subs
 terr,subs=report('BEFORE'); it=items()
-if MODE!='apply': sys.exit(0)
+if MODE=='inspect': sys.exit(0)
 # 1) Remove CHN: PATCH its territoryAvailability, fallback recreate set.
 def tid(t): return (t.get('relationships',{}).get('territory',{}).get('data') or {}).get('id')
 chn=[t for t in terr if tid(t)=='CHN']
@@ -92,6 +92,7 @@ if st==200 and ad.get('data') and (ad['data'].get('attributes') or {}).get('avai
     st2,_=call('PATCH',f"/v2/appAvailabilities/{ad['data']['id']}",{'data':{'type':'appAvailabilities','id':ad['data']['id'],'attributes':{'availableInNewTerritories':False}}})
     print('PATCH_AVAILABLE_IN_NEW_FALSE',st2,flush=True)
 terr,subs=report('AFTER_AVAILABILITY')
+if MODE=='availability': sys.exit(0 if removed else 1)
 # 2) Review notes from repo file (includes China line)
 notes=open('store/app_review_notes.txt').read()
 st,rd=call('GET',f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail")
