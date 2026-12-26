@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [inspect, apply]
+        options: [inspect, apply, availability]
         default: inspect
 permissions:
   contents: read
